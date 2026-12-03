@@ -572,7 +572,7 @@
       lines.push(`💳 bKash Personal (Send Money Only): ${BKASH_NUMBER}`);
       if (senderBkash) lines.push(`📱 Sender bKash: ${senderBkash}`);
       if (trxId) lines.push(`🧾 TrxID: ${trxId}`);
-      lines.push("📩 Order Rules: টাকা পাঠিয়ে Payment Screenshot + প্রয়োজনীয় ID দিন।");
+      
 
       const orders = JSON.parse(localStorage.getItem("fahim_shop_wa_orders") || "[]");
       orders.unshift({
