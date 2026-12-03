@@ -13,22 +13,21 @@
       font-family: 'Hind Siliguri', sans-serif;
       background-color: #090d16;
       color: #f3f4f6;
-      background-image: radial-gradient(circle at top, rgba(34, 211, 238, 0.08), transparent 45%);
     }
     .gaming-font {
       font-family: 'Rajdhani', sans-serif;
     }
-    .package-card {
+    .pkg-card {
       transition: all 0.2s ease;
       cursor: pointer;
     }
-    .package-card:hover {
+    .pkg-card:hover {
       transform: translateY(-2px);
-      border-color: #22d3ee;
+      border-color: #38bdf8;
     }
-    .package-card.selected {
+    .pkg-card.active {
       border-color: #22c55e;
-      background: linear-gradient(145deg, rgba(34, 197, 94, 0.14), rgba(15, 23, 42, 0.95));
+      background: rgba(34, 197, 94, 0.12);
       box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
     }
   </style>
@@ -36,177 +35,198 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Bar -->
-  <header class="border-b border-slate-800/90 bg-slate-950/90 sticky top-0 z-20 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-            Official Top-Up & Bot Store
-          </span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h1 class="gaming-font text-2xl sm:text-3xl font-bold tracking-wider text-cyan-400">
+            FAHIM GAME SHOP
+          </h1>
         </div>
-        <h1 class="gaming-font text-2xl sm:text-3xl font-bold tracking-wide text-white mt-1">
-          💎 FAHIM GAME SHOP
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300">
-          💥 PRICE LIST 💥 • ⚡ Fast Delivery | 100% Trusted | 📍 Only UID Needed Top up & like
+        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+          FREE FIRE OFFICIAL TOP-UP • ⚡ Fast Delivery | 100% Trusted
         </p>
       </div>
+
       <a
         href="https://wa.me/8801814479348"
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/10"
+        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
       >
-        WhatsApp: 01814479348
+        💬 WhatsApp: 01814479348
       </a>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1 space-y-8">
+  <!-- Hero & Quick Rules -->
+  <section class="max-w-6xl w-full mx-auto px-4 pt-6">
+    <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/50 border border-slate-800 rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            💎 Official Price List
+          </span>
+          <h2 class="gaming-font text-2xl sm:text-3xl font-bold text-white">
+            FAHIM GAME SHOP — INSTANT UID TOP-UP & BOT STORE
+          </h2>
+          <p class="text-sm text-slate-300">
+            ⚡ Fast Delivery | 100% Trusted • 📍 Only UID Needed Top up & like
+          </p>
+        </div>
 
-    <!-- Notice / Rules Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs uppercase tracking-wider text-cyan-400 font-semibold">💳 Payment Method</p>
-        <p class="text-base font-bold text-white mt-1">bKash Personal (Send Money Only)</p>
-        <p class="text-sm text-amber-300 font-semibold mt-1 select-all">📌 01814479348</p>
+        <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-4 min-w-[260px]">
+          <p class="text-xs text-amber-300 font-semibold">💳 bKash Personal (Send Money Only)</p>
+          <p class="gaming-font text-2xl font-bold text-white tracking-wider mt-0.5 select-all">
+            📌 01814479348
+          </p>
+          <p class="text-xs text-slate-400 mt-1">
+            📩 টাকা পাঠিয়ে Payment Screenshot + UID দিন
+          </p>
+        </div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">📍 Top-Up & Like Rule</p>
-        <p class="text-sm text-slate-200 mt-1">
-          Only UID Needed Top up & like
-        </p>
-        <p class="text-xs text-slate-400 mt-1">
-          টাকা পাঠিয়ে Payment Screenshot + Game UID দিন।
-        </p>
+      <!-- UID Guidelines Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-800/80 text-xs sm:text-sm">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <p class="font-semibold text-cyan-300">📍 Top up & Like</p>
+          <p class="text-slate-300 mt-0.5">Only UID Needed Top up & like</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <p class="font-semibold text-emerald-300">🛡️ Glory Bot</p>
+          <p class="text-slate-300 mt-0.5">Golory bot only guild uid</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <p class="font-semibold text-amber-300">🤖 Other Guild Bots</p>
+          <p class="text-slate-300 mt-0.5">Voice bot normal bot guild package permanent bot nile guild uid ar admin uid lagbe</p>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">🤖 Guild Bot UID Rule</p>
-        <p class="text-xs sm:text-sm text-slate-200 mt-1">
-          🏆 Glory Bot: <strong>Only Guild UID</strong>
-        </p>
-        <p class="text-xs text-amber-200 mt-1">
-          🎙️ Voice Bot, Normal Bot, Guild Package, Permanent Bot নিলে <strong>Guild UID & Admin UID</strong> লাগবে।
-        </p>
-      </div>
-    </section>
-
+  <!-- Main Shop Grid + Order Form -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
 
-      <!-- Left: Price Lists -->
-      <div class="lg:col-span-2 space-y-8">
+      <!-- Left/Center Packages -->
+      <div class="lg:col-span-2 space-y-9">
 
         <!-- Diamond Price List -->
-        <section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 sm:p-5">
+        <section>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-xl sm:text-2xl font-bold text-white">🔹 UID DIAMOND PRICE LIST</h2>
-            <span class="text-xs text-cyan-300">📍 Only UID Needed Top up</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">🔹 UID DIAMOND PRICE LIST</h3>
+            <span class="text-xs text-cyan-300">Only UID Needed Top up</span>
           </div>
           <div id="diamond-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </section>
 
         <!-- UID Memberships -->
-        <section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 sm:p-5">
+        <section>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-xl sm:text-2xl font-bold text-white">💥 UID MEMBERSHIPS</h2>
-            <span class="text-xs text-cyan-300">📍 Only UID Needed Top up</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">🎟️ UID MEMBERSHIPS</h3>
+            <span class="text-xs text-slate-400">Only UID Needed</span>
           </div>
           <div id="membership-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </section>
 
         <!-- Like Services -->
-        <section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 sm:p-5">
+        <section>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-xl sm:text-2xl font-bold text-white">❤️ LIKE SERVICES</h2>
-            <span class="text-xs text-rose-300">📍 Only UID Needed</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">👍 LIKE SERVICES</h3>
+            <span class="text-xs text-cyan-300">Only UID Needed Top up & like</span>
           </div>
           <div id="like-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- Guild Bot -->
-        <section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 sm:p-5">
-          <div class="mb-4">
-            <h2 class="text-xl sm:text-2xl font-bold text-white">🤖 GUILD BOT</h2>
-            <p class="text-xs text-amber-300 mt-1">
-              Glory Bot: Only Guild UID • Voice / Normal / Guild Package / Permanent Bot: Guild UID & Admin UID লাগবে
-            </p>
+        <!-- Guild Bot Services -->
+        <section>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-white">🤖 GUILD BOT</h3>
+            <span class="text-xs text-amber-300">Glory: Guild UID | Other Bots: Guild UID + Admin UID</span>
           </div>
           <div id="bot-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
       </div>
 
-      <!-- Right: Order Box -->
-      <aside class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sticky top-24 space-y-4">
+      <!-- Sticky Order Sidebar -->
+      <aside class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 sticky top-24 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <h3 class="text-xl font-bold text-cyan-400">🛒 অর্ডার ফর্ম</h3>
-          <span class="text-xs text-emerald-400 font-semibold">⚡ Fast Delivery</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-medium">
+            FAHIM GAME SHOP
+          </span>
         </div>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+        <!-- Selected Package Box -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
           <p class="text-xs text-slate-400">সিলেক্ট করা প্যাকেজ</p>
-          <p id="selected-package-text" class="font-bold text-white mt-0.5">
-            📍 25 💎 Diamond — 23 TK
+          <p id="selected-pkg-title" class="text-base font-bold text-white mt-0.5">
+            25 💎 Diamond — 23 TK
           </p>
-          <p id="package-rule-badge" class="text-xs text-cyan-300 mt-1">
-            📍 Only UID Needed Top up
+          <p id="selected-pkg-rule" class="text-xs text-cyan-300 mt-1">
+            Only UID Needed Top up & like
           </p>
         </div>
 
-        <!-- Primary UID Field -->
+        <!-- Primary ID Input -->
         <div>
-          <label id="primary-uid-label" for="primary-uid" class="block text-sm font-medium text-slate-200 mb-1">
+          <label id="primary-id-label" for="primary-id" class="block text-sm font-semibold text-slate-200 mb-1">
             Game UID
           </label>
           <input
             type="text"
-            id="primary-uid"
+            id="primary-id"
             placeholder="আপনার Game UID লিখুন"
             class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white"
           />
         </div>
 
-        <!-- Secondary Admin UID Field (Shown only when Guild UID + Admin UID required) -->
+        <!-- Secondary Admin UID Input (Shown for Voice/Normal/Guild Package/Permanent Bot) -->
         <div id="admin-uid-wrapper" class="hidden">
-          <label for="admin-uid" class="block text-sm font-medium text-amber-300 mb-1">
+          <label for="admin-uid" class="block text-sm font-semibold text-amber-300 mb-1">
             Admin UID (আবশ্যক)
           </label>
           <input
             type="text"
             id="admin-uid"
-            placeholder="আপনার Admin UID লিখুন"
-            class="w-full bg-slate-950 border border-amber-600/70 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white"
+            placeholder="Guild Admin UID লিখুন"
+            class="w-full bg-slate-950 border border-amber-500/50 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white"
           />
+          <p class="text-xs text-amber-200/90 mt-1">
+            Voice bot normal bot guild package permanent bot nile guild uid ar admin uid lagbe
+          </p>
         </div>
 
-        <!-- Optional Sender / TrxID -->
+        <!-- Sender bKash / TrxID -->
         <div>
-          <label for="payment-info" class="block text-sm font-medium text-slate-200 mb-1">
+          <label for="sender-info" class="block text-sm font-medium text-slate-300 mb-1">
             আপনার bKash নম্বর বা TrxID (ঐচ্ছিক)
           </label>
           <input
             type="text"
-            id="payment-info"
-            placeholder="bKash নম্বর বা TrxID লিখুন"
+            id="sender-info"
+            placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন বা TrxID"
             class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white"
           />
         </div>
 
         <!-- Payment & Rule Box -->
-        <div class="bg-amber-950/35 border border-amber-700/50 rounded-xl p-3 text-xs text-amber-100 space-y-1.5">
-          <p class="font-bold text-amber-300">💳 bKash Personal (Send Money Only): 01814479348</p>
-          <p id="dynamic-order-note">📩 টাকা পাঠিয়ে Payment Screenshot + Game UID দিন।</p>
+        <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3.5 text-xs text-slate-200 space-y-1.5">
+          <p class="font-bold text-amber-300">
+            💳 bKash Personal (Send Money Only): 01814479348
+          </p>
+          <p>📩 টাকা পাঠিয়ে Payment Screenshot + UID দিন।</p>
+          <p class="text-slate-400">⚡ Fast Delivery | 100% Trusted</p>
         </div>
 
-        <p id="error-msg" class="text-rose-400 text-xs font-medium hidden"></p>
+        <p id="form-error" class="text-rose-400 text-xs font-medium hidden"></p>
 
         <button
           type="button"
-          onclick="sendWhatsAppOrder()"
-          class="w-full bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl transition cursor-pointer"
+          onclick="submitOrderToWhatsApp()"
+          class="w-full bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition cursor-pointer shadow-lg shadow-cyan-950/50"
         >
           WhatsApp-এ অর্ডার পাঠান
         </button>
@@ -216,187 +236,194 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800 py-5 px-4 text-center text-xs sm:text-sm text-slate-300 bg-slate-950">
-    <p class="font-bold text-white mb-1">
-      FAHIM GAME SHOP — ⚡ Fast Delivery | 100% Trusted | bKash Personal (Send Money Only): 01814479348
+  <footer class="border-t border-slate-800 bg-slate-950 py-6 px-4 text-center text-xs sm:text-sm text-slate-300">
+    <p class="font-bold text-white text-base">FAHIM GAME SHOP</p>
+    <p class="mt-1 text-slate-300">
+      FREE FIRE OFFICIAL TOP-UP • ⚡ Fast Delivery | 100% Trusted
     </p>
-    <p class="text-slate-400">
-      📍 Only UID Needed Top up & like • 🏆 Glory Bot: Only Guild UID • 🎙️ Voice / Normal / Guild Package / Permanent Bot: Guild UID & Admin UID লাগবে
+    <p class="mt-1 text-amber-300">
+      💳 bKash Personal (Send Money Only): 01814479348 • 💬 WhatsApp: 01814479348
+    </p>
+    <p class="mt-1 text-slate-400">
+      Only UID Needed Top up & like | Golory bot only guild uid | Voice bot normal bot guild package permanent bot nile guild uid ar admin uid lagbe
     </p>
   </footer>
 
   <script>
     const SHOP_NAME = "FAHIM GAME SHOP";
-    const WHATSAPP_NUMBER = "8801814479348";
-    const BKASH_NUMBER = "01814479348";
+    const WHATSAPP_NO = "8801814479348";
+    const BKASH_NO = "01814479348";
 
-    const diamondPackages = [
-      { id: "d25", name: "📍 25 💎 Diamond", price: 23, uidMode: "uid" },
-      { id: "d50", name: "📍 50 💎 Diamond", price: 38, uidMode: "uid" },
-      { id: "d75", name: "📍 75 💎 Diamond", price: 62, uidMode: "uid" },
-      { id: "d100", name: "📍 100 💎 Diamond", price: 75, uidMode: "uid" },
-      { id: "d115", name: "📍 115 💎 Diamond", price: 80, uidMode: "uid" },
-      { id: "d240", name: "📍 240 💎 Diamond", price: 160, uidMode: "uid" },
-      { id: "d355", name: "📍 355 💎 Diamond", price: 240, uidMode: "uid" },
-      { id: "d405", name: "📍 405 💎 Diamond", price: 280, uidMode: "uid" },
-      { id: "d505", name: "📍 505 💎 Diamond", price: 340, uidMode: "uid" },
-      { id: "d610", name: "📍 610 💎 Diamond", price: 399, uidMode: "uid" },
-      { id: "d725", name: "📍 725 💎 Diamond", price: 480, uidMode: "uid" },
-      { id: "d850", name: "📍 850 💎 Diamond", price: 569, uidMode: "uid" },
-      { id: "d1090", name: "📍 1090 💎 Diamond", price: 715, uidMode: "uid" },
-      { id: "d1240", name: "📍 1240 💎 Diamond", price: 795, uidMode: "uid" },
-      { id: "d1505", name: "📍 1505 💎 Diamond", price: 975, uidMode: "uid" },
-      { id: "d1850", name: "📍 1850 💎 Diamond", price: 1190, uidMode: "uid" },
-      { id: "d2090", name: "📍 2090 💎 Diamond", price: 1350, uidMode: "uid" },
-      { id: "d2530", name: "📍 2530 💎 Diamond", price: 1595, uidMode: "uid" },
-      { id: "d3010", name: "📍 3010 💎 Diamond", price: 1935, uidMode: "uid" },
-      { id: "d4010", name: "📍 4010 💎 Diamond", price: 2540, uidMode: "uid" },
-      { id: "d5060", name: "📍 5060 💎 Diamond", price: 3190, uidMode: "uid" },
-      { id: "d7590", name: "📍 7590 💎 Diamond", price: 4770, uidMode: "uid" },
-      { id: "d10120", name: "📍 10120 💎 Diamond", price: 6360, uidMode: "uid" },
-      { id: "d15180", name: "📍 15180 💎 Diamond", price: 9550, uidMode: "uid" },
-      { id: "d20240", name: "📍 20240 💎 Diamond", price: 12780, uidMode: "uid" },
-      { id: "d25300", name: "📍 25300 💎 Diamond", price: 15890, uidMode: "uid" }
+    const diamondList = [
+      { id: "d25", name: "25 💎 Diamond", price: 23, uidMode: "uid" },
+      { id: "d50", name: "50 💎 Diamond", price: 38, uidMode: "uid" },
+      { id: "d75", name: "75 💎 Diamond", price: 62, uidMode: "uid" },
+      { id: "d100", name: "100 💎 Diamond", price: 75, uidMode: "uid" },
+      { id: "d115", name: "115 💎 Diamond", price: 80, uidMode: "uid" },
+      { id: "d240", name: "240 💎 Diamond", price: 160, uidMode: "uid" },
+      { id: "d355", name: "355 💎 Diamond", price: 240, uidMode: "uid" },
+      { id: "d405", name: "405 💎 Diamond", price: 280, uidMode: "uid" },
+      { id: "d505", name: "505 💎 Diamond", price: 340, uidMode: "uid" },
+      { id: "d610", name: "610 💎 Diamond", price: 399, uidMode: "uid" },
+      { id: "d725", name: "725 💎 Diamond", price: 480, uidMode: "uid" },
+      { id: "d850", name: "850 💎 Diamond", price: 569, uidMode: "uid" },
+      { id: "d1090", name: "1090 💎 Diamond", price: 715, uidMode: "uid" },
+      { id: "d1240", name: "1240 💎 Diamond", price: 795, uidMode: "uid" },
+      { id: "d1505", name: "1505 💎 Diamond", price: 975, uidMode: "uid" },
+      { id: "d1850", name: "1850 💎 Diamond", price: 1190, uidMode: "uid" },
+      { id: "d2090", name: "2090 💎 Diamond", price: 1350, uidMode: "uid" },
+      { id: "d2530", name: "2530 💎 Diamond", price: 1595, uidMode: "uid" },
+      { id: "d3010", name: "3010 💎 Diamond", price: 1935, uidMode: "uid" },
+      { id: "d4010", name: "4010 💎 Diamond", price: 2540, uidMode: "uid" },
+      { id: "d5060", name: "5060 💎 Diamond", price: 3190, uidMode: "uid" },
+      { id: "d7590", name: "7590 💎 Diamond", price: 4770, uidMode: "uid" },
+      { id: "d10120", name: "10120 💎 Diamond", price: 6360, uidMode: "uid" },
+      { id: "d15180", name: "15180 💎 Diamond", price: 9550, uidMode: "uid" },
+      { id: "d20240", name: "20240 💎 Diamond", price: 12780, uidMode: "uid" },
+      { id: "d25300", name: "25300 💎 Diamond", price: 15890, uidMode: "uid" }
     ];
 
-    const membershipPackages = [
-      { id: "m_weekly_lite", name: "📍 Weekly Lite", price: 41, uidMode: "uid" },
-      { id: "m_weekly", name: "📍 Weekly", price: 158, uidMode: "uid" },
-      { id: "m_monthly", name: "📍 Monthly", price: 774, uidMode: "uid" }
+    const membershipList = [
+      { id: "m_lite", name: "Weekly Lite", price: 41, uidMode: "uid" },
+      { id: "m_weekly", name: "Weekly", price: 158, uidMode: "uid" },
+      { id: "m_monthly", name: "Monthly", price: 774, uidMode: "uid" }
     ];
 
-    const likePackages = [
-      { id: "l_6k", name: "❤️ 6K Likes", price: 220, uidMode: "uid" },
-      { id: "l_30k", name: "❤️ 30K Likes", price: 3500, uidMode: "uid" }
+    const likeList = [
+      { id: "l_6k", name: "6K Likes", price: 220, uidMode: "uid" },
+      { id: "l_30k", name: "30K Likes", price: 3500, uidMode: "uid" }
     ];
 
-    const botPackages = [
-      { id: "b_glory", name: "🏆 Glory Bot", price: 150, uidMode: "guild_only" },
-      { id: "b_6k_likes", name: "❤️ 6K Likes", price: 220, uidMode: "uid" },
-      { id: "b_30k_likes", name: "❤️ 30K Likes", price: 3500, uidMode: "uid" },
-      { id: "b_normal", name: "🤖 Normal Bot", price: 600, uidMode: "guild_and_admin" },
-      { id: "b_voice", name: "🎙️ Voice Bot", price: 1000, uidMode: "guild_and_admin" },
-      { id: "b_guild_pkg", name: "🎙️🏆 Guild package", price: 1600, uidMode: "guild_and_admin" },
-      { id: "b_permanent", name: "🎙️ Permanent Bot", price: 4000, uidMode: "guild_and_admin" }
+    const botList = [
+      { id: "b_glory", name: "Glory Bot", price: 150, uidMode: "guild_only" },
+      { id: "b_normal", name: "Normal Bot", price: 600, uidMode: "guild_and_admin" },
+      { id: "b_voice", name: "Voice Bot", price: 1000, uidMode: "guild_and_admin" },
+      { id: "b_guild_pkg", name: "Guild package", price: 1600, uidMode: "guild_and_admin" },
+      { id: "b_permanent", name: "Permanent Bot", price: 4000, uidMode: "guild_and_admin" }
     ];
 
-    const allPackages = [...diamondPackages, ...membershipPackages, ...likePackages, ...botPackages];
-    let selectedPackage = diamondPackages[0];
+    const allItems = [...diamondList, ...membershipList, ...likeList, ...botList];
+    let currentItem = diamondList[0];
 
-    function updateOrderFormRules() {
-      const ruleBadge = document.getElementById("package-rule-badge");
-      const primaryLabel = document.getElementById("primary-uid-label");
-      const primaryInput = document.getElementById("primary-uid");
-      const adminWrapper = document.getElementById("admin-uid-wrapper");
-      const orderNote = document.getElementById("dynamic-order-note");
-
-      if (selectedPackage.uidMode === "guild_only") {
-        ruleBadge.textContent = "🏆 Glory Bot: Only Guild UID লাগবে";
-        primaryLabel.textContent = "Guild UID";
-        primaryInput.placeholder = "আপনার Guild UID লিখুন";
-        adminWrapper.classList.add("hidden");
-        orderNote.textContent = "📩 টাকা পাঠিয়ে Payment Screenshot + Guild UID দিন।";
-      } else if (selectedPackage.uidMode === "guild_and_admin") {
-        ruleBadge.textContent = "🎙️ Guild UID ও Admin UID লাগবে";
-        primaryLabel.textContent = "Guild UID";
-        primaryInput.placeholder = "আপনার Guild UID লিখুন";
-        adminWrapper.classList.remove("hidden");
-        orderNote.textContent = "📩 টাকা পাঠিয়ে Payment Screenshot + Guild UID ও Admin UID দিন।";
-      } else {
-        ruleBadge.textContent = "📍 Only UID Needed Top up & like";
-        primaryLabel.textContent = "Game UID";
-        primaryInput.placeholder = "আপনার Game UID লিখুন";
-        adminWrapper.classList.add("hidden");
-        orderNote.textContent = "📩 টাকা পাঠিয়ে Payment Screenshot + Game UID দিন।";
-      }
+    function getBadgeText(item) {
+      if (item.uidMode === "guild_only") return "Golory bot only guild uid";
+      if (item.uidMode === "guild_and_admin") return "Guild UID + Admin UID লাগবে";
+      return "Only UID Needed Top up & like";
     }
 
-    function renderPackages(items, containerId) {
-      const container = document.getElementById(containerId);
+    function renderGrid(items, elementId) {
+      const container = document.getElementById(elementId);
       container.innerHTML = "";
-      items.forEach((pkg) => {
-        const isSelected = pkg.id === selectedPackage.id;
+      items.forEach((item) => {
+        const selected = item.id === currentItem.id;
         const card = document.createElement("div");
-        card.className = `package-card bg-slate-900 border border-slate-800 rounded-xl p-3.5 ${isSelected ? "selected" : ""}`;
-        card.onclick = () => selectPackage(pkg.id);
+        card.className = `pkg-card bg-slate-900 border border-slate-800 rounded-xl p-3.5 ${selected ? "active" : ""}`;
+        card.onclick = () => pickItem(item.id);
         card.innerHTML = `
-          <div class="font-semibold text-sm sm:text-base text-white">${pkg.name}</div>
-          <div class="text-cyan-400 font-bold text-sm mt-1">${pkg.price.toLocaleString()} TK</div>
+          <div class="font-semibold text-sm sm:text-base text-white">${item.name}</div>
+          <div class="text-cyan-400 font-bold text-sm mt-1">${item.price.toLocaleString()} TK</div>
+          <div class="text-[11px] text-slate-400 mt-1">${getBadgeText(item)}</div>
         `;
         container.appendChild(card);
       });
     }
 
-    function selectPackage(id) {
-      const found = allPackages.find((item) => item.id === id);
+    function syncFormWithItem() {
+      document.getElementById("selected-pkg-title").textContent =
+        `${currentItem.name} — ${currentItem.price.toLocaleString()} TK`;
+
+      const primaryLabel = document.getElementById("primary-id-label");
+      const primaryInput = document.getElementById("primary-id");
+      const adminWrapper = document.getElementById("admin-uid-wrapper");
+      const ruleText = document.getElementById("selected-pkg-rule");
+
+      if (currentItem.uidMode === "guild_only") {
+        primaryLabel.textContent = "Guild UID";
+        primaryInput.placeholder = "শুধু Guild UID লিখুন";
+        adminWrapper.classList.add("hidden");
+        ruleText.textContent = "Golory bot only guild uid";
+      } else if (currentItem.uidMode === "guild_and_admin") {
+        primaryLabel.textContent = "Guild UID";
+        primaryInput.placeholder = "Guild UID লিখুন";
+        adminWrapper.classList.remove("hidden");
+        ruleText.textContent = "Voice bot normal bot guild package permanent bot nile guild uid ar admin uid lagbe";
+      } else {
+        primaryLabel.textContent = "Game UID";
+        primaryInput.placeholder = "আপনার Game UID লিখুন";
+        adminWrapper.classList.add("hidden");
+        ruleText.textContent = "Only UID Needed Top up & like";
+      }
+    }
+
+    function pickItem(id) {
+      const found = allItems.find((i) => i.id === id);
       if (!found) return;
-      selectedPackage = found;
-      document.getElementById("selected-package-text").textContent =
-        `${found.name} — ${found.price.toLocaleString()} TK`;
-      document.getElementById("error-msg").classList.add("hidden");
-      updateOrderFormRules();
-      renderAllPackages();
+      currentItem = found;
+      document.getElementById("form-error").classList.add("hidden");
+      syncFormWithItem();
+      renderAll();
     }
 
-    function renderAllPackages() {
-      renderPackages(diamondPackages, "diamond-grid");
-      renderPackages(membershipPackages, "membership-grid");
-      renderPackages(likePackages, "like-grid");
-      renderPackages(botPackages, "bot-grid");
+    function renderAll() {
+      renderGrid(diamondList, "diamond-grid");
+      renderGrid(membershipList, "membership-grid");
+      renderGrid(likeList, "like-grid");
+      renderGrid(botList, "bot-grid");
     }
 
-    function sendWhatsAppOrder() {
-      const primaryUid = document.getElementById("primary-uid").value.trim();
+    function submitOrderToWhatsApp() {
+      const primaryId = document.getElementById("primary-id").value.trim();
       const adminUid = document.getElementById("admin-uid").value.trim();
-      const paymentInfo = document.getElementById("payment-info").value.trim();
-      const errorMsg = document.getElementById("error-msg");
+      const senderInfo = document.getElementById("sender-info").value.trim();
+      const errorEl = document.getElementById("form-error");
 
-      if (!primaryUid) {
-        errorMsg.textContent =
-          selectedPackage.uidMode === "uid"
+      if (!primaryId) {
+        errorEl.textContent =
+          currentItem.uidMode === "uid"
             ? "দয়া করে আপনার Game UID লিখুন।"
-            : "দয়া করে আপনার Guild UID লিখুন।";
-        errorMsg.classList.remove("hidden");
+            : "দয়া করে Guild UID লিখুন।";
+        errorEl.classList.remove("hidden");
         return;
       }
 
-      if (selectedPackage.uidMode === "guild_and_admin" && !adminUid) {
-        errorMsg.textContent = "এই বট প্যাকেজের জন্য Admin UID আবশ্যক।";
-        errorMsg.classList.remove("hidden");
+      if (currentItem.uidMode === "guild_and_admin" && !adminUid) {
+        errorEl.textContent =
+          "এই বট প্যাকেজের জন্য Guild UID এবং Admin UID দুটোই লিখুন।";
+        errorEl.classList.remove("hidden");
         return;
       }
 
-      errorMsg.classList.add("hidden");
+      errorEl.classList.add("hidden");
 
       const lines = [
         `🎮 *${SHOP_NAME} - NEW ORDER*`,
-        `📦 Package: ${selectedPackage.name}`,
-        `💰 Price: ${selectedPackage.price.toLocaleString()} TK`
+        `📦 Package: ${currentItem.name}`,
+        `💰 Price: ${currentItem.price.toLocaleString()} TK`
       ];
 
-      if (selectedPackage.uidMode === "guild_only") {
-        lines.push(`🏰 Guild UID: ${primaryUid}`);
-      } else if (selectedPackage.uidMode === "guild_and_admin") {
-        lines.push(`🏰 Guild UID: ${primaryUid}`);
-        lines.push(`🛡️ Admin UID: ${adminUid}`);
+      if (currentItem.uidMode === "guild_only") {
+        lines.push(`🛡️ Guild UID: ${primaryId}`);
+      } else if (currentItem.uidMode === "guild_and_admin") {
+        lines.push(`🛡️ Guild UID: ${primaryId}`);
+        lines.push(`👑 Admin UID: ${adminUid}`);
       } else {
-        lines.push(`🆔 Game UID: ${primaryUid}`);
+        lines.push(`🆔 Game UID: ${primaryId}`);
       }
 
-      lines.push(`💳 bKash Personal (Send Money Only): ${BKASH_NUMBER}`);
+      lines.push(`💳 bKash Personal (Send Money Only): ${BKASH_NO}`);
 
-      if (paymentInfo) {
-        lines.push(`🧾 Sender / TrxID: ${paymentInfo}`);
+      if (senderInfo) {
+        lines.push(`🧾 Sender / TrxID: ${senderInfo}`);
       }
 
       lines.push("📩 Rule: টাকা পাঠিয়ে Payment Screenshot + UID দিন।");
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      const waUrl = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
-    updateOrderFormRules();
-    renderAllPackages();
+    syncFormWithItem();
+    renderAll();
   </script>
 </body>
 </html>
