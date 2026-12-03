@@ -263,7 +263,7 @@
     ];
 
     const likePackages = [
-      { id: "l_6k", name: "6K Likes", price: 220, mode: "uid_only", note: "Only UID" },
+      { id: "l_6k", name: "6,600 Likes", price: 220, mode: "uid_only", note: "Only UID" },
       { id: "l_30k", name: "30K Likes", price: 3500, mode: "uid_only", note: "Only UID" }
     ];
 
@@ -379,10 +379,12 @@
       lines.push(`💳 bKash Personal (Send Money Only): ${BKASH_NUMBER}`);
 
       if (senderVal) {
-        lines.push(`🧾 Sender / TrxID: ${senderVal}`);
+        lines.push(`🧾 Sender / TrxID: ${senderVal}`)
       }
 
-      lines.push("📸 Note: Payment Screenshot দিন।");
+
+
+
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
