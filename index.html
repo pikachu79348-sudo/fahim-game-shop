@@ -105,7 +105,7 @@
                         </span>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-                        ⚡ Fast Delivery • 100% Trusted • Private Owner Order System
+                        ⚡ Fast Delivery • 100% Trusted • Live Serial & Owner Receipts
                     </p>
                 </div>
             </a>
@@ -116,7 +116,7 @@
                     <span id="headerAccountLabel">Google Login</span>
                 </button>
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
-                    <i class="fa-solid fa-lock text-cyan-400" id="orderListLockIcon"></i>
+                    <i class="fa-solid fa-receipt text-cyan-400"></i>
                     <span>Order List</span>
                     <span id="orderBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-cyan-400 text-slate-950">0</span>
                 </button>
@@ -146,7 +146,7 @@
                             <i class="fa-solid fa-bolt"></i> ⚡ Fast Delivery
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-bold text-emerald-300">
-                            <i class="fa-solid fa-shield-halved"></i> 🔒 Private Receipts (Owner Only)
+                            <i class="fa-solid fa-shield-halved"></i> 100% Trusted
                         </span>
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                         </button>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        📌 Send Money করে অর্ডার সাবমিট করুন—অর্ডার রিসিট শুধু Owner-এর কাছে সংরক্ষিত থাকবে।
+                        📌 Send Money করে অর্ডার সাবমিট করুন—Member-রা শুধু লাইভ সিরিয়াল (ইমেইল + প্যাকেজ + Pending/Completed) দেখবে, ফুল রিসিট শুধু Owner দেখবে।
                     </p>
                 </div>
             </div>
@@ -391,7 +391,7 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
                 <h4 class="text-base font-black text-white">FAHIM GAME SHOP</h4>
-                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Private Owner Order List</p>
+                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Live Serial & Owner Receipts</p>
             </div>
             <div class="text-xs text-slate-400 space-y-1">
                 <p>bKash Personal (Send Money Only): <span class="text-pink-400 font-bold">01814479348</span></p>
@@ -413,7 +413,7 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-black text-white">Google Login</h3>
-                        <p class="text-xs text-slate-400">শুধু Owner email-এ Order Receipts দেখা যাবে</p>
+                        <p class="text-xs text-slate-400">Owner: Full Receipt • Member: Live Serial (Max 10)</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGoogleLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
@@ -430,7 +430,7 @@
 
             <!-- Fallback Gmail Selector when Client ID is not configured -->
             <form id="fallbackGoogleForm" onsubmit="handleFallbackGoogleLogin(event)" class="space-y-3 pt-1 border-t border-slate-800">
-                <p class="text-[11px] text-amber-300/90 font-semibold">Client ID সেট না থাকলে Gmail দিয়ে test login করুন:</p>
+                <p class="text-[11px] text-amber-300/90 font-semibold">Client ID সেট না থাকলে Gmail দিয়ে login করুন:</p>
                 <input type="email" id="fallbackGmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition">
                 <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
                     Continue with Google Gmail
@@ -439,7 +439,7 @@
         </div>
     </div>
 
-    <!-- Order Submitted Confirmation Modal (Shows only the customer's own newly placed receipt once) -->
+    <!-- Order Submitted Confirmation Modal (Shows only the customer's own newly placed receipt) -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
             <div class="text-center space-y-2">
@@ -447,7 +447,7 @@
                     <i class="fa-solid fa-check"></i>
                 </div>
                 <h3 class="text-xl font-black text-white">Order Submitted!</h3>
-                <p class="text-xs text-slate-300">আপনার অর্ডার রিসিটটি নিচে দেওয়া হলো। অন্য কোনো কাস্টমারের রিসিট গোপন রাখা হয়েছে।</p>
+                <p class="text-xs text-slate-300">আপনার অর্ডার রিসিটটি নিচে দেওয়া হলো। অন্য কোনো মেম্বারের রিসিট দেখা যাবে না।</p>
             </div>
 
             <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
@@ -484,7 +484,7 @@
         </div>
     </div>
 
-    <!-- Order List Slide-Over Drawer (Strictly Owner Only) -->
+    <!-- Order List Slide-Over Drawer (Member: Live Serial Max 10 | Owner: Full Receipts) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
@@ -492,8 +492,8 @@
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg shrink-0"></i>
-                        <h3 class="text-lg font-black text-white truncate">Order Receipts</h3>
-                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/35 shrink-0">Locked</span>
+                        <h3 id="drawerTitle" class="text-lg font-black text-white truncate">Live Serial (Top 10)</h3>
+                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0">Member</span>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" id="roleToggleBtn" onclick="openGoogleLoginModal()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition">
@@ -505,7 +505,7 @@
                     </div>
                 </div>
 
-                <!-- Owner Controls (Hidden when not Owner) -->
+                <!-- Owner Controls (Hidden for Members) -->
                 <div id="ownerOrderControls" class="hidden space-y-3 pt-1">
                     <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800" id="orderFilterTabs">
                         <button type="button" onclick="setOrderStatusFilter('all')" data-filter="all" class="ord-filter-btn py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 text-slate-950 transition">
@@ -529,7 +529,7 @@
             <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
 
             <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Only Owner can view order receipts</p>
+                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Member mode • Live 10 serials only</p>
                 <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition shrink-0">
                     <i class="fa-solid fa-trash-can mr-1"></i>Clear History
                 </button>
@@ -542,6 +542,7 @@
         const BKASH_NUMBER = '01814479348';
         const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
         const GOOGLE_AUTH_STORAGE_KEY = 'fahim_game_shop_google_user';
+        const MEMBER_SERIAL_LIMIT = 10;
 
         // Set your Google OAuth Web Client ID and your Owner Gmail address
         const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
@@ -654,8 +655,8 @@
             renderOrdersHistory();
             showToast(
                 role === 'owner'
-                    ? `Owner হিসেবে লগইন হয়েছে (${cleanEmail}) • Order Receipts Unlocked`
-                    : `Member হিসেবে লগইন হয়েছে (${cleanEmail}) • Order Receipts Hidden`,
+                    ? `Owner হিসেবে লগইন হয়েছে (${cleanEmail}) • Full Receipts Unlocked`
+                    : `Member হিসেবে লগইন হয়েছে (${cleanEmail}) • Live Serial View (Max 10)`,
                 role === 'owner' ? 'success' : 'info'
             );
         }
@@ -745,7 +746,7 @@
             localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
             updateRoleUI();
             renderOrdersHistory();
-            showToast('Logged out • Order Receipts Locked', 'info');
+            showToast('Logged out • Member serial view active', 'info');
         }
 
         function updateRoleUI() {
@@ -757,7 +758,7 @@
             const clearBtn = document.getElementById('clearHistoryBtn');
             const headerAccountLabel = document.getElementById('headerAccountLabel');
             const ownerControls = document.getElementById('ownerOrderControls');
-            const lockIcon = document.getElementById('orderListLockIcon');
+            const drawerTitle = document.getElementById('drawerTitle');
 
             if (isOwner) {
                 roleBadge.textContent = 'Owner';
@@ -765,28 +766,36 @@
                 roleToggleBtn.textContent = 'Logout';
                 roleToggleBtn.onclick = logoutGoogleAccount;
                 roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
-                roleHintText.textContent = `Owner (${session.email}) • Full receipt access`;
+                roleHintText.textContent = `Owner (${session.email}) • Full receipts & status control`;
                 clearBtn.classList.remove('hidden');
                 if (ownerControls) ownerControls.classList.remove('hidden');
                 if (headerAccountLabel) headerAccountLabel.textContent = 'Owner';
-                if (lockIcon) lockIcon.className = 'fa-solid fa-unlock text-emerald-400';
+                if (drawerTitle) drawerTitle.textContent = 'All Order Receipts';
             } else {
-                roleBadge.textContent = 'Private';
-                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/35 shrink-0';
+                roleBadge.textContent = 'Member';
+                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0';
                 roleToggleBtn.textContent = session.email ? 'Switch Gmail' : 'Google Login';
                 roleToggleBtn.onclick = openGoogleLoginModal;
                 roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition';
-                roleHintText.textContent = 'Order receipts are hidden from other customers';
+                roleHintText.textContent = `Member • Live ${MEMBER_SERIAL_LIMIT} serials (Email + Package + Status only)`;
                 clearBtn.classList.add('hidden');
                 if (ownerControls) ownerControls.classList.add('hidden');
-                if (headerAccountLabel) headerAccountLabel.textContent = session.email ? 'Customer' : 'Google Login';
-                if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-cyan-400';
+                if (headerAccountLabel) headerAccountLabel.textContent = session.email ? 'Member' : 'Google Login';
+                if (drawerTitle) drawerTitle.textContent = `Live Serial (Top ${MEMBER_SERIAL_LIMIT})`;
             }
         }
 
         function normalizeOrderStatus(ord) {
             const raw = String(ord?.status || '').toLowerCase();
             return raw === 'completed' ? 'completed' : 'pending';
+        }
+
+        function maskBuyerEmail(email) {
+            const clean = String(email || '').trim().toLowerCase();
+            if (!clean || !clean.includes('@')) return 'Guest Member';
+            const [localPart, domain] = clean.split('@');
+            if (localPart.length <= 2) return `${localPart[0] || '*'}***@${domain}`;
+            return `${localPart.slice(0, 2)}***@${domain}`;
         }
 
         function renderStoreCatalog() {
@@ -1139,7 +1148,7 @@
 
         function copySingleOrder(orderId) {
             if (!isOwnerAuthenticated()) {
-                showToast('শুধু Owner order receipt কপি করতে পারেন', 'error');
+                showToast('শুধু Owner full receipt কপি করতে পারেন', 'error');
                 return;
             }
             const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
@@ -1166,33 +1175,17 @@
             const container = document.getElementById('ordersListContainer');
             const isOwner = isOwnerAuthenticated();
 
-            // Never expose order counts to non-owners
-            if (isOwner && orders.length > 0) {
-                const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
-                badge.textContent = pendingCount > 0 ? `${pendingCount}` : `${orders.length}`;
+            // Member sees top 10 live serial count; Owner sees pending/total count
+            if (orders.length > 0) {
+                if (isOwner) {
+                    const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
+                    badge.textContent = pendingCount > 0 ? `${pendingCount}` : `${orders.length}`;
+                } else {
+                    badge.textContent = `${Math.min(orders.length, MEMBER_SERIAL_LIMIT)}`;
+                }
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
-            }
-
-            // Strictly block non-owners from viewing any stored receipts
-            if (!isOwner) {
-                container.innerHTML = `
-                    <div class="text-center py-12 px-3 space-y-3">
-                        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center justify-center mx-auto text-2xl">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <p class="text-sm font-extrabold text-white">Order Receipts Protected</p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            অন্য কোনো কাস্টমার যাতে অর্ডার রিসিট দেখতে না পারে, সেজন্য রিসিট তালিকা শুধু <strong>Owner</strong>-এর জন্য সংরক্ষিত।
-                        </p>
-                        <button type="button" onclick="openGoogleLoginModal()" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition">
-                            <i class="fa-brands fa-google"></i>
-                            <span>Owner Gmail Login</span>
-                        </button>
-                    </div>
-                `;
-                return;
             }
 
             if (orders.length === 0) {
@@ -1202,12 +1195,43 @@
                             <i class="fa-solid fa-box-open"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-300">এখনো কোনো অর্ডার নেই</p>
-                        <p class="text-xs text-slate-500">নতুন অর্ডার আসলে এখানে রিসিট দেখা যাবে।</p>
+                        <p class="text-xs text-slate-500">প্যাকেজ সিলেক্ট করে অর্ডার করুন।</p>
                     </div>
                 `;
                 return;
             }
 
+            // Member view: strictly serial #1 to #10 showing only masked email, package, and Pending/Completed status
+            if (!isOwner) {
+                const topTenOrders = orders.slice(0, MEMBER_SERIAL_LIMIT);
+                container.innerHTML = topTenOrders.map((ord, idx) => {
+                    const isCompleted = normalizeOrderStatus(ord) === 'completed';
+                    const statusLabel = isCompleted ? 'Completed' : 'Pending';
+                    const statusBadgeClass = isCompleted
+                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                        : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-slate-900 border ${isCompleted ? 'border-emerald-500/25' : 'border-slate-800'} flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-7 h-7 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
+                                    #${idx + 1}
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-mono text-cyan-300 truncate">${maskBuyerEmail(ord.googleEmail)}</p>
+                                    <p class="text-sm font-bold text-white truncate">${ord.packageName}</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border shrink-0 ${statusBadgeClass}">
+                                ${isCompleted ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-regular fa-clock mr-1"></i>'}${statusLabel}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+                return;
+            }
+
+            // Owner view: full receipt details, status toggle, search & filter
             const filteredOrders = orders.filter(ord => {
                 const st = normalizeOrderStatus(ord);
                 if (orderStatusFilter !== 'all' && st !== orderStatusFilter) return false;
@@ -1218,7 +1242,8 @@
                         ord.packageName,
                         ord.detailsText,
                         ord.trxId,
-                        ord.senderBkash
+                        ord.senderBkash,
+                        ord.googleEmail
                     ].filter(Boolean).join(' ').toLowerCase();
                     if (!haystack.includes(orderSearchTerm)) return false;
                 }
@@ -1257,6 +1282,7 @@
                         </div>
 
                         <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
+                            ${ord.googleEmail ? `<p>Email: <span class="font-mono text-cyan-300 break-all">${ord.googleEmail}</span></p>` : ''}
                             <p class="text-slate-300 break-all">${ord.detailsText}</p>
                             <p>Sender: <span class="font-mono text-slate-200">${ord.senderBkash || '-'}</span> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
                             ${ord.createdAt ? `<p class="text-[11px] text-slate-500">Created: ${ord.createdAt}</p>` : ''}
