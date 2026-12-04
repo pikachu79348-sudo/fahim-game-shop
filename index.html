@@ -119,7 +119,7 @@
                 </a>
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
-                    <span>Order List</span>
+                    <span>My Slip</span>
                     <span id="orderBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-cyan-400 text-slate-950">0</span>
                 </button>
             </div>
@@ -172,7 +172,7 @@
                             </button>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            📌 Send Money করে অর্ডার সাবমিট করুন এবং Order List থেকে ডিটেইলস কপি করে নিন।
+                            📌 Send Money করে অর্ডার সাবমিট করুন এবং আপনার Order Slip দেখে নিন।
                         </p>
                     </div>
                 </div>
@@ -393,13 +393,16 @@
             </div>
         </div>
 
-        <!-- ADMIN DASHBOARD VIEW (ONLY ACCESSIBLE VIA #admin) -->
+        <!-- OWNER & ADMIN DASHBOARD (#admin) -->
         <section id="adminDashboardView" class="hidden glass-panel border border-slate-800 rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">OWNER PANEL</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Order List & Management</h2>
-                    <p id="adminSessionStatus" class="text-xs sm:text-sm text-slate-400 mt-1">Sign in with authorized owner account.</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">MANAGEMENT PANEL</span>
+                        <span id="roleBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">MEMBER</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-1">All Customer Orders</h2>
+                    <p id="adminSessionStatus" class="text-xs sm:text-sm text-slate-400 mt-1">Sign in with authorized account.</p>
                 </div>
                 <div class="flex items-center gap-2.5">
                     <button type="button" id="adminGoogleLoginBtn" onclick="loginAdminGoogle()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition active:scale-95">
@@ -412,9 +415,29 @@
                 </div>
             </div>
 
+            <!-- Owner Only: Add / Remove Admins -->
+            <div id="ownerAdminManager" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-amber-300"><i class="fa-solid fa-crown mr-1.5"></i>Owner Role Manager</h3>
+                        <p class="text-xs text-slate-400">Jare Gmail diben, se Admin hisebe sob customer order dekhte ar manage korte parbe.</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleAddAdmin(event)" class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="email" id="newAdminEmailInput" required placeholder="Enter Gmail to make Admin (e.g. friend@gmail.com)" class="flex-grow px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400 transition">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm whitespace-nowrap transition active:scale-95">
+                        <i class="fa-solid fa-user-plus mr-1"></i> Add Admin
+                    </button>
+                </form>
+
+                <div id="adminsListContainer" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- All Customer Orders List (Only Owner / Admins Can View) -->
             <div id="adminOrdersList" class="space-y-3">
                 <div class="text-center py-10 text-slate-400 text-sm">
-                    Owner login korle live orders ekhane dekhabe.
+                    Owner/Admin login korle sob customer order ekhane dekhabe.
                 </div>
             </div>
         </section>
@@ -437,14 +460,14 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Order List Slide-Over Drawer -->
+    <!-- Customer Own Order Slip Drawer (Only shows customer's own submitted slip on their device) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
-                    <h3 class="text-lg font-black text-white">Order List</h3>
+                    <i class="fa-solid fa-receipt text-cyan-400 text-lg"></i>
+                    <h3 class="text-lg font-black text-white">My Submitted Slip</h3>
                 </div>
                 <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -474,6 +497,8 @@
             query,
             orderBy,
             doc,
+            getDoc,
+            setDoc,
             updateDoc,
             deleteDoc,
             serverTimestamp
@@ -481,7 +506,8 @@
 
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
-        const ADMIN_EMAIL = 'pikachu79348@gmail.com';
+        const OWNER_EMAIL = 'pikachu79348@gmail.com';
+        const LOCAL_SLIP_KEY = 'fahim_game_shop_my_slip';
 
         const firebaseConfig = {
             apiKey: "AIzaSyCG2MAJ47MQoOU8vYXC_EzBIHnZSGbueMs",
@@ -498,7 +524,7 @@
         const db = getFirestore(app);
         const googleProvider = new GoogleAuthProvider();
 
-        // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
+        // 37 Packages: 26 Diamond + 3 Membership + 2 Like + 6 Guild Bot
         const catalogData = [
             // UID Diamond Price List (26)
             { id: 'd1', category: 'diamond', fieldMode: 'uid_only', name: '25 💎 Diamond', price: 23, icon: '💎', tag: '' },
@@ -549,12 +575,13 @@
         let selectedPackage = catalogData[0];
         let activeCategory = 'all';
         let searchTerm = '';
-        let unsubscribeAdminOrders = null;
+        let unsubscribeOrders = null;
+        let unsubscribeAdmins = null;
 
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
-            renderOrdersHistory();
+            renderCustomerSlip();
             checkHashRoute();
             window.addEventListener('hashchange', checkHashRoute);
         });
@@ -795,20 +822,14 @@
 
             lines.push(`Sender bKash: ${ord.senderBkash}`);
             lines.push(`TrxID: ${ord.trxId}`);
-            if (ord.screenshotName && ord.screenshotName !== 'Not attached on web') {
+            if (ord.screenshotName && ord.screenshotName !== 'Not attached') {
                 lines.push(`Screenshot: ${ord.screenshotName}`);
             }
             return lines.join('\n');
         }
 
-        function copyOrderById(orderId, source = 'local') {
-            let found = null;
-            if (source === 'admin' && window._adminOrdersMap && window._adminOrdersMap[orderId]) {
-                found = window._adminOrdersMap[orderId];
-            } else {
-                const saved = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
-                found = saved.find(item => item.orderId === orderId);
-            }
+        function copyAdminOrderById(code) {
+            const found = window._adminOrdersMap && window._adminOrdersMap[code];
             if (!found) return;
             copyToClipboard(formatOrderCopyText(found), `#${found.orderId} কপি হয়েছে!`);
         }
@@ -832,7 +853,7 @@
             const botName = document.getElementById('botNameInput').value.trim();
             const senderBkash = document.getElementById('senderBkash').value.trim();
             const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
-            const screenshotName = document.getElementById('screenshotFile').files?.[0]?.name || 'Not attached on web';
+            const screenshotName = document.getElementById('screenshotFile').files?.[0]?.name || 'Not attached';
 
             if (!primaryVal || !senderBkash || !trxId) {
                 showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন!', 'error');
@@ -875,19 +896,19 @@
                     ...record,
                     createdAt: serverTimestamp()
                 });
+                showToast(`#${record.orderId} অর্ডার সাবমিট হয়েছে!`, 'success');
             } catch (err) {
-                console.error('Firestore order error:', err);
+                console.error('Order submit error:', err);
+                showToast('Firestore Rules check korun (order create permission lagbe)', 'error');
             } finally {
                 submitBtn.disabled = false;
             }
 
-            const saved = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
-            saved.unshift(record);
-            localStorage.setItem('fahim_game_shop_v3_orders', JSON.stringify(saved));
-
-            renderOrdersHistory();
-            toggleOrdersDrawer(true);
-            showToast(`#${record.orderId} Order List-এ যুক্ত হয়েছে`, 'success');
+            // Save only this customer's own slip locally on their browser
+            const mySlips = JSON.parse(localStorage.getItem(LOCAL_SLIP_KEY) || '[]');
+            mySlips.unshift(record);
+            localStorage.setItem(LOCAL_SLIP_KEY, JSON.stringify(mySlips));
+            renderCustomerSlip();
 
             document.getElementById('trxIdInput').value = '';
             document.getElementById('adminUidInput').value = '';
@@ -896,38 +917,36 @@
             document.getElementById('screenshotLabel').textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
         }
 
-        function renderOrdersHistory() {
-            const orders = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
+        function renderCustomerSlip() {
+            const slips = JSON.parse(localStorage.getItem(LOCAL_SLIP_KEY) || '[]');
             const badge = document.getElementById('orderBadgeCount');
             const container = document.getElementById('ordersListContainer');
 
-            if (orders.length > 0) {
-                badge.textContent = orders.length;
+            if (slips.length > 0) {
+                badge.textContent = slips.length;
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
             }
 
-            if (orders.length === 0) {
+            if (slips.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-12 space-y-2">
                         <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center mx-auto text-xl">
                             <i class="fa-solid fa-box-open"></i>
                         </div>
-                        <p class="text-sm font-bold text-slate-300">এখনো কোনো অর্ডার নেই</p>
-                        <p class="text-xs text-slate-500">প্যাকেজ সিলেক্ট করে অর্ডার করুন।</p>
+                        <p class="text-sm font-bold text-slate-300">এখনো কোনো অর্ডার স্লিপ নেই</p>
+                        <p class="text-xs text-slate-500">প্যাকেজ সিলেক্ট করে অর্ডার সাবমিট করুন।</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = orders.map(ord => `
+            container.innerHTML = slips.map(ord => `
                 <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
-                        <button type="button" onclick="copyOrderById('${ord.orderId}', 'local')" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-[11px] font-bold flex items-center gap-1 transition active:scale-95">
-                            <i class="fa-regular fa-copy"></i> Copy
-                        </button>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Submitted</span>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
@@ -935,7 +954,7 @@
                     </div>
                     <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
                         <p class="text-slate-300 break-all">${ord.detailsText}</p>
-                        <p>bKash: <strong class="text-slate-200">${ord.senderBkash}</strong> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
+                        <p>TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
                     </div>
                 </div>
             `).join('');
@@ -944,7 +963,7 @@
         function toggleOrdersDrawer(show) {
             const drawer = document.getElementById('ordersDrawer');
             if (show) {
-                renderOrdersHistory();
+                renderCustomerSlip();
                 drawer.classList.remove('hidden');
             } else {
                 drawer.classList.add('hidden');
@@ -965,40 +984,52 @@
             showToast('Signed Out', 'info');
         }
 
-        onAuthStateChanged(auth, (user) => {
-            if (unsubscribeAdminOrders) {
-                unsubscribeAdminOrders();
-                unsubscribeAdminOrders = null;
+        async function handleAddAdmin(e) {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user || user.email !== OWNER_EMAIL) {
+                showToast('Only Owner can add admins', 'error');
+                return;
             }
+            const input = document.getElementById('newAdminEmailInput');
+            const targetEmail = input.value.trim().toLowerCase();
+            if (!targetEmail || !targetEmail.includes('@')) return;
 
-            const statusEl = document.getElementById('adminSessionStatus');
-            const loginBtn = document.getElementById('adminGoogleLoginBtn');
-            const logoutBtn = document.getElementById('adminGoogleLogoutBtn');
+            try {
+                await setDoc(doc(db, 'admins', targetEmail), {
+                    email: targetEmail,
+                    role: 'admin',
+                    addedBy: OWNER_EMAIL,
+                    createdAt: serverTimestamp()
+                });
+                input.value = '';
+                showToast(`${targetEmail} Admin added!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to add admin', 'error');
+            }
+        }
+
+        async function removeAdminEmail(email) {
+            const user = auth.currentUser;
+            if (!user || user.email !== OWNER_EMAIL) return;
+            try {
+                await deleteDoc(doc(db, 'admins', email));
+                showToast(`${email} removed from Admin`, 'info');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to remove admin', 'error');
+            }
+        }
+
+        function startAdminOrdersListener() {
+            if (unsubscribeOrders) unsubscribeOrders();
             const listEl = document.getElementById('adminOrdersList');
-
-            if (!user) {
-                statusEl.textContent = 'Not signed in';
-                loginBtn.classList.remove('hidden');
-                logoutBtn.classList.add('hidden');
-                listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Authorized owner account diye sign in korun.</div>`;
-                return;
-            }
-
-            loginBtn.classList.add('hidden');
-            logoutBtn.classList.remove('hidden');
-
-            if (user.email !== ADMIN_EMAIL) {
-                statusEl.textContent = 'Unauthorized account';
-                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm font-semibold">Access denied. Unauthorized account.</div>`;
-                return;
-            }
-
-            statusEl.textContent = 'Owner Session Active';
             const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
 
-            unsubscribeAdminOrders = onSnapshot(q, (snap) => {
+            unsubscribeOrders = onSnapshot(q, (snap) => {
                 if (snap.empty) {
-                    listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No orders found yet.</div>`;
+                    listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No customer orders yet.</div>`;
                     return;
                 }
 
@@ -1026,7 +1057,7 @@
                             <p class="text-slate-400 text-xs">bKash: <strong class="text-pink-300">${d.senderBkash || ''}</strong> • TrxID: <strong class="font-mono text-white">${d.trxId || ''}</strong> • Photo: ${d.screenshotName || 'N/A'}</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button type="button" onclick="copyOrderById('${displayCode}', 'admin')" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-bold text-xs flex items-center gap-1 transition">
+                            <button type="button" onclick="copyAdminOrderById('${displayCode}')" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-bold text-xs flex items-center gap-1 transition">
                                 <i class="fa-regular fa-copy"></i> Copy
                             </button>
                             <button type="button" data-doc-id="${id}" data-act="complete" class="admin-act-btn px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
@@ -1056,8 +1087,95 @@
                 });
             }, (err) => {
                 console.error(err);
-                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm">Firestore Rules check korun: orders read permission lagbe.</div>`;
+                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm">Permission denied. Check Firestore rules.</div>`;
             });
+        }
+
+        function startAdminsListListener() {
+            if (unsubscribeAdmins) unsubscribeAdmins();
+            const container = document.getElementById('adminsListContainer');
+            unsubscribeAdmins = onSnapshot(collection(db, 'admins'), (snap) => {
+                container.innerHTML = '';
+                if (snap.empty) {
+                    container.innerHTML = `<span class="text-xs text-slate-500">No extra admins added yet.</span>`;
+                    return;
+                }
+                snap.forEach(docSnap => {
+                    const adm = docSnap.data();
+                    const chip = document.createElement('div');
+                    chip.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs';
+                    chip.innerHTML = `
+                        <span class="text-slate-200 font-semibold">${adm.email}</span>
+                        <button type="button" data-rem="${adm.email}" class="rem-adm-btn text-rose-400 hover:text-rose-300 font-bold" title="Remove Admin">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    `;
+                    container.appendChild(chip);
+                });
+
+                container.querySelectorAll('.rem-adm-btn').forEach(btn => {
+                    btn.addEventListener('click', () => removeAdminEmail(btn.getAttribute('data-rem')));
+                });
+            });
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+            if (unsubscribeAdmins) { unsubscribeAdmins(); unsubscribeAdmins = null; }
+
+            const statusEl = document.getElementById('adminSessionStatus');
+            const loginBtn = document.getElementById('adminGoogleLoginBtn');
+            const logoutBtn = document.getElementById('adminGoogleLogoutBtn');
+            const roleBadge = document.getElementById('roleBadge');
+            const ownerBox = document.getElementById('ownerAdminManager');
+            const listEl = document.getElementById('adminOrdersList');
+
+            ownerBox.classList.add('hidden');
+            roleBadge.classList.add('hidden');
+
+            if (!user) {
+                statusEl.textContent = 'Not signed in';
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Owner/Admin Google account diye sign in korun.</div>`;
+                return;
+            }
+
+            loginBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+
+            const isOwnerUser = user.email === OWNER_EMAIL;
+            let isAuthorizedAdmin = isOwnerUser;
+
+            if (!isOwnerUser && user.email) {
+                try {
+                    const adminDoc = await getDoc(doc(db, 'admins', user.email.toLowerCase()));
+                    if (adminDoc.exists()) {
+                        isAuthorizedAdmin = true;
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            if (!isAuthorizedAdmin) {
+                statusEl.textContent = 'Access restricted';
+                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm font-semibold">Access denied. Only authorized Owner & Admins can view customer orders.</div>`;
+                return;
+            }
+
+            roleBadge.classList.remove('hidden');
+            if (isOwnerUser) {
+                roleBadge.textContent = 'OWNER';
+                statusEl.textContent = 'Owner Session Active';
+                ownerBox.classList.remove('hidden');
+                startAdminsListListener();
+            } else {
+                roleBadge.textContent = 'ADMIN';
+                statusEl.textContent = 'Admin Session Active';
+            }
+
+            startAdminOrdersListener();
         });
 
         function showToast(message, type = 'info') {
@@ -1092,10 +1210,11 @@
         window.verifyIdInput = verifyIdInput;
         window.handleOrderSubmit = handleOrderSubmit;
         window.handleScreenshotChange = handleScreenshotChange;
-        window.copyOrderById = copyOrderById;
+        window.copyAdminOrderById = copyAdminOrderById;
         window.switchMainView = switchMainView;
         window.loginAdminGoogle = loginAdminGoogle;
         window.logoutAdminGoogle = logoutAdminGoogle;
+        window.handleAddAdmin = handleAddAdmin;
     </script>
 </body>
 </html>
