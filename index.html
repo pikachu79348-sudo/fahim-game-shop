@@ -160,7 +160,7 @@
                         </button>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        📌 Send Money করে অর্ডার সাবমিট করুন—অর্ডার সরাসরি Owner Order List-এ জমা হবে।
+                        📌 Send Money করে অর্ডার সাবমিট করুন—অর্ডার সরাসরি Order List-এ জমা হবে।
                     </p>
                 </div>
             </div>
@@ -386,7 +386,7 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
                 <h4 class="text-base font-black text-white">FAHIM GAME SHOP</h4>
-                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Direct Owner Order List</p>
+                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Direct Order List</p>
             </div>
             <div class="text-xs text-slate-400 space-y-1">
                 <p>bKash Personal (Send Money Only): <span class="text-pink-400 font-bold">01814479348</span></p>
@@ -398,7 +398,7 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Order Submitted Confirmation Modal (No WhatsApp) -->
+    <!-- Order Submitted Confirmation Modal -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
             <div class="text-center space-y-2">
@@ -406,7 +406,7 @@
                     <i class="fa-solid fa-check"></i>
                 </div>
                 <h3 class="text-xl font-black text-white">Order Submitted!</h3>
-                <p class="text-xs text-slate-300">আপনার অর্ডারটি Owner Order List-এ যুক্ত হয়েছে। Status Order List থেকে দেখা যাবে।</p>
+                <p class="text-xs text-slate-300">আপনার অর্ডারটি Order List-এ যুক্ত হয়েছে। Status Order List থেকে দেখা যাবে।</p>
             </div>
 
             <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
@@ -446,20 +446,20 @@
         </div>
     </div>
 
-    <!-- Owner Order List Slide-Over Drawer -->
+    <!-- Order List Slide-Over Drawer (With Member/Owner Role + Filter + Search + Complete) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
             <div class="space-y-3 border-b border-slate-800 pb-4">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2">
                         <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg"></i>
-                        <h3 class="text-lg font-black text-white">Owner Order List</h3>
+                        <h3 class="text-lg font-black text-white">Order List</h3>
+                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">Member</span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="syncOrdersFromSheet(true)" title="Sync from Sheet" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold flex items-center gap-1 transition">
-                            <i class="fa-solid fa-rotate"></i>
-                            <span>Sync</span>
+                        <button type="button" id="roleToggleBtn" onclick="toggleOwnerRole()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition">
+                            Owner Login
                         </button>
                         <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                             <i class="fa-solid fa-xmark"></i>
@@ -490,9 +490,9 @@
             <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
 
             <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p id="sheetSyncStatusText" class="text-[11px] text-slate-400">Local + Sheet List</p>
-                <button type="button" onclick="clearAllOrders()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
-                    <i class="fa-solid fa-trash-can mr-1"></i>Clear Local
+                <p id="roleHintText" class="text-[11px] text-slate-400">Member view • PIN: 2026 for Owner</p>
+                <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i>Clear History
                 </button>
             </div>
         </div>
@@ -502,8 +502,8 @@
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
         const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
-        // Apnar Google Apps Script Web App URL ekhane bosaben:
-        const SHEET_WEBHOOK_URL = '';
+        const OWNER_PIN = '2026';
+        const ROLE_STORAGE_KEY = 'fahim_game_shop_role';
 
         // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
         const catalogData = [
@@ -559,11 +559,57 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
+            updateRoleUI();
             renderOrdersHistory();
-            if (SHEET_WEBHOOK_URL) {
-                syncOrdersFromSheet(false);
-            }
         });
+
+        function getCurrentRole() {
+            return sessionStorage.getItem(ROLE_STORAGE_KEY) === 'owner' ? 'owner' : 'member';
+        }
+
+        function updateRoleUI() {
+            const isOwner = getCurrentRole() === 'owner';
+            const roleBadge = document.getElementById('roleBadge');
+            const roleToggleBtn = document.getElementById('roleToggleBtn');
+            const roleHintText = document.getElementById('roleHintText');
+            const clearBtn = document.getElementById('clearHistoryBtn');
+
+            if (isOwner) {
+                roleBadge.textContent = 'Owner';
+                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+                roleToggleBtn.textContent = 'Lock';
+                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
+                roleHintText.textContent = 'Owner mode active • Can update status';
+                clearBtn.classList.remove('hidden');
+            } else {
+                roleBadge.textContent = 'Member';
+                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
+                roleToggleBtn.textContent = 'Owner Login';
+                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition';
+                roleHintText.textContent = 'Member view • PIN: 2026 for Owner';
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function toggleOwnerRole() {
+            if (getCurrentRole() === 'owner') {
+                sessionStorage.removeItem(ROLE_STORAGE_KEY);
+                updateRoleUI();
+                renderOrdersHistory();
+                showToast('Member view active', 'info');
+                return;
+            }
+
+            const pin = prompt('Owner PIN din:');
+            if (pin === OWNER_PIN) {
+                sessionStorage.setItem(ROLE_STORAGE_KEY, 'owner');
+                updateRoleUI();
+                renderOrdersHistory();
+                showToast('Owner mode unlocked!', 'success');
+            } else if (pin !== null) {
+                showToast('Vul PIN!', 'error');
+            }
+        }
 
         function normalizeOrderStatus(ord) {
             const raw = String(ord?.status || '').toLowerCase();
@@ -769,44 +815,7 @@
             }
         }
 
-        async function postToSheet(payload) {
-            if (!SHEET_WEBHOOK_URL) return false;
-            try {
-                await fetch(SHEET_WEBHOOK_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                return true;
-            } catch (err) {
-                return false;
-            }
-        }
-
-        async function syncOrdersFromSheet(showNotice = false) {
-            if (!SHEET_WEBHOOK_URL) {
-                if (showNotice) showToast('SHEET_WEBHOOK_URL সেট করা নেই (Local list সক্রিয়)', 'info');
-                return;
-            }
-            const statusText = document.getElementById('sheetSyncStatusText');
-            if (statusText) statusText.textContent = 'Syncing...';
-            try {
-                const res = await fetch(SHEET_WEBHOOK_URL);
-                const data = await res.json();
-                if (Array.isArray(data.orders)) {
-                    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(data.orders));
-                    renderOrdersHistory();
-                    if (statusText) statusText.textContent = 'Synced with Google Sheet';
-                    if (showNotice) showToast('Order List Sheet থেকে আপডেট হয়েছে', 'success');
-                }
-            } catch (err) {
-                if (statusText) statusText.textContent = 'Local + Sheet List';
-                if (showNotice) showToast('Sheet sync করা যায়নি, local list দেখানো হচ্ছে', 'error');
-            }
-        }
-
-        async function handleOrderSubmit(e) {
+        function handleOrderSubmit(e) {
             e.preventDefault();
 
             const primaryVal = document.getElementById('primaryIdInput').value.trim();
@@ -852,8 +861,6 @@
             const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             saved.unshift(record);
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(saved));
-
-            await postToSheet(record);
 
             latestOrder = record;
             renderOrdersHistory();
@@ -924,36 +931,31 @@
             renderOrdersHistory();
         }
 
-        async function toggleOrderCompleted(orderId) {
+        function toggleOrderCompleted(orderId) {
+            if (getCurrentRole() !== 'owner') {
+                showToast('শুধু Owner status পরিবর্তন করতে পারেন (PIN: 2026)', 'error');
+                return;
+            }
+
             const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             let changedToCompleted = false;
-            let completedTime = '';
 
             const updated = orders.map(ord => {
                 if (ord.orderId !== orderId) return ord;
                 const currentStatus = normalizeOrderStatus(ord);
                 const nextStatus = currentStatus === 'completed' ? 'pending' : 'completed';
                 changedToCompleted = nextStatus === 'completed';
-                completedTime = nextStatus === 'completed'
-                    ? new Date().toLocaleString('en-GB', { hour12: true })
-                    : '';
                 return {
                     ...ord,
                     status: nextStatus,
-                    completedAt: completedTime
+                    completedAt: nextStatus === 'completed'
+                        ? new Date().toLocaleString('en-GB', { hour12: true })
+                        : ''
                 };
             });
 
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updated));
             renderOrdersHistory();
-
-            await postToSheet({
-                action: 'update_status',
-                orderId,
-                status: changedToCompleted ? 'completed' : 'pending',
-                completedAt: completedTime
-            });
-
             showToast(
                 changedToCompleted
                     ? `Order #${orderId} Completed হিসেবে মার্ক করা হয়েছে!`
@@ -970,17 +972,22 @@
         }
 
         function clearAllOrders() {
+            if (getCurrentRole() !== 'owner') {
+                showToast('শুধু Owner history clear করতে পারেন', 'error');
+                return;
+            }
             const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             if (orders.length === 0) return;
             localStorage.removeItem(ORDERS_STORAGE_KEY);
             renderOrdersHistory();
-            showToast('Local order history clear করা হয়েছে', 'info');
+            showToast('Order history clear করা হয়েছে', 'info');
         }
 
         function renderOrdersHistory() {
             const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             const badge = document.getElementById('orderBadgeCount');
             const container = document.getElementById('ordersListContainer');
+            const isOwner = getCurrentRole() === 'owner';
 
             const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
 
@@ -1060,16 +1067,18 @@
                         </div>
 
                         <div class="flex items-center gap-2 pt-1">
-                            <button type="button" onclick="toggleOrderCompleted('${ord.orderId}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                                isCompleted
-                                    ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700'
-                                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold'
-                            }">
-                                <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
-                                <span>${isCompleted ? 'Mark Pending' : 'Mark Completed'}</span>
-                            </button>
+                            ${isOwner ? `
+                                <button type="button" onclick="toggleOrderCompleted('${ord.orderId}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                                    isCompleted
+                                        ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700'
+                                        : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold'
+                                }">
+                                    <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
+                                    <span>${isCompleted ? 'Mark Pending' : 'Mark Completed'}</span>
+                                </button>
+                            ` : ''}
 
-                            <button type="button" onclick="copySingleOrder('${ord.orderId}')" title="Copy Order Details" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1">
+                            <button type="button" onclick="copySingleOrder('${ord.orderId}')" title="Copy Order Details" class="${isOwner ? '' : 'flex-1'} py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
                                 <i class="fa-regular fa-copy"></i>
                                 <span>Copy</span>
                             </button>
@@ -1082,10 +1091,8 @@
         function toggleOrdersDrawer(show) {
             const drawer = document.getElementById('ordersDrawer');
             if (show) {
+                updateRoleUI();
                 renderOrdersHistory();
-                if (SHEET_WEBHOOK_URL) {
-                    syncOrdersFromSheet(false);
-                }
                 drawer.classList.remove('hidden');
             } else {
                 drawer.classList.add('hidden');
