@@ -85,7 +85,7 @@
 
     <!-- Top Announcement Bar -->
     <div class="bg-gradient-to-r from-cyan-600 via-sky-600 to-pink-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold tracking-wide">
-        💎 FREE FIRE OFFICIAL TOP-UP • ⚡ Fast Delivery | 100% Trusted | 📍 Only UID Needed Top up
+        💎 FREE FIRE OFFICIAL TOP-UP • ⚡ Fast Delivery | 100% Trusted | 🔐 Gmail + Name Login Required for Order
     </div>
 
     <!-- Sticky Header -->
@@ -105,7 +105,7 @@
                         </span>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-                        ⚡ Fast Delivery • 100% Trusted • Live Serial & Owner Receipts
+                        ⚡ Fast Delivery • 100% Trusted • Live Serial (Max 10)
                     </p>
                 </div>
             </a>
@@ -113,7 +113,7 @@
             <div class="flex items-center gap-2 sm:gap-3">
                 <button type="button" onclick="openGoogleLoginModal()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white transition active:scale-95">
                     <i class="fa-brands fa-google text-cyan-400"></i>
-                    <span id="headerAccountLabel">Google Login</span>
+                    <span id="headerAccountLabel">Account Login</span>
                 </button>
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
@@ -146,7 +146,7 @@
                             <i class="fa-solid fa-bolt"></i> ⚡ Fast Delivery
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-bold text-emerald-300">
-                            <i class="fa-solid fa-shield-halved"></i> 100% Trusted
+                            <i class="fa-solid fa-user-lock"></i> 🔐 Gmail + Name Login Required
                         </span>
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                         </button>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        📌 Send Money করে অর্ডার সাবমিট করুন—Member-রা শুধু লাইভ সিরিয়াল (ইমেইল + প্যাকেজ + Pending/Completed) দেখবে, ফুল রিসিট শুধু Owner দেখবে।
+                        📌 Member-দের Order List-এ শুধু মেম্বারের নাম, প্যাকেজ ও Pending/Completed স্ট্যাটাস (Max 10) দেখাবে—Gmail ও রিসিট গোপন থাকবে।
                     </p>
                 </div>
             </div>
@@ -268,6 +268,17 @@
             <!-- RIGHT: Sticky Checkout & Order Box (5 Cols) -->
             <div id="checkoutPanel" class="lg:col-span-5 lg:sticky lg:top-24">
                 <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="glass-panel border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+
+                    <!-- Member Name + Gmail Status Banner (Required for Order) -->
+                    <div id="orderAccountBanner" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700/80 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <i class="fa-solid fa-user-check text-cyan-400 shrink-0"></i>
+                            <span id="orderAccountText" class="text-slate-300 truncate">Gmail + Name login required to order</span>
+                        </div>
+                        <button type="button" id="orderAccountActionBtn" onclick="openGoogleLoginModal()" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-[11px] shrink-0 transition">
+                            Login
+                        </button>
+                    </div>
 
                     <!-- Step 1: Dynamic ID / Bot Fields -->
                     <div class="space-y-3">
@@ -391,7 +402,7 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
                 <h4 class="text-base font-black text-white">FAHIM GAME SHOP</h4>
-                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Live Serial & Owner Receipts</p>
+                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Live Serial (Max 10)</p>
             </div>
             <div class="text-xs text-slate-400 space-y-1">
                 <p>bKash Personal (Send Money Only): <span class="text-pink-400 font-bold">01814479348</span></p>
@@ -403,7 +414,7 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Google Login Modal -->
+    <!-- Gmail + Member Name Login Modal -->
     <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
@@ -412,8 +423,8 @@
                         <i class="fa-brands fa-google"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-black text-white">Google Login</h3>
-                        <p class="text-xs text-slate-400">Owner: Full Receipt • Member: Live Serial (Max 10)</p>
+                        <h3 class="text-lg font-black text-white">Gmail & Name Login</h3>
+                        <p class="text-xs text-slate-400">মেম্বার সিরিয়ালে শুধু আপনার দেওয়া নাম, প্যাকেজ ও স্ট্যাটাস দেখাবে</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGoogleLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
@@ -421,25 +432,31 @@
                 </button>
             </div>
 
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-3">
+            <!-- Member Name Input (Used as the public display name in Member live serial) -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-cyan-300">আপনার নাম (Live Serial-এ দেখাবে) *</label>
+                <input type="text" id="memberDisplayNameInput" placeholder="যেমন: Fahim / Rakib" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-cyan-400 transition">
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5">
                 <div id="googleSignInButton"></div>
                 <p id="googleConfigNote" class="text-[11px] text-slate-400 text-center">
-                    Google account দিয়ে সাইন ইন করুন।
+                    উপরে নাম লিখে Google button অথবা নিচের Gmail form দিয়ে login করুন।
                 </p>
             </div>
 
-            <!-- Fallback Gmail Selector when Client ID is not configured -->
+            <!-- Fallback Gmail Form -->
             <form id="fallbackGoogleForm" onsubmit="handleFallbackGoogleLogin(event)" class="space-y-3 pt-1 border-t border-slate-800">
-                <p class="text-[11px] text-amber-300/90 font-semibold">Client ID সেট না থাকলে Gmail দিয়ে login করুন:</p>
+                <p class="text-[11px] text-amber-300/90 font-semibold">Gmail দিয়ে login করুন (Guest order বন্ধ):</p>
                 <input type="email" id="fallbackGmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition">
                 <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
-                    Continue with Google Gmail
+                    Continue with Gmail & Name
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Order Submitted Confirmation Modal (Shows only the customer's own newly placed receipt) -->
+    <!-- Order Submitted Confirmation Modal -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
             <div class="text-center space-y-2">
@@ -454,6 +471,10 @@
                 <div class="flex justify-between">
                     <span class="text-slate-400">Order ID:</span>
                     <span id="mOrderId" class="font-mono font-bold text-cyan-400">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                    <span class="text-slate-400 shrink-0">Member Name:</span>
+                    <span id="mMemberName" class="font-bold text-cyan-300 text-right">-</span>
                 </div>
                 <div class="flex justify-between gap-3">
                     <span class="text-slate-400 shrink-0">Details:</span>
@@ -484,7 +505,7 @@
         </div>
     </div>
 
-    <!-- Order List Slide-Over Drawer (Member: Live Serial Max 10 | Owner: Full Receipts) -->
+    <!-- Order List Slide-Over Drawer (Member: Live Serial Max 10 with Name + Package + Status ONLY | Owner: Full Receipts) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
@@ -497,7 +518,7 @@
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" id="roleToggleBtn" onclick="openGoogleLoginModal()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition">
-                            Google Login
+                            Login
                         </button>
                         <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                             <i class="fa-solid fa-xmark"></i>
@@ -521,7 +542,7 @@
 
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="Search ID (#FGS-8800), UID, TrxID..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="Search ID (#FGS-8800), Name, Gmail, UID, TrxID..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
                     </div>
                 </div>
             </div>
@@ -529,7 +550,7 @@
             <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
 
             <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Member mode • Live 10 serials only</p>
+                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Member • Live 10 serials (Name + Package + Status only)</p>
                 <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition shrink-0">
                     <i class="fa-solid fa-trash-can mr-1"></i>Clear History
                 </button>
@@ -598,6 +619,7 @@
         let latestOrder = null;
         let orderStatusFilter = 'all';
         let orderSearchTerm = '';
+        let pendingOrderAfterLogin = false;
 
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
@@ -621,33 +643,49 @@
                 const raw = localStorage.getItem(GOOGLE_AUTH_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : null;
                 if (!parsed || !parsed.email) {
-                    return { email: '', name: '', role: 'member' };
+                    return { email: '', memberName: '', role: 'guest' };
                 }
                 const email = String(parsed.email).trim().toLowerCase();
-                return {
-                    email,
-                    name: parsed.name || email.split('@')[0],
-                    role: resolveRoleFromEmail(email)
-                };
+                if (!email.includes('@')) {
+                    return { email: '', memberName: '', role: 'guest' };
+                }
+                const role = resolveRoleFromEmail(email);
+                const memberName = String(parsed.memberName || '').trim() || (role === 'owner' ? 'Owner' : 'Member');
+                return { email, memberName, role };
             } catch (e) {
-                return { email: '', name: '', role: 'member' };
+                return { email: '', memberName: '', role: 'guest' };
             }
+        }
+
+        function isLoggedInWithGmailAndName() {
+            const session = getGoogleSession();
+            return Boolean(session.email && session.email.includes('@') && session.memberName);
         }
 
         function isOwnerAuthenticated() {
             return getGoogleSession().role === 'owner';
         }
 
-        function applyGoogleLogin(email, name = '') {
+        function applyGoogleLogin(email, providedName = '') {
             const cleanEmail = String(email || '').trim().toLowerCase();
+            const nameInputEl = document.getElementById('memberDisplayNameInput');
+            const typedName = nameInputEl ? nameInputEl.value.trim() : '';
+            const cleanName = typedName || String(providedName || '').trim();
+
             if (!cleanEmail || !cleanEmail.includes('@')) {
-                showToast('সঠিক Google Gmail দিন', 'error');
+                showToast('সঠিক Gmail ঠিকানা দিন', 'error');
                 return;
             }
+            if (!cleanName) {
+                showToast('আপনার নাম লিখুন (Serial-এ এই নাম দেখাবে)', 'error');
+                if (nameInputEl) nameInputEl.focus();
+                return;
+            }
+
             const role = resolveRoleFromEmail(cleanEmail);
             localStorage.setItem(GOOGLE_AUTH_STORAGE_KEY, JSON.stringify({
                 email: cleanEmail,
-                name: name || cleanEmail.split('@')[0],
+                memberName: cleanName,
                 role
             }));
             closeGoogleLoginModal();
@@ -655,10 +693,15 @@
             renderOrdersHistory();
             showToast(
                 role === 'owner'
-                    ? `Owner হিসেবে লগইন হয়েছে (${cleanEmail}) • Full Receipts Unlocked`
-                    : `Member হিসেবে লগইন হয়েছে (${cleanEmail}) • Live Serial View (Max 10)`,
-                role === 'owner' ? 'success' : 'info'
+                    ? `Owner (${cleanName}) হিসেবে লগইন হয়েছে`
+                    : `${cleanName} নামে লগইন সম্পন্ন হয়েছে`,
+                'success'
             );
+
+            if (pendingOrderAfterLogin) {
+                pendingOrderAfterLogin = false;
+                document.getElementById('orderForm').requestSubmit();
+            }
         }
 
         function decodeJwtPayload(token) {
@@ -679,12 +722,12 @@
 
         function handleGoogleCredentialResponse(response) {
             if (!response || !response.credential) {
-                showToast('Google login ব্যর্থ হয়েছে', 'error');
+                showToast('Gmail login ব্যর্থ হয়েছে', 'error');
                 return;
             }
             const payload = decodeJwtPayload(response.credential);
             if (!payload || !payload.email) {
-                showToast('Google email পাওয়া যায়নি', 'error');
+                showToast('Gmail ঠিকানা পাওয়া যায়নি', 'error');
                 return;
             }
             applyGoogleLogin(payload.email, payload.name || '');
@@ -697,7 +740,7 @@
 
             if (!hasClientId || !window.google || !window.google.accounts || !window.google.accounts.id) {
                 if (noteEl) {
-                    noteEl.textContent = 'Google Client ID সেট করলে official Google button active হবে।';
+                    noteEl.textContent = 'উপরে আপনার নাম লিখে নিচের Gmail ফর্ম দিয়ে লগইন করুন।';
                 }
                 if (fallbackForm) fallbackForm.classList.remove('hidden');
                 return;
@@ -712,7 +755,7 @@
                     document.getElementById('googleSignInButton'),
                     { theme: 'outline', size: 'large', width: 280, text: 'signin_with' }
                 );
-                if (fallbackForm) fallbackForm.classList.add('hidden');
+                if (fallbackForm) fallbackForm.classList.remove('hidden');
             } catch (e) {
                 if (fallbackForm) fallbackForm.classList.remove('hidden');
             }
@@ -721,8 +764,12 @@
         function openGoogleLoginModal() {
             const session = getGoogleSession();
             const fallbackInput = document.getElementById('fallbackGmailInput');
+            const nameInput = document.getElementById('memberDisplayNameInput');
             if (fallbackInput && session.email) {
                 fallbackInput.value = session.email;
+            }
+            if (nameInput && session.memberName) {
+                nameInput.value = session.memberName;
             }
             initGoogleSignInButton();
             const modal = document.getElementById('googleLoginModal');
@@ -731,6 +778,7 @@
         }
 
         function closeGoogleLoginModal() {
+            pendingOrderAfterLogin = false;
             const modal = document.getElementById('googleLoginModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -746,12 +794,14 @@
             localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
             updateRoleUI();
             renderOrdersHistory();
-            showToast('Logged out • Member serial view active', 'info');
+            showToast('Logged out • Gmail + Name login required for orders', 'info');
         }
 
         function updateRoleUI() {
             const session = getGoogleSession();
             const isOwner = session.role === 'owner';
+            const loggedIn = isLoggedInWithGmailAndName();
+
             const roleBadge = document.getElementById('roleBadge');
             const roleToggleBtn = document.getElementById('roleToggleBtn');
             const roleHintText = document.getElementById('roleHintText');
@@ -759,6 +809,18 @@
             const headerAccountLabel = document.getElementById('headerAccountLabel');
             const ownerControls = document.getElementById('ownerOrderControls');
             const drawerTitle = document.getElementById('drawerTitle');
+            const orderAccountText = document.getElementById('orderAccountText');
+            const orderAccountActionBtn = document.getElementById('orderAccountActionBtn');
+
+            if (loggedIn && orderAccountText && orderAccountActionBtn) {
+                orderAccountText.innerHTML = `Member: <strong class="text-cyan-300">${session.memberName}</strong>`;
+                orderAccountActionBtn.textContent = 'Change';
+                orderAccountActionBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-[11px] shrink-0 transition';
+            } else if (orderAccountText && orderAccountActionBtn) {
+                orderAccountText.textContent = 'Guest order blocked • Gmail + Name required';
+                orderAccountActionBtn.textContent = 'Login';
+                orderAccountActionBtn.className = 'px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-[11px] shrink-0 transition';
+            }
 
             if (isOwner) {
                 roleBadge.textContent = 'Owner';
@@ -766,21 +828,21 @@
                 roleToggleBtn.textContent = 'Logout';
                 roleToggleBtn.onclick = logoutGoogleAccount;
                 roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
-                roleHintText.textContent = `Owner (${session.email}) • Full receipts & status control`;
+                roleHintText.textContent = `Owner (${session.memberName}) • Full receipts & status control`;
                 clearBtn.classList.remove('hidden');
                 if (ownerControls) ownerControls.classList.remove('hidden');
-                if (headerAccountLabel) headerAccountLabel.textContent = 'Owner';
+                if (headerAccountLabel) headerAccountLabel.textContent = `Owner (${session.memberName})`;
                 if (drawerTitle) drawerTitle.textContent = 'All Order Receipts';
             } else {
                 roleBadge.textContent = 'Member';
                 roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0';
-                roleToggleBtn.textContent = session.email ? 'Switch Gmail' : 'Google Login';
+                roleToggleBtn.textContent = loggedIn ? 'Switch' : 'Login';
                 roleToggleBtn.onclick = openGoogleLoginModal;
                 roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition';
-                roleHintText.textContent = `Member • Live ${MEMBER_SERIAL_LIMIT} serials (Email + Package + Status only)`;
+                roleHintText.textContent = `Member • Live ${MEMBER_SERIAL_LIMIT} serials (Name + Package + Status only)`;
                 clearBtn.classList.add('hidden');
                 if (ownerControls) ownerControls.classList.add('hidden');
-                if (headerAccountLabel) headerAccountLabel.textContent = session.email ? 'Member' : 'Google Login';
+                if (headerAccountLabel) headerAccountLabel.textContent = loggedIn ? session.memberName : 'Account Login';
                 if (drawerTitle) drawerTitle.textContent = `Live Serial (Top ${MEMBER_SERIAL_LIMIT})`;
             }
         }
@@ -790,12 +852,9 @@
             return raw === 'completed' ? 'completed' : 'pending';
         }
 
-        function maskBuyerEmail(email) {
-            const clean = String(email || '').trim().toLowerCase();
-            if (!clean || !clean.includes('@')) return 'Guest Member';
-            const [localPart, domain] = clean.split('@');
-            if (localPart.length <= 2) return `${localPart[0] || '*'}***@${domain}`;
-            return `${localPart.slice(0, 2)}***@${domain}`;
+        function getMemberSerialName(ord) {
+            const rawName = String(ord?.memberName || '').trim();
+            return rawName || 'Member';
         }
 
         function renderStoreCatalog() {
@@ -1000,12 +1059,20 @@
         function handleOrderSubmit(e) {
             e.preventDefault();
 
+            // Block guest orders; require Gmail + Member Name login first
+            if (!isLoggedInWithGmailAndName()) {
+                pendingOrderAfterLogin = true;
+                showToast('Guest order allowed na! Gmail & Name login korun', 'error');
+                openGoogleLoginModal();
+                return;
+            }
+
+            const session = getGoogleSession();
             const primaryVal = document.getElementById('primaryIdInput').value.trim();
             const adminUid = document.getElementById('adminUidInput').value.trim();
             const botName = document.getElementById('botNameInput').value.trim();
             const senderBkash = document.getElementById('senderBkash').value.trim();
             const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
-            const session = getGoogleSession();
 
             if (!primaryVal || !senderBkash || !trxId) {
                 showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন!', 'error');
@@ -1036,7 +1103,8 @@
                 price: selectedPackage.price,
                 senderBkash,
                 trxId,
-                googleEmail: session.email || '',
+                memberName: session.memberName,
+                googleEmail: session.email,
                 status: 'pending',
                 createdAt: new Date().toLocaleString('en-GB', { hour12: true }),
                 completedAt: ''
@@ -1050,6 +1118,7 @@
             renderOrdersHistory();
 
             document.getElementById('mOrderId').textContent = `#${record.orderId}`;
+            document.getElementById('mMemberName').textContent = record.memberName;
             document.getElementById('mDetails').textContent = record.detailsText;
             document.getElementById('mPackage').textContent = record.packageName;
             document.getElementById('mPrice').textContent = `${record.price.toLocaleString()} TK`;
@@ -1070,6 +1139,7 @@
             return [
                 `${SHOP_NAME} - ORDER RECEIPT`,
                 `Order ID: #${ord.orderId}`,
+                `Member Name: ${ord.memberName || 'Member'}`,
                 `Package: ${ord.packageName}`,
                 `Price: ${Number(ord.price || 0).toLocaleString()} TK`,
                 `Details: ${ord.detailsText}`,
@@ -1175,7 +1245,6 @@
             const container = document.getElementById('ordersListContainer');
             const isOwner = isOwnerAuthenticated();
 
-            // Member sees top 10 live serial count; Owner sees pending/total count
             if (orders.length > 0) {
                 if (isOwner) {
                     const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
@@ -1195,13 +1264,13 @@
                             <i class="fa-solid fa-box-open"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-300">এখনো কোনো অর্ডার নেই</p>
-                        <p class="text-xs text-slate-500">প্যাকেজ সিলেক্ট করে অর্ডার করুন।</p>
+                        <p class="text-xs text-slate-500">Gmail ও নাম দিয়ে লগইন করে প্যাকেজ অর্ডার করুন।</p>
                     </div>
                 `;
                 return;
             }
 
-            // Member view: strictly serial #1 to #10 showing only masked email, package, and Pending/Completed status
+            // Member view: top 10 live serials showing ONLY Member Name + Package + Pending/Completed status (no Gmail, no receipt details)
             if (!isOwner) {
                 const topTenOrders = orders.slice(0, MEMBER_SERIAL_LIMIT);
                 container.innerHTML = topTenOrders.map((ord, idx) => {
@@ -1218,7 +1287,7 @@
                                     #${idx + 1}
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="text-xs font-mono text-cyan-300 truncate">${maskBuyerEmail(ord.googleEmail)}</p>
+                                    <p class="text-xs font-bold text-cyan-300 truncate">${getMemberSerialName(ord)}</p>
                                     <p class="text-sm font-bold text-white truncate">${ord.packageName}</p>
                                 </div>
                             </div>
@@ -1243,6 +1312,7 @@
                         ord.detailsText,
                         ord.trxId,
                         ord.senderBkash,
+                        ord.memberName,
                         ord.googleEmail
                     ].filter(Boolean).join(' ').toLowerCase();
                     if (!haystack.includes(orderSearchTerm)) return false;
@@ -1282,7 +1352,8 @@
                         </div>
 
                         <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
-                            ${ord.googleEmail ? `<p>Email: <span class="font-mono text-cyan-300 break-all">${ord.googleEmail}</span></p>` : ''}
+                            ${ord.memberName ? `<p>Name: <span class="font-bold text-cyan-300">${ord.memberName}</span></p>` : ''}
+                            ${ord.googleEmail ? `<p>Gmail: <span class="font-mono text-slate-300 break-all">${ord.googleEmail}</span></p>` : ''}
                             <p class="text-slate-300 break-all">${ord.detailsText}</p>
                             <p>Sender: <span class="font-mono text-slate-200">${ord.senderBkash || '-'}</span> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
                             ${ord.createdAt ? `<p class="text-[11px] text-slate-500">Created: ${ord.createdAt}</p>` : ''}
