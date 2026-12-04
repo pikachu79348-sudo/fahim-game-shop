@@ -177,7 +177,7 @@
         <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-panel p-3 rounded-2xl border border-slate-800">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="categoryTabs">
                 <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 text-slate-950 transition">
-                    🔥 All Services (36)
+                    🔥 All Services (37)
                 </button>
                 <button type="button" onclick="filterCategory('diamond')" data-cat="diamond" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">
                     🔹 UID Diamond (26)
@@ -189,7 +189,7 @@
                     👍 Like Services (2)
                 </button>
                 <button type="button" onclick="filterCategory('bot')" data-cat="bot" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">
-                    🤖 All Guild Bot (5)
+                    🤖 All Guild Bot (6)
                 </button>
             </div>
 
@@ -260,7 +260,7 @@
                                 <p class="text-xs text-purple-300">Golory bot only GUILD ID • Normal/Voice/Guild Max Nile GUILD ID & ADMIN UID & BOT NAME</p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-purple-300 border border-slate-700">5 Packs</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-purple-300 border border-slate-700">6 Packs</span>
                     </div>
                     <div id="botGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -453,22 +453,48 @@
         </div>
     </div>
 
-    <!-- My Orders Slide-Over Drawer -->
+    <!-- My Orders Slide-Over Drawer (With Status Filter, Search & Complete Toggle) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
-                    <h3 class="text-lg font-black text-white">My Recent Orders</h3>
+            <div class="space-y-3 border-b border-slate-800 pb-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
+                        <h3 class="text-lg font-black text-white">Order Manager</h3>
+                    </div>
+                    <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
-                <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+
+                <!-- Status Filter Buttons -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800" id="orderFilterTabs">
+                    <button type="button" onclick="setOrderStatusFilter('all')" data-filter="all" class="ord-filter-btn py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition">
+                        All
+                    </button>
+                    <button type="button" onclick="setOrderStatusFilter('pending')" data-filter="pending" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-amber-300 hover:bg-slate-800 transition">
+                        Pending
+                    </button>
+                    <button type="button" onclick="setOrderStatusFilter('completed')" data-filter="completed" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:bg-slate-800 transition">
+                        Completed
+                    </button>
+                </div>
+
+                <!-- Search Order ID / UID / Guild ID / TrxID -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="Search ID (#FGS-8800), UID, TrxID..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                </div>
             </div>
+
             <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
-            <div class="border-t border-slate-800 pt-4 text-center">
-                <p class="text-xs text-slate-400">Support WhatsApp: 01814479348</p>
+
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-400">Support: 01814479348</p>
+                <button type="button" onclick="clearAllOrders()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i>Clear History
+                </button>
             </div>
         </div>
     </div>
@@ -477,6 +503,7 @@
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
         const WHATSAPP_NUMBER = '8801814479348';
+        const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
 
         // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
         const catalogData = [
@@ -514,10 +541,10 @@
             { id: 'm3', category: 'membership', fieldMode: 'uid_only', name: 'Monthly', price: 774, icon: '🏆', tag: 'VIP' },
 
             // Like Services (2)
-            { id: 'l1', category: 'like', fieldMode: 'uid_only', name: 'DALIY 220 Like (30 day)', price: 220, icon: '👍', tag: 'Only UID' },
+            { id: 'l1', category: 'like', fieldMode: 'uid_only', name: 'DALIY 220Like (30 day)', price: 220, icon: '👍', tag: 'Only UID' },
             { id: 'l2', category: 'like', fieldMode: 'uid_only', name: 'FF FULL 30K Like (30 Dine)', price: 3500, icon: '🔥', tag: 'Only UID' },
 
-            // All Guild Bot (5)
+            // All Guild Bot (6)
             { id: 'b1', category: 'bot', fieldMode: 'guild_only', name: 'GOLORY BOT', price: 150, icon: '🤖', tag: 'Guild ID' },
             { id: 'b2', category: 'bot', fieldMode: 'guild_admin_botname', name: 'NORMAL BOT (1-Month)', price: 600, icon: '⚙️', tag: 'Guild+Admin+Bot' },
             { id: 'b3', category: 'bot', fieldMode: 'guild_admin_botname', name: 'VOICE BOT (1-Month)', price: 1000, icon: '🎙️', tag: 'Guild+Admin+Bot' },
@@ -530,12 +557,19 @@
         let activeCategory = 'all';
         let searchTerm = '';
         let latestOrder = null;
+        let orderStatusFilter = 'all'; // 'all' | 'pending' | 'completed'
+        let orderSearchTerm = '';
 
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
             renderOrdersHistory();
         });
+
+        function normalizeOrderStatus(ord) {
+            const raw = String(ord?.status || '').toLowerCase();
+            return raw === 'completed' ? 'completed' : 'pending';
+        }
 
         function renderStoreCatalog() {
             const diamondGrid = document.getElementById('diamondGrid');
@@ -774,12 +808,14 @@
                 price: selectedPackage.price,
                 senderBkash,
                 trxId,
-                status: 'Pending WhatsApp'
+                status: 'pending',
+                createdAt: new Date().toLocaleString('en-GB', { hour12: true }),
+                completedAt: null
             };
 
-            const saved = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
+            const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             saved.unshift(record);
-            localStorage.setItem('fahim_game_shop_v3_orders', JSON.stringify(saved));
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(saved));
 
             latestOrder = record;
             renderOrdersHistory();
@@ -844,13 +880,97 @@
             modal.classList.remove('flex');
         }
 
+        function setOrderStatusFilter(filter) {
+            orderStatusFilter = filter;
+            document.querySelectorAll('.ord-filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                if (filter === 'all') {
+                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-cyan-400 text-slate-950' : 'font-semibold text-slate-300 hover:bg-slate-800'}`;
+                } else if (filter === 'pending') {
+                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-amber-400 text-slate-950' : 'font-semibold text-amber-300 hover:bg-slate-800'}`;
+                } else {
+                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-emerald-400 text-slate-950' : 'font-semibold text-emerald-300 hover:bg-slate-800'}`;
+                }
+            });
+            renderOrdersHistory();
+        }
+
+        function handleOrderSearch(val) {
+            orderSearchTerm = val.toLowerCase().trim();
+            renderOrdersHistory();
+        }
+
+        function toggleOrderCompleted(orderId) {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+            let changedToCompleted = false;
+
+            const updated = orders.map(ord => {
+                if (ord.orderId !== orderId) return ord;
+                const currentStatus = normalizeOrderStatus(ord);
+                const nextStatus = currentStatus === 'completed' ? 'pending' : 'completed';
+                changedToCompleted = nextStatus === 'completed';
+                return {
+                    ...ord,
+                    status: nextStatus,
+                    completedAt: nextStatus === 'completed'
+                        ? new Date().toLocaleString('en-GB', { hour12: true })
+                        : null
+                };
+            });
+
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updated));
+            renderOrdersHistory();
+            showToast(
+                changedToCompleted
+                    ? `Order #${orderId} Completed হিসেবে মার্ক করা হয়েছে!`
+                    : `Order #${orderId} Pending-এ ফিরিয়ে নেওয়া হয়েছে`,
+                changedToCompleted ? 'success' : 'info'
+            );
+        }
+
+        function sendCompletionOnWhatsApp(orderId) {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+            const ord = orders.find(item => item.orderId === orderId);
+            if (!ord) return;
+
+            let cleanPhone = String(ord.senderBkash || '').replace(/\D/g, '');
+            if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
+                cleanPhone = '88' + cleanPhone;
+            } else if (!cleanPhone.startsWith('880') || cleanPhone.length < 13) {
+                cleanPhone = WHATSAPP_NUMBER;
+            }
+
+            const msg = [
+                `✅ *${SHOP_NAME} - ORDER COMPLETED*`,
+                `🆔 Order ID: #${ord.orderId}`,
+                `📦 Package: ${ord.packageName}`,
+                `💰 Amount: ${Number(ord.price || 0).toLocaleString()} TK`,
+                `🧾 TrxID: ${ord.trxId}`,
+                `📌 Details: ${ord.detailsText}`,
+                `✨ ধন্যবাদ! আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে।`
+            ].join('\n');
+
+            const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function clearAllOrders() {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+            if (orders.length === 0) return;
+            localStorage.removeItem(ORDERS_STORAGE_KEY);
+            renderOrdersHistory();
+            showToast('Order history clear করা হয়েছে', 'info');
+        }
+
         function renderOrdersHistory() {
-            const orders = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             const badge = document.getElementById('orderBadgeCount');
             const container = document.getElementById('ordersListContainer');
 
+            const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
+
             if (orders.length > 0) {
-                badge.textContent = orders.length;
+                badge.textContent = pendingCount > 0 ? `${pendingCount}` : `${orders.length}`;
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
@@ -869,22 +989,79 @@
                 return;
             }
 
-            container.innerHTML = orders.map(ord => `
-                <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">${ord.status}</span>
+            const filteredOrders = orders.filter(ord => {
+                const st = normalizeOrderStatus(ord);
+                if (orderStatusFilter !== 'all' && st !== orderStatusFilter) return false;
+
+                if (orderSearchTerm) {
+                    const haystack = [
+                        ord.orderId,
+                        ord.packageName,
+                        ord.detailsText,
+                        ord.trxId,
+                        ord.senderBkash
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    if (!haystack.includes(orderSearchTerm)) return false;
+                }
+                return true;
+            });
+
+            if (filteredOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-1.5">
+                        <p class="text-sm font-bold text-slate-300">কোনো ম্যাচিং অর্ডার পাওয়া যায়নি</p>
+                        <p class="text-xs text-slate-500">Filter বা Search keyword পরিবর্তন করে দেখুন।</p>
                     </div>
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
-                        <span class="text-sm font-extrabold text-emerald-400 shrink-0">${ord.price.toLocaleString()} TK</span>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredOrders.map(ord => {
+                const isCompleted = normalizeOrderStatus(ord) === 'completed';
+                const statusLabel = isCompleted ? 'Completed' : 'Pending';
+                const statusBadgeClass = isCompleted
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-900 border ${isCompleted ? 'border-emerald-500/25' : 'border-slate-800'} space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${statusBadgeClass}">
+                                ${isCompleted ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-regular fa-clock mr-1"></i>'}${statusLabel}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
+                            <span class="text-sm font-extrabold text-emerald-400 shrink-0">${Number(ord.price || 0).toLocaleString()} TK</span>
+                        </div>
+
+                        <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
+                            <p class="text-slate-300 break-all">${ord.detailsText}</p>
+                            <p>Sender: <span class="font-mono text-slate-200">${ord.senderBkash || '-'}</span> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
+                            ${ord.createdAt ? `<p class="text-[11px] text-slate-500">Created: ${ord.createdAt}</p>` : ''}
+                            ${isCompleted && ord.completedAt ? `<p class="text-[11px] text-emerald-400/90">Completed: ${ord.completedAt}</p>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="toggleOrderCompleted('${ord.orderId}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                                isCompleted
+                                    ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700'
+                                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold'
+                            }">
+                                <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
+                                <span>${isCompleted ? 'Mark Pending' : 'Mark Completed'}</span>
+                            </button>
+
+                            <button type="button" onclick="sendCompletionOnWhatsApp('${ord.orderId}')" title="Send WhatsApp Update" class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Notify</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="text-xs text-slate-400 pt-1 border-t border-slate-800/80 space-y-1">
-                        <p class="text-slate-300 break-all">${ord.detailsText}</p>
-                        <p>TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function toggleOrdersDrawer(show) {
