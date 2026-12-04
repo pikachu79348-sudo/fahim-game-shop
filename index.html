@@ -90,33 +90,39 @@
     <!-- Sticky Header -->
     <header class="sticky top-0 z-40 bg-[#070b14]/90 backdrop-blur-md border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+            <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-3 group min-w-0">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0">
                     <i class="fa-solid fa-crown text-white text-lg sm:text-xl"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                        <h1 class="text-base sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent truncate">
                             FAHIM GAME SHOP
                         </h1>
                         <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                             VERIFIED STORE
                         </span>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-                        ⚡ Fast Delivery • 100% Trusted • Support WhatsApp: 01814479348
+                    <p id="authStatusText" class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">
+                        ⚡ Fast Delivery • Gmail login required for orders
                     </p>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://wa.me/8801814479348" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>WhatsApp Support</span>
-                </a>
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button type="button" id="googleLoginBtn" onclick="loginWithGoogle()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold transition active:scale-95">
+                    <i class="fa-brands fa-google text-rose-600"></i>
+                    <span>Gmail Login</span>
+                </button>
+
+                <button type="button" id="googleLogoutBtn" onclick="logoutGoogle()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-bold transition active:scale-95">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
-                    <span>My Orders</span>
+                    <span id="ordersNavLabel">My Orders</span>
                     <span id="orderBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-cyan-400 text-slate-950">0</span>
                 </button>
             </div>
@@ -271,6 +277,16 @@
             <div id="checkoutPanel" class="lg:col-span-5 lg:sticky lg:top-24">
                 <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="glass-panel border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
 
+                    <!-- Gmail Login Notice Banner -->
+                    <div id="loginRequiredBanner" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex items-center justify-between gap-3">
+                        <div class="text-xs text-amber-200 leading-relaxed">
+                            <strong>Gmail Login Required:</strong> অর্ডার করতে ও স্ট্যাটাস দেখতে Gmail দিয়ে লগইন করুন।
+                        </div>
+                        <button type="button" onclick="loginWithGoogle()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shrink-0 transition">
+                            Sign In
+                        </button>
+                    </div>
+
                     <!-- Step 1: Dynamic ID / Bot Fields -->
                     <div class="space-y-3">
                         <div class="flex items-center gap-2.5">
@@ -412,8 +428,8 @@
                 <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
                     <i class="fa-solid fa-check"></i>
                 </div>
-                <h3 class="text-xl font-black text-white">Order Ready!</h3>
-                <p class="text-xs text-slate-300">WhatsApp-এ অর্ডার মেসেজ পাঠিয়ে আপনার Payment Screenshot যুক্ত করে দিন।</p>
+                <h3 class="text-xl font-black text-white">Order Submitted!</h3>
+                <p class="text-xs text-slate-300">অর্ডার সেভ হয়েছে। WhatsApp-এ অর্ডার মেসেজ পাঠিয়ে Payment Screenshot যুক্ত করে দিন।</p>
             </div>
 
             <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
@@ -453,59 +469,83 @@
         </div>
     </div>
 
-    <!-- My Orders Slide-Over Drawer (With Status Filter, Search & Complete Toggle) -->
+    <!-- Orders Slide-Over Drawer (Owner sees all + Confirm button; Member sees own orders only) -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
-            <div class="space-y-3 border-b border-slate-800 pb-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
-                        <h3 class="text-lg font-black text-white">Order Manager</h3>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
+                    <div>
+                        <h3 id="drawerTitle" class="text-lg font-black text-white">My Orders</h3>
+                        <p id="drawerSubtitle" class="text-[11px] text-slate-400">Gmail login to view orders</p>
                     </div>
-                    <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
                 </div>
-
-                <!-- Status Filter Buttons -->
-                <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800" id="orderFilterTabs">
-                    <button type="button" onclick="setOrderStatusFilter('all')" data-filter="all" class="ord-filter-btn py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition">
-                        All
-                    </button>
-                    <button type="button" onclick="setOrderStatusFilter('pending')" data-filter="pending" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-amber-300 hover:bg-slate-800 transition">
-                        Pending
-                    </button>
-                    <button type="button" onclick="setOrderStatusFilter('completed')" data-filter="completed" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:bg-slate-800 transition">
-                        Completed
-                    </button>
-                </div>
-
-                <!-- Search Order ID / UID / Guild ID / TrxID -->
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="Search ID (#FGS-8800), UID, TrxID..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
-                </div>
-            </div>
-
-            <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
-
-            <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p class="text-[11px] text-slate-400">Support: 01814479348</p>
-                <button type="button" onclick="clearAllOrders()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
-                    <i class="fa-solid fa-trash-can mr-1"></i>Clear History
+                <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
+            </div>
+            <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
+            <div class="border-t border-slate-800 pt-4 text-center">
+                <p class="text-xs text-slate-400">Support WhatsApp: 01814479348</p>
             </div>
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            query,
+            where,
+            orderBy,
+            onSnapshot,
+            doc,
+            updateDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // ============================================================
+        // 1. OWNER EMAIL, MEMBER EMAILS & FIREBASE CONFIG
+        // ============================================================
+        const OWNER_EMAIL = "your-owner-email@gmail.com"; // <-- Apnar Owner Gmail
+
+        // Optional: Specific member/customer Gmail list (khali rakhle je kono Gmail-i Member hobe)
+        const MEMBER_EMAILS = [
+            // "member1@gmail.com",
+            // "member2@gmail.com"
+        ];
+
+        // true dile sudhu OWNER_EMAIL + MEMBER_EMAILS login korte parbe; false dile sob Gmail login korte parbe
+        const RESTRICT_TO_MEMBER_LIST = false;
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
         const WHATSAPP_NUMBER = '8801814479348';
-        const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
 
-        // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
         const catalogData = [
             // UID Diamond Price List (26)
             { id: 'd1', category: 'diamond', fieldMode: 'uid_only', name: '25 💎 Diamond', price: 23, icon: '💎', tag: '' },
@@ -557,19 +597,167 @@
         let activeCategory = 'all';
         let searchTerm = '';
         let latestOrder = null;
-        let orderStatusFilter = 'all'; // 'all' | 'pending' | 'completed'
-        let orderSearchTerm = '';
 
+        let currentUser = null;
+        let isOwner = false;
+        let isMember = false;
+        let unsubscribeOrders = null;
+        let liveOrders = [];
+
+        function normalizeEmail(email) {
+            return (email || '').trim().toLowerCase();
+        }
+
+        function checkIsOwner(email) {
+            return Boolean(email && OWNER_EMAIL && normalizeEmail(email) === normalizeEmail(OWNER_EMAIL));
+        }
+
+        function checkIsMember(email) {
+            const norm = normalizeEmail(email);
+            if (!norm || checkIsOwner(norm)) return false;
+            const listedMembers = MEMBER_EMAILS.map(normalizeEmail).filter(Boolean);
+            if (listedMembers.length > 0) {
+                return listedMembers.includes(norm);
+            }
+            return !RESTRICT_TO_MEMBER_LIST;
+        }
+
+        // Auth Listeners
+        window.loginWithGoogle = async function () {
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                showToast(err?.message || 'Gmail login failed!', 'error');
+            }
+        };
+
+        window.logoutGoogle = async function () {
+            try {
+                await signOut(auth);
+                showToast('Logged out!', 'info');
+            } catch (err) {
+                showToast('Logout failed!', 'error');
+            }
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeOrders) {
+                unsubscribeOrders();
+                unsubscribeOrders = null;
+            }
+
+            if (!user) {
+                currentUser = null;
+                isOwner = false;
+                isMember = false;
+                liveOrders = [];
+                updateRoleUI(null);
+                renderOrdersHistory();
+                return;
+            }
+
+            const ownerFlag = checkIsOwner(user.email);
+            const memberFlag = checkIsMember(user.email);
+
+            if (!ownerFlag && !memberFlag) {
+                await signOut(auth);
+                currentUser = null;
+                isOwner = false;
+                isMember = false;
+                liveOrders = [];
+                updateRoleUI(null);
+                renderOrdersHistory();
+                showToast('এই Gmail-টি Member বা Owner তালিকায় নেই!', 'error');
+                return;
+            }
+
+            currentUser = user;
+            isOwner = ownerFlag;
+            isMember = memberFlag;
+
+            updateRoleUI(user);
+
+            const ordersRef = collection(db, "orders");
+            const q = isOwner
+                ? query(ordersRef, orderBy("createdAt", "desc"))
+                : query(ordersRef, where("userId", "==", user.uid), orderBy("createdAt", "desc"));
+
+            unsubscribeOrders = onSnapshot(
+                q,
+                (snapshot) => {
+                    liveOrders = snapshot.docs.map(d => ({
+                        docId: d.id,
+                        ...d.data()
+                    }));
+                    renderOrdersHistory();
+                },
+                (err) => {
+                    console.error(err);
+                    showToast('Orders load korte somossa hocche (Firestore rules/index check korun).', 'error');
+                }
+            );
+        });
+
+        function updateRoleUI(user) {
+            const loginBtn = document.getElementById('googleLoginBtn');
+            const logoutBtn = document.getElementById('googleLogoutBtn');
+            const statusText = document.getElementById('authStatusText');
+            const banner = document.getElementById('loginRequiredBanner');
+            const drawerTitle = document.getElementById('drawerTitle');
+            const drawerSubtitle = document.getElementById('drawerSubtitle');
+            const ordersNavLabel = document.getElementById('ordersNavLabel');
+
+            if (user) {
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.classList.add('flex');
+                banner.classList.add('hidden');
+
+                const roleLabel = isOwner ? 'OWNER' : 'MEMBER';
+                statusText.innerHTML = `<span class="text-emerald-400 font-bold">${user.email}</span> • <span class="${isOwner ? 'text-amber-300 font-extrabold' : 'text-cyan-300 font-semibold'}">${roleLabel}</span>`;
+                ordersNavLabel.textContent = isOwner ? 'All Orders' : 'My Orders';
+                drawerTitle.textContent = isOwner ? 'All Orders (Owner)' : 'My Orders (Member)';
+                drawerSubtitle.textContent = isOwner
+                    ? `Owner (${user.email}) — Confirm access enabled`
+                    : `Member (${user.email}) — View your order status`;
+            } else {
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+                banner.classList.remove('hidden');
+
+                statusText.textContent = '⚡ Fast Delivery • Gmail login required for orders';
+                ordersNavLabel.textContent = 'My Orders';
+                drawerTitle.textContent = 'My Orders';
+                drawerSubtitle.textContent = 'Please sign in with Gmail to view orders';
+            }
+        }
+
+        // Owner-Only Order Confirmation Handler
+        window.confirmOrderByOwner = async function (docId, orderId) {
+            if (!currentUser || !isOwner) {
+                showToast('শুধুমাত্র Owner Gmail দিয়ে অর্ডার কনফার্ম করা যাবে!', 'error');
+                return;
+            }
+            try {
+                await updateDoc(doc(db, "orders", docId), {
+                    status: "Completed",
+                    confirmedBy: currentUser.email,
+                    confirmedAt: serverTimestamp()
+                });
+                showToast(`Order #${orderId} Confirmed / Completed!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Order confirm korte parini! Firestore rule check korun.', 'error');
+            }
+        };
+
+        // Storefront & UI Functions
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
             renderOrdersHistory();
         });
-
-        function normalizeOrderStatus(ord) {
-            const raw = String(ord?.status || '').toLowerCase();
-            return raw === 'completed' ? 'completed' : 'pending';
-        }
 
         function renderStoreCatalog() {
             const diamondGrid = document.getElementById('diamondGrid');
@@ -692,7 +880,7 @@
             }
         }
 
-        function filterCategory(cat) {
+        window.filterCategory = function (cat) {
             activeCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === cat) {
@@ -702,7 +890,7 @@
                 }
             });
             syncSections();
-        }
+        };
 
         function syncSections() {
             document.getElementById('section-diamond').style.display = (activeCategory === 'all' || activeCategory === 'diamond') ? 'block' : 'none';
@@ -711,20 +899,20 @@
             document.getElementById('section-bot').style.display = (activeCategory === 'all' || activeCategory === 'bot') ? 'block' : 'none';
         }
 
-        function handleSearch(val) {
+        window.handleSearch = function (val) {
             searchTerm = val;
             renderStoreCatalog();
-        }
+        };
 
-        function resetAllFilters(e) {
+        window.resetAllFilters = function (e) {
             if (e) e.preventDefault();
             searchTerm = '';
             document.getElementById('packageSearch').value = '';
             filterCategory('all');
             renderStoreCatalog();
-        }
+        };
 
-        function verifyIdInput() {
+        window.verifyIdInput = function () {
             const val = document.getElementById('primaryIdInput').value.trim();
             const badge = document.getElementById('idVerifiedBadge');
             if (!val || val.length < 4) {
@@ -737,11 +925,11 @@
             badge.classList.add('flex');
             document.getElementById('verifiedIdValue').textContent = val;
             showToast('ID Verified!', 'success');
-        }
+        };
 
-        function copyBkashNumber() {
+        window.copyBkashNumber = function () {
             copyToClipboard(BKASH_NUMBER, `bKash নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
-        }
+        };
 
         function copyToClipboard(text, msg) {
             const area = document.createElement('textarea');
@@ -759,7 +947,7 @@
             document.body.removeChild(area);
         }
 
-        function handleScreenshotChange(input) {
+        window.handleScreenshotChange = function (input) {
             const label = document.getElementById('screenshotLabel');
             if (input.files && input.files[0]) {
                 label.textContent = input.files[0].name;
@@ -768,10 +956,16 @@
                 label.textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
                 label.classList.remove('text-emerald-300', 'font-semibold');
             }
-        }
+        };
 
-        function handleOrderSubmit(e) {
+        window.handleOrderSubmit = async function (e) {
             e.preventDefault();
+
+            if (!currentUser) {
+                showToast('অর্ডার সাবমিট করতে আগে Gmail দিয়ে লগইন করুন!', 'error');
+                await loginWithGoogle();
+                return;
+            }
 
             const primaryVal = document.getElementById('primaryIdInput').value.trim();
             const adminUid = document.getElementById('adminUidInput').value.trim();
@@ -799,6 +993,9 @@
             const orderId = 'FGS-' + Math.floor(1000 + Math.random() * 9000);
             const record = {
                 orderId,
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                role: isOwner ? 'owner' : 'member',
                 primaryId: primaryVal,
                 adminUid,
                 botName,
@@ -808,17 +1005,19 @@
                 price: selectedPackage.price,
                 senderBkash,
                 trxId,
-                status: 'pending',
-                createdAt: new Date().toLocaleString('en-GB', { hour12: true }),
-                completedAt: null
+                status: 'Pending',
+                createdAt: serverTimestamp()
             };
 
-            const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            saved.unshift(record);
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(saved));
+            try {
+                await addDoc(collection(db, "orders"), record);
+            } catch (err) {
+                console.error(err);
+                showToast('অর্ডার সেভ করা যায়নি! Firebase config/rules চেক করুন।', 'error');
+                return;
+            }
 
             latestOrder = record;
-            renderOrdersHistory();
 
             document.getElementById('mOrderId').textContent = `#${record.orderId}`;
             document.getElementById('mDetails').textContent = record.detailsText;
@@ -835,12 +1034,13 @@
             document.getElementById('botNameInput').value = '';
             document.getElementById('screenshotFile').value = '';
             document.getElementById('screenshotLabel').textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
-        }
+        };
 
         function buildWhatsAppMessage(ord) {
             const lines = [
                 `💎 *${SHOP_NAME} - NEW ORDER*`,
                 `🆔 Order ID: #${ord.orderId}`,
+                `📧 Gmail: ${ord.userEmail || 'N/A'}`,
                 `📦 Package: ${ord.packageName}`,
                 `💰 Price: ${ord.price.toLocaleString()} TK`
             ];
@@ -863,120 +1063,52 @@
             return lines.join('\n');
         }
 
-        function sendOrderOnWhatsApp() {
+        window.sendOrderOnWhatsApp = function () {
             if (!latestOrder) return;
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage(latestOrder))}`;
             window.open(url, '_blank', 'noopener,noreferrer');
-        }
+        };
 
-        function copyOrderSummary() {
+        window.copyOrderSummary = function () {
             if (!latestOrder) return;
             copyToClipboard(buildWhatsAppMessage(latestOrder), 'অর্ডার ডিটেইলস কপি হয়েছে!');
-        }
+        };
 
-        function closeOrderModal() {
+        window.closeOrderModal = function () {
             const modal = document.getElementById('orderModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        function setOrderStatusFilter(filter) {
-            orderStatusFilter = filter;
-            document.querySelectorAll('.ord-filter-btn').forEach(btn => {
-                const isActive = btn.dataset.filter === filter;
-                if (filter === 'all') {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-cyan-400 text-slate-950' : 'font-semibold text-slate-300 hover:bg-slate-800'}`;
-                } else if (filter === 'pending') {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-amber-400 text-slate-950' : 'font-semibold text-amber-300 hover:bg-slate-800'}`;
-                } else {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-emerald-400 text-slate-950' : 'font-semibold text-emerald-300 hover:bg-slate-800'}`;
-                }
-            });
-            renderOrdersHistory();
-        }
-
-        function handleOrderSearch(val) {
-            orderSearchTerm = val.toLowerCase().trim();
-            renderOrdersHistory();
-        }
-
-        function toggleOrderCompleted(orderId) {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            let changedToCompleted = false;
-
-            const updated = orders.map(ord => {
-                if (ord.orderId !== orderId) return ord;
-                const currentStatus = normalizeOrderStatus(ord);
-                const nextStatus = currentStatus === 'completed' ? 'pending' : 'completed';
-                changedToCompleted = nextStatus === 'completed';
-                return {
-                    ...ord,
-                    status: nextStatus,
-                    completedAt: nextStatus === 'completed'
-                        ? new Date().toLocaleString('en-GB', { hour12: true })
-                        : null
-                };
-            });
-
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updated));
-            renderOrdersHistory();
-            showToast(
-                changedToCompleted
-                    ? `Order #${orderId} Completed হিসেবে মার্ক করা হয়েছে!`
-                    : `Order #${orderId} Pending-এ ফিরিয়ে নেওয়া হয়েছে`,
-                changedToCompleted ? 'success' : 'info'
-            );
-        }
-
-        function sendCompletionOnWhatsApp(orderId) {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            const ord = orders.find(item => item.orderId === orderId);
-            if (!ord) return;
-
-            let cleanPhone = String(ord.senderBkash || '').replace(/\D/g, '');
-            if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
-                cleanPhone = '88' + cleanPhone;
-            } else if (!cleanPhone.startsWith('880') || cleanPhone.length < 13) {
-                cleanPhone = WHATSAPP_NUMBER;
-            }
-
-            const msg = [
-                `✅ *${SHOP_NAME} - ORDER COMPLETED*`,
-                `🆔 Order ID: #${ord.orderId}`,
-                `📦 Package: ${ord.packageName}`,
-                `💰 Amount: ${Number(ord.price || 0).toLocaleString()} TK`,
-                `🧾 TrxID: ${ord.trxId}`,
-                `📌 Details: ${ord.detailsText}`,
-                `✨ ধন্যবাদ! আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে।`
-            ].join('\n');
-
-            const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        function clearAllOrders() {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            if (orders.length === 0) return;
-            localStorage.removeItem(ORDERS_STORAGE_KEY);
-            renderOrdersHistory();
-            showToast('Order history clear করা হয়েছে', 'info');
-        }
+        };
 
         function renderOrdersHistory() {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
             const badge = document.getElementById('orderBadgeCount');
             const container = document.getElementById('ordersListContainer');
 
-            const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
+            if (!currentUser) {
+                badge.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 text-cyan-400 flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <p class="text-sm font-bold text-white">Gmail Login Required</p>
+                        <p class="text-xs text-slate-400">আপনার অর্ডার দেখতে বা ম্যানেজ করতে Gmail দিয়ে লগইন করুন।</p>
+                        <button type="button" onclick="loginWithGoogle()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition">
+                            Sign in with Gmail
+                        </button>
+                    </div>
+                `;
+                return;
+            }
 
-            if (orders.length > 0) {
-                badge.textContent = pendingCount > 0 ? `${pendingCount}` : `${orders.length}`;
+            if (liveOrders.length > 0) {
+                badge.textContent = liveOrders.length;
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
             }
 
-            if (orders.length === 0) {
+            if (liveOrders.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-12 space-y-2">
                         <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center mx-auto text-xl">
@@ -989,82 +1121,41 @@
                 return;
             }
 
-            const filteredOrders = orders.filter(ord => {
-                const st = normalizeOrderStatus(ord);
-                if (orderStatusFilter !== 'all' && st !== orderStatusFilter) return false;
+            container.innerHTML = liveOrders.map(ord => {
+                const isDone = ord.status === 'Completed';
+                const statusBadge = isDone
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Completed</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">${ord.status || 'Pending'}</span>`;
 
-                if (orderSearchTerm) {
-                    const haystack = [
-                        ord.orderId,
-                        ord.packageName,
-                        ord.detailsText,
-                        ord.trxId,
-                        ord.senderBkash
-                    ].filter(Boolean).join(' ').toLowerCase();
-                    if (!haystack.includes(orderSearchTerm)) return false;
-                }
-                return true;
-            });
-
-            if (filteredOrders.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10 space-y-1.5">
-                        <p class="text-sm font-bold text-slate-300">কোনো ম্যাচিং অর্ডার পাওয়া যায়নি</p>
-                        <p class="text-xs text-slate-500">Filter বা Search keyword পরিবর্তন করে দেখুন।</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filteredOrders.map(ord => {
-                const isCompleted = normalizeOrderStatus(ord) === 'completed';
-                const statusLabel = isCompleted ? 'Completed' : 'Pending';
-                const statusBadgeClass = isCompleted
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+                // Confirm button SUDHU Owner Gmail-er jonno render hobe
+                const ownerConfirmBtn = (isOwner && !isDone)
+                    ? `<button type="button" onclick="confirmOrderByOwner('${ord.docId}', '${ord.orderId}')" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
+                        <i class="fa-solid fa-check-double"></i> Confirm / Mark Completed (Owner)
+                       </button>`
+                    : '';
 
                 return `
-                    <div class="p-3.5 rounded-2xl bg-slate-900 border ${isCompleted ? 'border-emerald-500/25' : 'border-slate-800'} space-y-2.5">
+                    <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${statusBadgeClass}">
-                                ${isCompleted ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-regular fa-clock mr-1"></i>'}${statusLabel}
-                            </span>
+                            ${statusBadge}
                         </div>
-
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
                             <span class="text-sm font-extrabold text-emerald-400 shrink-0">${Number(ord.price || 0).toLocaleString()} TK</span>
                         </div>
-
-                        <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
+                        <div class="text-xs text-slate-400 pt-1 border-t border-slate-800/80 space-y-1">
                             <p class="text-slate-300 break-all">${ord.detailsText}</p>
-                            <p>Sender: <span class="font-mono text-slate-200">${ord.senderBkash || '-'}</span> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
-                            ${ord.createdAt ? `<p class="text-[11px] text-slate-500">Created: ${ord.createdAt}</p>` : ''}
-                            ${isCompleted && ord.completedAt ? `<p class="text-[11px] text-emerald-400/90">Completed: ${ord.completedAt}</p>` : ''}
+                            <p>TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong> • Sender: <span class="text-slate-300">${ord.senderBkash}</span></p>
+                            ${isOwner ? `<p class="text-[11px] text-amber-300/90 break-all">Member Gmail: ${ord.userEmail || 'N/A'}</p>` : ''}
                         </div>
-
-                        <div class="flex items-center gap-2 pt-1">
-                            <button type="button" onclick="toggleOrderCompleted('${ord.orderId}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                                isCompleted
-                                    ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700'
-                                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold'
-                            }">
-                                <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
-                                <span>${isCompleted ? 'Mark Pending' : 'Mark Completed'}</span>
-                            </button>
-
-                            <button type="button" onclick="sendCompletionOnWhatsApp('${ord.orderId}')" title="Send WhatsApp Update" class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition flex items-center gap-1">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>Notify</span>
-                            </button>
-                        </div>
+                        ${ownerConfirmBtn}
                     </div>
                 `;
             }).join('');
         }
 
-        function toggleOrdersDrawer(show) {
+        window.toggleOrdersDrawer = function (show) {
             const drawer = document.getElementById('ordersDrawer');
             if (show) {
                 renderOrdersHistory();
@@ -1072,7 +1163,7 @@
             } else {
                 drawer.classList.add('hidden');
             }
-        }
+        };
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
