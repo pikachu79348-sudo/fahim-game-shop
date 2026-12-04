@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FAHIM GAME SHOP | Free Fire Official Top-Up & Guild Bot</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -110,6 +111,10 @@
             </a>
 
             <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="openGoogleLoginModal()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white transition active:scale-95">
+                    <i class="fa-brands fa-google text-cyan-400"></i>
+                    <span id="headerAccountLabel">Google Login</span>
+                </button>
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
                     <span>Order List</span>
@@ -398,6 +403,42 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Google Login Modal -->
+    <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white">Google Login</h3>
+                        <p class="text-xs text-slate-400">শুধু Owner email-এ Owner • বাকিসব email-এ Member</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeGoogleLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-3">
+                <div id="googleSignInButton"></div>
+                <p id="googleConfigNote" class="text-[11px] text-slate-400 text-center">
+                    Google account দিয়ে সাইন ইন করুন।
+                </p>
+            </div>
+
+            <!-- Fallback Gmail Selector when Client ID is not configured -->
+            <form id="fallbackGoogleForm" onsubmit="handleFallbackGoogleLogin(event)" class="space-y-3 pt-1 border-t border-slate-800">
+                <p class="text-[11px] text-amber-300/90 font-semibold">Client ID সেট না থাকলে Gmail দিয়ে test login করুন:</p>
+                <input type="email" id="fallbackGmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition">
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Continue with Google Gmail
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Order Submitted Confirmation Modal -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
@@ -446,20 +487,20 @@
         </div>
     </div>
 
-    <!-- Order List Slide-Over Drawer (With Member/Owner Role + Filter + Search + Complete) -->
+    <!-- Order List Slide-Over Drawer -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
             <div class="space-y-3 border-b border-slate-800 pb-4">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg"></i>
-                        <h3 class="text-lg font-black text-white">Order List</h3>
-                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">Member</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg shrink-0"></i>
+                        <h3 class="text-lg font-black text-white truncate">Order List</h3>
+                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0">Member</span>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="roleToggleBtn" onclick="toggleOwnerRole()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition">
-                            Owner Login
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="roleToggleBtn" onclick="openGoogleLoginModal()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition">
+                            Google Login
                         </button>
                         <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                             <i class="fa-solid fa-xmark"></i>
@@ -490,8 +531,8 @@
             <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
 
             <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p id="roleHintText" class="text-[11px] text-slate-400">Member view • PIN: 2026 for Owner</p>
-                <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
+                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Member mode • Other emails show Member</p>
+                <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition shrink-0">
                     <i class="fa-solid fa-trash-can mr-1"></i>Clear History
                 </button>
             </div>
@@ -502,8 +543,11 @@
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
         const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
-        const OWNER_PIN = '2026';
-        const ROLE_STORAGE_KEY = 'fahim_game_shop_role';
+        const GOOGLE_AUTH_STORAGE_KEY = 'fahim_game_shop_google_user';
+
+        // Set your Google OAuth Web Client ID and your Owner Gmail address
+        const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+        const OWNER_GMAIL = ''; // Example: 'fahim@gmail.com' (only this email gets Owner; all others get Member)
 
         // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
         const catalogData = [
@@ -559,55 +603,182 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
+            initGoogleSignInButton();
             updateRoleUI();
             renderOrdersHistory();
         });
 
+        function resolveRoleFromEmail(email) {
+            const cleanEmail = String(email || '').trim().toLowerCase();
+            const ownerEmail = String(OWNER_GMAIL || '').trim().toLowerCase();
+            if (ownerEmail && cleanEmail === ownerEmail) {
+                return 'owner';
+            }
+            return 'member';
+        }
+
+        function getGoogleSession() {
+            try {
+                const raw = localStorage.getItem(GOOGLE_AUTH_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (!parsed || !parsed.email) {
+                    return { email: '', name: '', role: 'member' };
+                }
+                const email = String(parsed.email).trim().toLowerCase();
+                return {
+                    email,
+                    name: parsed.name || email.split('@')[0],
+                    role: resolveRoleFromEmail(email)
+                };
+            } catch (e) {
+                return { email: '', name: '', role: 'member' };
+            }
+        }
+
         function getCurrentRole() {
-            return sessionStorage.getItem(ROLE_STORAGE_KEY) === 'owner' ? 'owner' : 'member';
+            return getGoogleSession().role === 'owner' ? 'owner' : 'member';
+        }
+
+        function applyGoogleLogin(email, name = '') {
+            const cleanEmail = String(email || '').trim().toLowerCase();
+            if (!cleanEmail || !cleanEmail.includes('@')) {
+                showToast('সঠিক Google Gmail দিন', 'error');
+                return;
+            }
+            const role = resolveRoleFromEmail(cleanEmail);
+            localStorage.setItem(GOOGLE_AUTH_STORAGE_KEY, JSON.stringify({
+                email: cleanEmail,
+                name: name || cleanEmail.split('@')[0],
+                role
+            }));
+            closeGoogleLoginModal();
+            updateRoleUI();
+            renderOrdersHistory();
+            showToast(
+                role === 'owner'
+                    ? `Owner হিসেবে লগইন হয়েছে (${cleanEmail})`
+                    : `Member হিসেবে লগইন হয়েছে (${cleanEmail})`,
+                'success'
+            );
+        }
+
+        function decodeJwtPayload(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(
+                    atob(base64)
+                        .split('')
+                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                        .join('')
+                );
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function handleGoogleCredentialResponse(response) {
+            if (!response || !response.credential) {
+                showToast('Google login ব্যর্থ হয়েছে', 'error');
+                return;
+            }
+            const payload = decodeJwtPayload(response.credential);
+            if (!payload || !payload.email) {
+                showToast('Google email পাওয়া যায়নি', 'error');
+                return;
+            }
+            applyGoogleLogin(payload.email, payload.name || '');
+        }
+
+        function initGoogleSignInButton() {
+            const hasClientId = GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID');
+            const noteEl = document.getElementById('googleConfigNote');
+            const fallbackForm = document.getElementById('fallbackGoogleForm');
+
+            if (!hasClientId || !window.google || !window.google.accounts || !window.google.accounts.id) {
+                if (noteEl) {
+                    noteEl.textContent = 'Google Client ID সেট করলে official Google button active হবে।';
+                }
+                if (fallbackForm) fallbackForm.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                window.google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: handleGoogleCredentialResponse
+                });
+                window.google.accounts.id.renderButton(
+                    document.getElementById('googleSignInButton'),
+                    { theme: 'outline', size: 'large', width: 280, text: 'signin_with' }
+                );
+                if (fallbackForm) fallbackForm.classList.add('hidden');
+            } catch (e) {
+                if (fallbackForm) fallbackForm.classList.remove('hidden');
+            }
+        }
+
+        function openGoogleLoginModal() {
+            const session = getGoogleSession();
+            const fallbackInput = document.getElementById('fallbackGmailInput');
+            if (fallbackInput && session.email) {
+                fallbackInput.value = session.email;
+            }
+            initGoogleSignInButton();
+            const modal = document.getElementById('googleLoginModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGoogleLoginModal() {
+            const modal = document.getElementById('googleLoginModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleFallbackGoogleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('fallbackGmailInput').value.trim().toLowerCase();
+            applyGoogleLogin(email);
+        }
+
+        function logoutGoogleAccount() {
+            localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+            updateRoleUI();
+            renderOrdersHistory();
+            showToast('Logged out • Member view active', 'info');
         }
 
         function updateRoleUI() {
-            const isOwner = getCurrentRole() === 'owner';
+            const session = getGoogleSession();
+            const isOwner = session.role === 'owner';
             const roleBadge = document.getElementById('roleBadge');
             const roleToggleBtn = document.getElementById('roleToggleBtn');
             const roleHintText = document.getElementById('roleHintText');
             const clearBtn = document.getElementById('clearHistoryBtn');
+            const headerAccountLabel = document.getElementById('headerAccountLabel');
 
             if (isOwner) {
                 roleBadge.textContent = 'Owner';
-                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
-                roleToggleBtn.textContent = 'Lock';
+                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shrink-0';
+                roleToggleBtn.textContent = 'Logout';
+                roleToggleBtn.onclick = logoutGoogleAccount;
                 roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
-                roleHintText.textContent = 'Owner mode active • Can update status';
+                roleHintText.textContent = `Owner (${session.email}) • Can edit status`;
                 clearBtn.classList.remove('hidden');
+                if (headerAccountLabel) headerAccountLabel.textContent = 'Owner';
             } else {
                 roleBadge.textContent = 'Member';
-                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
-                roleToggleBtn.textContent = 'Owner Login';
-                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition';
-                roleHintText.textContent = 'Member view • PIN: 2026 for Owner';
+                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0';
+                roleToggleBtn.textContent = session.email ? 'Switch Google' : 'Google Login';
+                roleToggleBtn.onclick = openGoogleLoginModal;
+                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition';
+                roleHintText.textContent = session.email
+                    ? `Member (${session.email}) • Read-only`
+                    : 'Member • Other emails show Member';
                 clearBtn.classList.add('hidden');
-            }
-        }
-
-        function toggleOwnerRole() {
-            if (getCurrentRole() === 'owner') {
-                sessionStorage.removeItem(ROLE_STORAGE_KEY);
-                updateRoleUI();
-                renderOrdersHistory();
-                showToast('Member view active', 'info');
-                return;
-            }
-
-            const pin = prompt('Owner PIN din:');
-            if (pin === OWNER_PIN) {
-                sessionStorage.setItem(ROLE_STORAGE_KEY, 'owner');
-                updateRoleUI();
-                renderOrdersHistory();
-                showToast('Owner mode unlocked!', 'success');
-            } else if (pin !== null) {
-                showToast('Vul PIN!', 'error');
+                if (headerAccountLabel) headerAccountLabel.textContent = session.email ? 'Member' : 'Google Login';
             }
         }
 
@@ -823,6 +994,7 @@
             const botName = document.getElementById('botNameInput').value.trim();
             const senderBkash = document.getElementById('senderBkash').value.trim();
             const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
+            const session = getGoogleSession();
 
             if (!primaryVal || !senderBkash || !trxId) {
                 showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন!', 'error');
@@ -853,6 +1025,7 @@
                 price: selectedPackage.price,
                 senderBkash,
                 trxId,
+                googleEmail: session.email || '',
                 status: 'pending',
                 createdAt: new Date().toLocaleString('en-GB', { hour12: true }),
                 completedAt: ''
@@ -933,7 +1106,7 @@
 
         function toggleOrderCompleted(orderId) {
             if (getCurrentRole() !== 'owner') {
-                showToast('শুধু Owner status পরিবর্তন করতে পারেন (PIN: 2026)', 'error');
+                showToast('শুধু Owner status পরিবর্তন করতে পারেন', 'error');
                 return;
             }
 
