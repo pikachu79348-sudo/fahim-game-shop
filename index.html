@@ -83,6 +83,12 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950">
 
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-slate-900 border border-cyan-500/40 text-white text-xs sm:text-sm font-semibold shadow-2xl items-center gap-2.5">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-cyan-400 text-base"></i>
+        <span id="toastMessage"></span>
+    </div>
+
     <!-- Top Announcement Bar -->
     <div class="bg-gradient-to-r from-cyan-600 via-sky-600 to-pink-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold tracking-wide">
         💎 FREE FIRE OFFICIAL TOP-UP • ⚡ Fast Delivery | 100% Trusted | 📍 Only UID Needed Top up
@@ -105,15 +111,15 @@
                         </span>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-                        ⚡ Fast Delivery • 100% Trusted • Direct Order List System
+                        ⚡ Fast Delivery • 100% Trusted • Privacy Protected Order System
                     </p>
                 </div>
             </a>
 
             <div class="flex items-center gap-2 sm:gap-3">
-                <button type="button" onclick="openGoogleLoginModal()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white transition active:scale-95">
-                    <i class="fa-brands fa-google text-cyan-400"></i>
-                    <span id="headerAccountLabel">Google Login</span>
+                <button type="button" onclick="openAccountModal()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white transition active:scale-95">
+                    <i class="fa-solid fa-user-shield text-cyan-400"></i>
+                    <span id="headerAccountLabel">Login / Owner</span>
                 </button>
                 <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
@@ -146,7 +152,7 @@
                             <i class="fa-solid fa-bolt"></i> ⚡ Fast Delivery
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-bold text-emerald-300">
-                            <i class="fa-solid fa-shield-halved"></i> 100% Trusted
+                            <i class="fa-solid fa-shield-halved"></i> 100% Trusted & Private
                         </span>
                     </div>
                 </div>
@@ -159,13 +165,13 @@
                     </div>
                     <p class="text-xs font-semibold text-pink-200">bKash Personal (Send Money Only):</p>
                     <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5">
-                        <span class="text-base sm:text-lg font-mono font-black tracking-wider text-white select-all">01814479348</span>
+                        <span id="bkashNumberText" class="text-base sm:text-lg font-mono font-black tracking-wider text-white select-all">01814479348</span>
                         <button type="button" onclick="copyBkashNumber()" class="px-3 py-1.5 rounded-lg bg-[#e2136e] hover:bg-[#b80d58] text-white text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
                             <i class="fa-regular fa-copy"></i> Copy
                         </button>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        📌 Send Money করে অর্ডার সাবমিট করুন—অর্ডার সরাসরি Order List-এ জমা হবে।
+                        📌 Send Money করে অর্ডার সাবমিট করুন—অর্ডার আপনার ও শপ ওনারের প্রাইভেসি সুরক্ষিত রেখে Order List-এ জমা হবে।
                     </p>
                 </div>
             </div>
@@ -299,87 +305,53 @@
 
                         <div id="idVerifiedBadge" class="hidden items-center justify-between px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
                             <span class="text-emerald-300 font-semibold"><i class="fa-solid fa-circle-check mr-1.5"></i>ID Format Verified</span>
-                            <span id="verifiedIdValue" class="font-mono text-emerald-400"></span>
+                            <span id="verifiedIdValue" class="font-mono font-bold text-white"></span>
                         </div>
                     </div>
 
-                    <hr class="border-slate-800">
-
-                    <!-- Step 2: Selected Package -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-cyan-400 text-slate-950 font-black text-sm flex items-center justify-center">2</span>
-                                <h4 class="font-extrabold text-white text-base">Selected Package</h4>
-                            </div>
-                            <span class="text-xs text-slate-400">Qty: 1</span>
+                    <!-- Step 2: Selected Package Summary -->
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold">
+                            <span>SELECTED PACKAGE</span>
+                            <span id="selectedCategoryLabel" class="uppercase text-cyan-400 font-bold">UID DIAMOND</span>
                         </div>
-
-                        <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-700/80 flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <div id="summaryIcon" class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-xl shrink-0">💎</div>
-                                <div class="min-w-0">
-                                    <p id="summaryName" class="text-sm font-extrabold text-white truncate">25 💎 Diamond</p>
-                                    <p id="summarySub" class="text-xs text-slate-400 truncate">UID Diamond Price List</p>
-                                </div>
-                            </div>
-                            <span id="summaryPrice" class="text-lg font-black text-cyan-400 shrink-0">23 TK</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="selectedPackageName" class="text-base sm:text-lg font-black text-white">25 💎 Diamond</span>
+                            <span id="selectedPackagePrice" class="text-lg sm:text-xl font-black text-emerald-400">23 TK</span>
                         </div>
                     </div>
 
-                    <hr class="border-slate-800">
-
-                    <!-- Step 3: bKash Personal Payment -->
-                    <div class="space-y-3.5">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-[#e2136e] text-white font-black text-sm flex items-center justify-center">3</span>
-                                <h4 class="font-extrabold text-white text-base">bKash Personal Payment</h4>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-md bg-[#e2136e]/20 border border-[#e2136e]/40 text-pink-300 text-[11px] font-bold">Send Money Only</span>
-                        </div>
-
-                        <div class="rounded-2xl bg-gradient-to-br from-[#e2136e]/20 via-slate-900 to-slate-900 border border-[#e2136e]/40 p-4 space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-pink-200">Send Money <strong id="payAmountText" class="text-white">23 TK</strong> to:</span>
-                                <button type="button" onclick="copyBkashNumber()" class="px-3 py-1.5 rounded-lg bg-[#e2136e] hover:bg-[#b80d58] text-white text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
-                                    <i class="fa-regular fa-copy"></i> Copy
-                                </button>
-                            </div>
-                            <div class="bg-slate-950/90 border border-pink-500/25 rounded-xl py-2 px-3 text-center">
-                                <span class="text-lg font-mono font-black tracking-widest text-white select-all">01814479348</span>
-                            </div>
+                    <!-- Step 3: Payment Verification -->
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-pink-500 text-white font-black text-sm flex items-center justify-center">2</span>
+                            <h4 class="font-extrabold text-white text-base">bKash Payment Details</h4>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your bKash Number *</label>
-                                <input type="tel" id="senderBkash" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#e2136e] transition">
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">Sender bKash Number *</label>
+                                <input type="tel" id="senderNumberInput" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700 text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-pink-500 transition">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Transaction ID (TrxID) *</label>
-                                <input type="text" id="trxIdInput" required placeholder="e.g. 9A8B7C6D5E" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm uppercase focus:outline-none focus:border-[#e2136e] transition">
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">Transaction ID (TrxID) *</label>
+                                <input type="text" id="trxIdInput" required placeholder="e.g. 9A8B7C6D5E" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700 text-white placeholder-slate-500 text-sm font-mono uppercase focus:outline-none focus:border-pink-500 transition">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-                                Payment Screenshot Reference <span class="text-slate-500 font-normal">(Optional)</span>
-                            </label>
-                            <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 border border-dashed border-slate-700 hover:border-cyan-400/60 cursor-pointer transition">
-                                <div class="flex items-center gap-2.5 text-xs text-slate-300 truncate">
-                                    <i class="fa-solid fa-image text-cyan-400"></i>
-                                    <span id="screenshotLabel" class="truncate">স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)</span>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-semibold text-slate-200">Browse</span>
-                                <input type="file" id="screenshotFile" accept="image/*" onchange="handleScreenshotChange(this)" class="hidden">
-                            </label>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Customer Email (For Private Order Access)</label>
+                            <input type="email" id="customerEmailInput" placeholder="yourname@gmail.com (optional if logged in)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition">
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                🔒 আপনার নম্বর ও TrxID অন্য কাস্টমারদের কাছে গোপন রাখা হয়; শুধু আপনি (লগইন করে) ও শপ ওনার দেখতে পারবেন।
+                            </p>
                         </div>
                     </div>
 
-                    <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span id="submitBtnText">Confirm Order — 23 TK</span>
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitOrderBtn" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Order Now</span>
                     </button>
                 </form>
             </div>
@@ -387,913 +359,667 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-14 border-t border-slate-800/80 bg-[#05080f] py-8 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <h4 class="text-base font-black text-white">FAHIM GAME SHOP</h4>
-                <p class="text-xs text-slate-400 mt-1">⚡ Fast Delivery | 100% Trusted • Direct Order List</p>
-            </div>
-            <div class="text-xs text-slate-400 space-y-1">
-                <p>bKash Personal (Send Money Only): <span class="text-pink-400 font-bold">01814479348</span></p>
-                <p>© 2026 FAHIM GAME SHOP. All rights reserved.</p>
-            </div>
-        </div>
+    <footer class="border-t border-slate-800/80 bg-[#060911] py-6 px-4 text-center text-xs text-slate-400 space-y-1.5">
+        <p class="font-bold text-slate-300">FAHIM GAME SHOP • Free Fire Official Top-Up & Guild Bot Service</p>
+        <p>Customer privacy protected: Sender numbers & TrxIDs are restricted to the order owner and verified shop admin.</p>
     </footer>
 
-    <!-- Toast Container -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- Google Login Modal -->
-    <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <!-- Account / Owner Login Modal -->
+    <div id="accountModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
         <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 flex items-center justify-center text-lg">
-                        <i class="fa-brands fa-google"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-black text-white">Google Login</h3>
-                        <p class="text-xs text-slate-400">শুধু Owner email-এ Owner • বাকিসব email-এ Member</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeGoogleLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                    <span>Order Access & Owner Login</span>
+                </h3>
+                <button type="button" onclick="closeAccountModal()" class="text-slate-400 hover:text-white text-lg">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-3">
-                <div id="googleSignInButton"></div>
-                <p id="googleConfigNote" class="text-[11px] text-slate-400 text-center">
-                    Google account দিয়ে সাইন ইন করুন।
-                </p>
+            <div id="currentSessionBox" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs space-y-1">
+                <div class="text-slate-400">Current Role:</div>
+                <div id="sessionRoleBadge" class="font-bold text-cyan-300">Guest (No Private Receipts Visible)</div>
             </div>
 
-            <!-- Fallback Gmail Selector when Client ID is not configured -->
-            <form id="fallbackGoogleForm" onsubmit="handleFallbackGoogleLogin(event)" class="space-y-3 pt-1 border-t border-slate-800">
-                <p class="text-[11px] text-amber-300/90 font-semibold">Client ID সেট না থাকলে Gmail দিয়ে test login করুন:</p>
-                <input type="email" id="fallbackGmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition">
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
-                    Continue with Google Gmail
-                </button>
+            <form onsubmit="handleSessionLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Email Address</label>
+                    <input type="email" id="loginEmailInput" required placeholder="Enter your email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Owner Access Code (Only for Shop Owner)</label>
+                    <input type="password" id="ownerPasscodeInput" placeholder="Leave blank for normal customer view" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs sm:text-sm transition">
+                        Save Session
+                    </button>
+                    <button type="button" onclick="logoutSession()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition">
+                        Logout
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- Order Submitted Confirmation Modal -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-            <div class="text-center space-y-2">
-                <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
+    <!-- Private Order List Drawer -->
+    <div id="ordersDrawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm justify-end">
+        <div class="w-full max-w-lg bg-[#0b101d] border-l border-slate-800 h-full flex flex-col justify-between shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-cyan-400"></i>
+                        <span id="drawerTitle">My Order List</span>
+                    </h3>
+                    <p id="drawerSubtitle" class="text-xs text-slate-400">Private view — others cannot view your receipts</p>
                 </div>
-                <h3 class="text-xl font-black text-white">Order Submitted!</h3>
-                <p class="text-xs text-slate-300">আপনার অর্ডারটি Order List-এ যুক্ত হয়েছে। Status Order List থেকে দেখা যাবে।</p>
-            </div>
-
-            <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Order ID:</span>
-                    <span id="mOrderId" class="font-mono font-bold text-cyan-400">-</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-400 shrink-0">Details:</span>
-                    <span id="mDetails" class="font-semibold text-white text-right">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Package:</span>
-                    <span id="mPackage" class="font-bold text-amber-300">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Amount:</span>
-                    <span id="mPrice" class="font-extrabold text-emerald-400">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Sender / TrxID:</span>
-                    <span id="mPayment" class="font-mono text-pink-300">-</span>
-                </div>
-            </div>
-
-            <div class="space-y-2.5">
-                <button type="button" onclick="openOrderListFromModal()" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-list-check"></i> View Order List
-                </button>
-                <button type="button" onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                    <i class="fa-regular fa-copy"></i> Copy Order Summary
-                </button>
-                <button type="button" onclick="closeOrderModal()" class="w-full py-2 px-4 rounded-xl text-slate-400 hover:text-white text-xs font-semibold transition">
-                    Close
+                <button type="button" onclick="toggleOrdersDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-        </div>
-    </div>
 
-    <!-- Order List Slide-Over Drawer -->
-    <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
-            <div class="space-y-3 border-b border-slate-800 pb-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg shrink-0"></i>
-                        <h3 class="text-lg font-black text-white truncate">Order List</h3>
-                        <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0">Member</span>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" id="roleToggleBtn" onclick="openGoogleLoginModal()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition">
-                            Google Login
-                        </button>
-                        <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-                </div>
+            <div id="ordersListContainer" class="flex-grow overflow-y-auto p-5 space-y-3"></div>
 
-                <!-- Status Filter Buttons -->
-                <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800" id="orderFilterTabs">
-                    <button type="button" onclick="setOrderStatusFilter('all')" data-filter="all" class="ord-filter-btn py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 text-slate-950 transition">
-                        All
-                    </button>
-                    <button type="button" onclick="setOrderStatusFilter('pending')" data-filter="pending" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-amber-300 hover:bg-slate-800 transition">
-                        Pending
-                    </button>
-                    <button type="button" onclick="setOrderStatusFilter('completed')" data-filter="completed" class="ord-filter-btn py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:bg-slate-800 transition">
-                        Completed
-                    </button>
-                </div>
-
-                <!-- Search Order ID / UID / Guild ID / TrxID -->
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="Search ID (#FGS-8800), UID, TrxID..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
-                </div>
-            </div>
-
-            <div id="ordersListContainer" class="flex-grow overflow-y-auto py-4 space-y-3"></div>
-
-            <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
-                <p id="roleHintText" class="text-[11px] text-slate-400 truncate">Member mode • Other emails show Member</p>
-                <button type="button" id="clearHistoryBtn" onclick="clearAllOrders()" class="hidden text-[11px] font-bold text-rose-400 hover:text-rose-300 transition shrink-0">
-                    <i class="fa-solid fa-trash-can mr-1"></i>Clear History
+            <div class="p-4 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between text-xs text-slate-400">
+                <span id="privacyNoticeText"><i class="fa-solid fa-lock text-emerald-400 mr-1"></i>Privacy Mode Active</span>
+                <button type="button" onclick="openAccountModal()" class="text-cyan-400 hover:underline font-bold">
+                    Switch Account / Owner
                 </button>
             </div>
         </div>
     </div>
 
     <script>
-        const SHOP_NAME = 'FAHIM GAME SHOP';
-        const BKASH_NUMBER = '01814479348';
-        const ORDERS_STORAGE_KEY = 'fahim_game_shop_v3_orders';
-        const GOOGLE_AUTH_STORAGE_KEY = 'fahim_game_shop_google_user';
+        // ==========================================
+        // 1. ACCESS & PRIVACY CONFIGURATION
+        // ==========================================
+        // Replace with your real Shop Owner email & passcode when deploying
+        const SHOP_OWNER_EMAIL = "owner@fahimgameshop.local";
+        const SHOP_OWNER_PASSCODE = "FAHIM-ADMIN-2026";
 
-        // Set your Google OAuth Web Client ID and your Owner Gmail address
-        const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-        const OWNER_GMAIL = 'pikachu79348@gmail.com';
+        const STORAGE_ORDERS_KEY = "fgs_orders_v1";
+        const STORAGE_SESSION_KEY = "fgs_session_v1";
 
-        // fieldMode: 'uid_only' | 'guild_only' | 'guild_admin_botname'
-        const catalogData = [
-            { id: 'd1', category: 'diamond', fieldMode: 'uid_only', name: '25 💎 Diamond', price: 23, icon: '💎', tag: '' },
-            { id: 'd2', category: 'diamond', fieldMode: 'uid_only', name: '50 💎 Diamond', price: 38, icon: '💎', tag: '' },
-            { id: 'd3', category: 'diamond', fieldMode: 'uid_only', name: '75 💎 Diamond', price: 62, icon: '💎', tag: '' },
-            { id: 'd4', category: 'diamond', fieldMode: 'uid_only', name: '100 💎 Diamond', price: 75, icon: '💎', tag: 'Popular' },
-            { id: 'd5', category: 'diamond', fieldMode: 'uid_only', name: '115 💎 Diamond', price: 80, icon: '💎', tag: 'Value' },
-            { id: 'd6', category: 'diamond', fieldMode: 'uid_only', name: '240 💎 Diamond', price: 160, icon: '💎', tag: '' },
-            { id: 'd7', category: 'diamond', fieldMode: 'uid_only', name: '355 💎 Diamond', price: 240, icon: '💎', tag: '' },
-            { id: 'd8', category: 'diamond', fieldMode: 'uid_only', name: '405 💎 Diamond', price: 280, icon: '💎', tag: '' },
-            { id: 'd9', category: 'diamond', fieldMode: 'uid_only', name: '505 💎 Diamond', price: 340, icon: '💎', tag: '' },
-            { id: 'd10', category: 'diamond', fieldMode: 'uid_only', name: '610 💎 Diamond', price: 399, icon: '💎', tag: 'Hot' },
-            { id: 'd11', category: 'diamond', fieldMode: 'uid_only', name: '725 💎 Diamond', price: 480, icon: '💎', tag: '' },
-            { id: 'd12', category: 'diamond', fieldMode: 'uid_only', name: '850 💎 Diamond', price: 569, icon: '💎', tag: '' },
-            { id: 'd13', category: 'diamond', fieldMode: 'uid_only', name: '1090 💎 Diamond', price: 715, icon: '💎', tag: '' },
-            { id: 'd14', category: 'diamond', fieldMode: 'uid_only', name: '1240 💎 Diamond', price: 795, icon: '💎', tag: '' },
-            { id: 'd15', category: 'diamond', fieldMode: 'uid_only', name: '1505 💎 Diamond', price: 975, icon: '💎', tag: '' },
-            { id: 'd16', category: 'diamond', fieldMode: 'uid_only', name: '1850 💎 Diamond', price: 1190, icon: '💎', tag: '' },
-            { id: 'd17', category: 'diamond', fieldMode: 'uid_only', name: '2090 💎 Diamond', price: 1350, icon: '💎', tag: '' },
-            { id: 'd18', category: 'diamond', fieldMode: 'uid_only', name: '2530 💎 Diamond', price: 1595, icon: '💎', tag: 'Deal' },
-            { id: 'd19', category: 'diamond', fieldMode: 'uid_only', name: '3010 💎 Diamond', price: 1935, icon: '💎', tag: '' },
-            { id: 'd20', category: 'diamond', fieldMode: 'uid_only', name: '4010 💎 Diamond', price: 2540, icon: '💎', tag: '' },
-            { id: 'd21', category: 'diamond', fieldMode: 'uid_only', name: '5060 💎 Diamond', price: 3190, icon: '💎', tag: '' },
-            { id: 'd22', category: 'diamond', fieldMode: 'uid_only', name: '7590 💎 Diamond', price: 4770, icon: '💎', tag: '' },
-            { id: 'd23', category: 'diamond', fieldMode: 'uid_only', name: '10120 💎 Diamond', price: 6360, icon: '💎', tag: '' },
-            { id: 'd24', category: 'diamond', fieldMode: 'uid_only', name: '15180 💎 Diamond', price: 9550, icon: '💎', tag: '' },
-            { id: 'd25', category: 'diamond', fieldMode: 'uid_only', name: '20240 💎 Diamond', price: 12780, icon: '💎', tag: '' },
-            { id: 'd26', category: 'diamond', fieldMode: 'uid_only', name: '25300 💎 Diamond', price: 15890, icon: '💎', tag: 'Pro' },
+        // ==========================================
+        // 2. PACKAGE CATALOG (37 PACKS)
+        // ==========================================
+        const PACKAGES = {
+            diamond: [
+                { id: "d-25", name: "25 💎 Diamond", price: 23, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-50", name: "50 💎 Diamond", price: 42, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-115", name: "115 💎 Diamond", price: 82, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-240", name: "240 💎 Diamond", price: 162, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-355", name: "355 💎 Diamond", price: 242, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-480", name: "480 💎 Diamond", price: 324, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-610", name: "610 💎 Diamond", price: 410, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-725", name: "725 💎 Diamond", price: 492, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-850", name: "850 💎 Diamond", price: 572, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-965", name: "965 💎 Diamond", price: 652, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-1090", name: "1090 💎 Diamond", price: 734, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-1220", name: "1220 💎 Diamond", price: 818, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-1450", name: "1450 💎 Diamond", price: 980, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-1800", name: "1800 💎 Diamond", price: 1215, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-2070", name: "2070 💎 Diamond", price: 1395, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-2530", name: "2530 💎 Diamond", price: 1640, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-3000", name: "3000 💎 Diamond", price: 1960, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-3680", name: "3680 💎 Diamond", price: 2410, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-4140", name: "4140 💎 Diamond", price: 2710, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-5060", name: "5060 💎 Diamond", price: 3270, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-6210", name: "6210 💎 Diamond", price: 4030, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-7590", name: "7590 💎 Diamond", price: 4910, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-10120", name: "10120 💎 Diamond", price: 6530, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-15180", name: "15180 💎 Diamond", price: 9780, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-20240", name: "20240 💎 Diamond", price: 13030, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "d-25300", name: "25300 💎 Diamond", price: 16280, rule: "📍 Only UID Needed Top up", idLabel: "Player UID", placeholder: "Enter Free Fire UID" }
+            ],
+            membership: [
+                { id: "m-weekly-lite", name: "Weekly Lite", price: 45, rule: "📍 Only UID Needed", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "m-weekly", name: "Weekly Membership", price: 155, rule: "📍 Only UID Needed", idLabel: "Player UID", placeholder: "Enter Free Fire UID" },
+                { id: "m-monthly", name: "Monthly Membership", price: 765, rule: "📍 Only UID Needed", idLabel: "Player UID", placeholder: "Enter Free Fire UID" }
+            ],
+            like: [
+                { id: "l-6600", name: "6,600 👍 Likes", price: 120, rule: "Like UID Needed", idLabel: "Target UID", placeholder: "Enter UID for Likes" },
+                { id: "l-30k", name: "30K 👍 Likes", price: 490, rule: "Like UID Needed", idLabel: "Target UID", placeholder: "Enter UID for Likes" }
+            ],
+            bot: [
+                { id: "b-glory", name: "Glory Bot", price: 150, rule: "Golory bot only GUILD ID", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: false },
+                { id: "b-normal", name: "Normal Bot", price: 220, rule: "Normal bot Nile GUILD ID & ADMIN UID & BOT NAME", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: true },
+                { id: "b-voice", name: "Voice Bot", price: 260, rule: "Voice bot Nile GUILD ID & ADMIN UID & BOT NAME", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: true },
+                { id: "b-guild-max", name: "Guild Max Plus", price: 320, rule: "Guild Max Nile GUILD ID & ADMIN UID & BOT NAME", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: true },
+                { id: "b-permanent", name: "Permanent Bot", price: 750, rule: "Permanent Bot Nile GUILD ID & ADMIN UID & BOT NAME", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: true },
+                { id: "b-guild-pkg", name: "Guild Package", price: 550, rule: "Guild Package Nile GUILD ID & ADMIN UID & BOT NAME", idLabel: "GUILD ID", placeholder: "Enter Guild ID", extraFields: true }
+            ]
+        };
 
-            { id: 'm1', category: 'membership', fieldMode: 'uid_only', name: 'Weekly Lite', price: 41, icon: '🎟️', tag: 'Lite' },
-            { id: 'm2', category: 'membership', fieldMode: 'uid_only', name: 'Weekly', price: 158, icon: '👑', tag: 'Popular' },
-            { id: 'm3', category: 'membership', fieldMode: 'uid_only', name: 'Monthly', price: 774, icon: '🏆', tag: 'VIP' },
+        // ==========================================
+        // 3. STATE MANAGEMENT
+        // ==========================================
+        let state = {
+            category: "all",
+            search: "",
+            selectedPackage: PACKAGES.diamond[0],
+            selectedCategoryKey: "diamond",
+            session: loadSession(),
+            orders: loadOrders()
+        };
 
-            { id: 'l1', category: 'like', fieldMode: 'uid_only', name: 'DALIY 220Like (30 day)', price: 220, icon: '👍', tag: 'Only UID' },
-            { id: 'l2', category: 'like', fieldMode: 'uid_only', name: 'FF FULL 30K Like (30 Dine)', price: 3500, icon: '🔥', tag: 'Only UID' },
-
-            { id: 'b1', category: 'bot', fieldMode: 'guild_only', name: 'GOLORY BOT', price: 150, icon: '🤖', tag: 'Guild ID' },
-            { id: 'b2', category: 'bot', fieldMode: 'guild_admin_botname', name: 'NORMAL BOT (1-Month)', price: 600, icon: '⚙️', tag: 'Guild+Admin+Bot' },
-            { id: 'b3', category: 'bot', fieldMode: 'guild_admin_botname', name: 'VOICE BOT (1-Month)', price: 1000, icon: '🎙️', tag: 'Guild+Admin+Bot' },
-            { id: 'b4', category: 'bot', fieldMode: 'guild_admin_botname', name: 'GUILD MAX PLUS (1-Month Voice bot)', price: 1600, icon: '⚡', tag: 'Guild+Admin+Bot' },
-            { id: 'b5', category: 'bot', fieldMode: 'guild_admin_botname', name: 'NORMAL BOT (12-Month)', price: 3400, icon: '📅', tag: 'Guild+Admin+Bot' },
-            { id: 'b6', category: 'bot', fieldMode: 'guild_admin_botname', name: 'VOICE BOT (12-Month)', price: 4000, icon: '👑', tag: 'Guild+Admin+Bot' }
-        ];
-
-        let selectedPackage = catalogData[0];
-        let activeCategory = 'all';
-        let searchTerm = '';
-        let latestOrder = null;
-        let orderStatusFilter = 'all';
-        let orderSearchTerm = '';
-
-        window.addEventListener('DOMContentLoaded', () => {
-            renderStoreCatalog();
-            selectPackageItem(catalogData[0].id, false);
-            initGoogleSignInButton();
-            updateRoleUI();
-            renderOrdersHistory();
-        });
-
-        function resolveRoleFromEmail(email) {
-            const cleanEmail = String(email || '').trim().toLowerCase();
-            const ownerEmail = String(OWNER_GMAIL || '').trim().toLowerCase();
-            if (ownerEmail && cleanEmail === ownerEmail) {
-                return 'owner';
-            }
-            return 'member';
-        }
-
-        function getGoogleSession() {
+        function loadSession() {
             try {
-                const raw = localStorage.getItem(GOOGLE_AUTH_STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : null;
-                if (!parsed || !parsed.email) {
-                    return { email: '', name: '', role: 'member' };
-                }
-                const email = String(parsed.email).trim().toLowerCase();
-                return {
-                    email,
-                    name: parsed.name || email.split('@')[0],
-                    role: resolveRoleFromEmail(email)
-                };
-            } catch (e) {
-                return { email: '', name: '', role: 'member' };
-            }
-        }
-
-        function getCurrentRole() {
-            return getGoogleSession().role === 'owner' ? 'owner' : 'member';
-        }
-
-        function applyGoogleLogin(email, name = '') {
-            const cleanEmail = String(email || '').trim().toLowerCase();
-            if (!cleanEmail || !cleanEmail.includes('@')) {
-                showToast('সঠিক Google Gmail দিন', 'error');
-                return;
-            }
-            const role = resolveRoleFromEmail(cleanEmail);
-            localStorage.setItem(GOOGLE_AUTH_STORAGE_KEY, JSON.stringify({
-                email: cleanEmail,
-                name: name || cleanEmail.split('@')[0],
-                role
-            }));
-            closeGoogleLoginModal();
-            updateRoleUI();
-            renderOrdersHistory();
-            showToast(
-                role === 'owner'
-                    ? `Owner হিসেবে লগইন হয়েছে (${cleanEmail})`
-                    : `Member হিসেবে লগইন হয়েছে (${cleanEmail})`,
-                'success'
-            );
-        }
-
-        function decodeJwtPayload(token) {
-            try {
-                const base64Url = token.split('.')[1];
-                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                const jsonPayload = decodeURIComponent(
-                    atob(base64)
-                        .split('')
-                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                        .join('')
-                );
-                return JSON.parse(jsonPayload);
-            } catch (e) {
+                return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY)) || null;
+            } catch {
                 return null;
             }
         }
 
-        function handleGoogleCredentialResponse(response) {
-            if (!response || !response.credential) {
-                showToast('Google login ব্যর্থ হয়েছে', 'error');
-                return;
-            }
-            const payload = decodeJwtPayload(response.credential);
-            if (!payload || !payload.email) {
-                showToast('Google email পাওয়া যায়নি', 'error');
-                return;
-            }
-            applyGoogleLogin(payload.email, payload.name || '');
-        }
-
-        function initGoogleSignInButton() {
-            const hasClientId = GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID');
-            const noteEl = document.getElementById('googleConfigNote');
-            const fallbackForm = document.getElementById('fallbackGoogleForm');
-
-            if (!hasClientId || !window.google || !window.google.accounts || !window.google.accounts.id) {
-                if (noteEl) {
-                    noteEl.textContent = 'Google Client ID সেট করলে official Google button active হবে।';
-                }
-                if (fallbackForm) fallbackForm.classList.remove('hidden');
-                return;
-            }
-
-            try {
-                window.google.accounts.id.initialize({
-                    client_id: GOOGLE_CLIENT_ID,
-                    callback: handleGoogleCredentialResponse
-                });
-                window.google.accounts.id.renderButton(
-                    document.getElementById('googleSignInButton'),
-                    { theme: 'outline', size: 'large', width: 280, text: 'signin_with' }
-                );
-                if (fallbackForm) fallbackForm.classList.add('hidden');
-            } catch (e) {
-                if (fallbackForm) fallbackForm.classList.remove('hidden');
-            }
-        }
-
-        function openGoogleLoginModal() {
-            const session = getGoogleSession();
-            const fallbackInput = document.getElementById('fallbackGmailInput');
-            if (fallbackInput && session.email) {
-                fallbackInput.value = session.email;
-            }
-            initGoogleSignInButton();
-            const modal = document.getElementById('googleLoginModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeGoogleLoginModal() {
-            const modal = document.getElementById('googleLoginModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleFallbackGoogleLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('fallbackGmailInput').value.trim().toLowerCase();
-            applyGoogleLogin(email);
-        }
-
-        function logoutGoogleAccount() {
-            localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
-            updateRoleUI();
-            renderOrdersHistory();
-            showToast('Logged out • Member view active', 'info');
-        }
-
-        function updateRoleUI() {
-            const session = getGoogleSession();
-            const isOwner = session.role === 'owner';
-            const roleBadge = document.getElementById('roleBadge');
-            const roleToggleBtn = document.getElementById('roleToggleBtn');
-            const roleHintText = document.getElementById('roleHintText');
-            const clearBtn = document.getElementById('clearHistoryBtn');
-            const headerAccountLabel = document.getElementById('headerAccountLabel');
-
-            if (isOwner) {
-                roleBadge.textContent = 'Owner';
-                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shrink-0';
-                roleToggleBtn.textContent = 'Logout';
-                roleToggleBtn.onclick = logoutGoogleAccount;
-                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
-                roleHintText.textContent = `Owner (${session.email}) • Can edit status`;
-                clearBtn.classList.remove('hidden');
-                if (headerAccountLabel) headerAccountLabel.textContent = 'Owner';
+        function saveSession(session) {
+            state.session = session;
+            if (session) {
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
             } else {
-                roleBadge.textContent = 'Member';
-                roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 shrink-0';
-                roleToggleBtn.textContent = session.email ? 'Switch Google' : 'Google Login';
-                roleToggleBtn.onclick = openGoogleLoginModal;
-                roleToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition';
-                roleHintText.textContent = session.email
-                    ? `Member (${session.email}) • Read-only`
-                    : 'Member • Other emails show Member';
-                clearBtn.classList.add('hidden');
-                if (headerAccountLabel) headerAccountLabel.textContent = session.email ? 'Member' : 'Google Login';
+                localStorage.removeItem(STORAGE_SESSION_KEY);
+            }
+            updateSessionUI();
+            renderOrdersDrawer();
+        }
+
+        function loadOrders() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY)) || [];
+            } catch {
+                return [];
             }
         }
 
-        function normalizeOrderStatus(ord) {
-            const raw = String(ord?.status || '').toLowerCase();
-            return raw === 'completed' ? 'completed' : 'pending';
+        function saveOrders(orders) {
+            state.orders = orders;
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+            updateOrderBadge();
+            renderOrdersDrawer();
         }
 
-        function renderStoreCatalog() {
-            const diamondGrid = document.getElementById('diamondGrid');
-            const membershipGrid = document.getElementById('membershipGrid');
-            const likeGrid = document.getElementById('likeGrid');
-            const botGrid = document.getElementById('botGrid');
+        function isOwner() {
+            return Boolean(state.session && state.session.role === "owner");
+        }
 
-            diamondGrid.innerHTML = '';
-            membershipGrid.innerHTML = '';
-            likeGrid.innerHTML = '';
-            botGrid.innerHTML = '';
+        // ==========================================
+        // 4. PRIVACY & MASKING HELPERS
+        // ==========================================
+        function maskPhone(phone) {
+            if (!phone) return "Hidden";
+            const cleaned = String(phone).trim();
+            if (cleaned.length <= 5) return "****";
+            return cleaned.slice(0, 3) + "****" + cleaned.slice(-3);
+        }
 
-            const q = searchTerm.toLowerCase().trim();
+        function maskTrxId(trx) {
+            if (!trx) return "Hidden";
+            const cleaned = String(trx).trim();
+            if (cleaned.length <= 4) return "****";
+            return cleaned.slice(0, 2) + "****" + cleaned.slice(-2);
+        }
 
-            catalogData.forEach(item => {
-                if (q && !item.name.toLowerCase().includes(q) && !String(item.price).includes(q)) {
+        function maskEmail(email) {
+            if (!email || !email.includes("@")) return "Private User";
+            const [user, domain] = email.split("@");
+            const prefix = user.slice(0, 2);
+            return `${prefix}***@${domain}`;
+        }
+
+        function getVisibleOrders() {
+            if (!state.session || !state.session.email) {
+                return [];
+            }
+            if (isOwner()) {
+                return state.orders;
+            }
+            const userEmail = state.session.email.toLowerCase();
+            return state.orders.filter(o => (o.customerEmail || "").toLowerCase() === userEmail);
+        }
+
+        // ==========================================
+        // 5. RENDERING PACKAGES
+        // ==========================================
+        function getSelectedClass(catKey) {
+            if (catKey === "diamond") return "pkg-selected-cyan";
+            if (catKey === "membership") return "pkg-selected-amber";
+            if (catKey === "like") return "pkg-selected-emerald";
+            return "pkg-selected-purple";
+        }
+
+        function renderAllPackages() {
+            const q = state.search.trim().toLowerCase();
+
+            const matchQuery = (pkg) => {
+                if (!q) return true;
+                return pkg.name.toLowerCase().includes(q) || String(pkg.price).includes(q);
+            };
+
+            const renderGrid = (containerId, list, catKey, badgeTextColor) => {
+                const container = document.getElementById(containerId);
+                const filtered = list.filter(matchQuery);
+                container.innerHTML = "";
+
+                if (!filtered.length) {
+                    container.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">No matching package found.</div>`;
                     return;
                 }
 
-                const isSelected = selectedPackage && selectedPackage.id === item.id;
-                let selectedStyle = '';
-                if (isSelected) {
-                    if (item.category === 'diamond') selectedStyle = 'pkg-selected-cyan';
-                    else if (item.category === 'membership') selectedStyle = 'pkg-selected-amber';
-                    else if (item.category === 'like') selectedStyle = 'pkg-selected-emerald';
-                    else selectedStyle = 'pkg-selected-purple';
-                }
+                filtered.forEach(pkg => {
+                    const isSelected = state.selectedPackage && state.selectedPackage.id === pkg.id;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `text-left p-3.5 rounded-2xl border border-slate-800 bg-slate-900/75 hover:border-slate-600 transition flex flex-col justify-between gap-2 ${isSelected ? getSelectedClass(catKey) : ""}`;
+                    btn.onclick = () => selectPackage(pkg, catKey);
+                    btn.innerHTML = `
+                        <span class="text-xs sm:text-sm font-extrabold text-white leading-snug">${pkg.name}</span>
+                        <span class="text-sm sm:text-base font-black ${badgeTextColor}">${pkg.price} TK</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            };
 
-                const priceClass = item.category === 'diamond' ? 'text-cyan-400' :
-                                   item.category === 'membership' ? 'text-amber-300' :
-                                   item.category === 'like' ? 'text-emerald-300' : 'text-purple-300';
+            renderGrid("diamondGrid", PACKAGES.diamond, "diamond", "text-cyan-400");
+            renderGrid("membershipGrid", PACKAGES.membership, "membership", "text-amber-400");
+            renderGrid("likeGrid", PACKAGES.like, "like", "text-emerald-400");
+            renderGrid("botGrid", PACKAGES.bot, "bot", "text-purple-400");
 
-                const tagBadge = item.tag
-                    ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-800 text-slate-300 border border-slate-700">${item.tag}</span>`
-                    : '';
-
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.onclick = () => selectPackageItem(item.id, true);
-                card.className = `text-left p-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 transition flex flex-col justify-between gap-2.5 active:scale-[0.98] ${selectedStyle}`;
-
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-1.5">
-                        <span class="text-base sm:text-lg leading-none">${item.icon}</span>
-                        ${tagBadge}
-                    </div>
-                    <div class="font-bold text-xs sm:text-sm text-white leading-snug">${item.name}</div>
-                    <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/80">
-                        <span class="text-[11px] text-slate-400">Price</span>
-                        <span class="font-extrabold text-sm sm:text-base ${priceClass}">${item.price.toLocaleString()} TK</span>
-                    </div>
-                `;
-
-                if (item.category === 'diamond') diamondGrid.appendChild(card);
-                else if (item.category === 'membership') membershipGrid.appendChild(card);
-                else if (item.category === 'like') likeGrid.appendChild(card);
-                else if (item.category === 'bot') botGrid.appendChild(card);
-            });
-
-            syncSections();
+            updateCategorySectionsVisibility();
         }
 
-        function selectPackageItem(pkgId, notify = false) {
-            const pkg = catalogData.find(item => item.id === pkgId);
-            if (!pkg) return;
+        function selectPackage(pkg, catKey) {
+            state.selectedPackage = pkg;
+            state.selectedCategoryKey = catKey;
 
-            selectedPackage = pkg;
-            renderStoreCatalog();
+            document.getElementById("step1Title").textContent = pkg.idLabel || "Player UID";
+            document.getElementById("primaryIdInput").placeholder = pkg.placeholder || "Enter ID";
+            document.getElementById("activeRuleText").textContent = pkg.rule;
 
-            document.getElementById('summaryIcon').textContent = pkg.icon;
-            document.getElementById('summaryName').textContent = pkg.name;
-            document.getElementById('summaryPrice').textContent = `${pkg.price.toLocaleString()} TK`;
-            document.getElementById('payAmountText').textContent = `${pkg.price.toLocaleString()} TK`;
-            document.getElementById('submitBtnText').textContent = `Confirm Order — ${pkg.price.toLocaleString()} TK`;
+            const extraFields = document.getElementById("extraBotFields");
+            const adminInput = document.getElementById("adminUidInput");
+            const botNameInput = document.getElementById("botNameInput");
 
-            const subMap = {
-                diamond: 'UID Diamond Price List • Only UID Needed Top up',
-                membership: 'UID Memberships • Only UID Needed',
-                like: 'Like Services • Like UID Needed',
-                bot: 'All Guild Bot Service'
-            };
-            document.getElementById('summarySub').textContent = subMap[pkg.category];
-
-            const step1Title = document.getElementById('step1Title');
-            const primaryInput = document.getElementById('primaryIdInput');
-            const extraFields = document.getElementById('extraBotFields');
-            const adminInput = document.getElementById('adminUidInput');
-            const botNameInput = document.getElementById('botNameInput');
-            const ruleText = document.getElementById('activeRuleText');
-
-            if (pkg.fieldMode === 'guild_only') {
-                step1Title.textContent = 'GUILD ID';
-                primaryInput.placeholder = 'Enter GUILD ID (Golory bot only GUILD ID)';
-                extraFields.classList.add('hidden');
-                adminInput.required = false;
-                botNameInput.required = false;
-                adminInput.value = '';
-                botNameInput.value = '';
-                ruleText.textContent = '🤖 Golory bot only GUILD ID';
-            } else if (pkg.fieldMode === 'guild_admin_botname') {
-                step1Title.textContent = 'GUILD ID & BOT DETAILS';
-                primaryInput.placeholder = 'Enter GUILD ID';
-                extraFields.classList.remove('hidden');
+            if (catKey === "bot" && pkg.extraFields) {
+                extraFields.classList.remove("hidden");
                 adminInput.required = true;
                 botNameInput.required = true;
-                ruleText.textContent = '🤖 Normal bot voice bot Guild Max Nile GUILD ID & ADMIN UID & BOT NAME';
             } else {
-                step1Title.textContent = pkg.category === 'like' ? 'Like UID' : 'Player UID';
-                primaryInput.placeholder = pkg.category === 'like' ? 'Enter UID for Likes' : 'Enter Free Fire UID';
-                extraFields.classList.add('hidden');
+                extraFields.classList.add("hidden");
                 adminInput.required = false;
                 botNameInput.required = false;
-                adminInput.value = '';
-                botNameInput.value = '';
-                ruleText.textContent = pkg.category === 'like' ? '👍 Like UID Needed' : '📍 Only UID Needed Top up';
             }
 
-            if (notify && window.innerWidth < 1024) {
-                showToast(`${pkg.name} — ${pkg.price} TK সিলেক্ট হয়েছে`, 'info');
+            const catLabels = {
+                diamond: "UID DIAMOND",
+                membership: "UID MEMBERSHIP",
+                like: "LIKE SERVICE",
+                bot: "GUILD BOT"
+            };
+
+            document.getElementById("selectedCategoryLabel").textContent = catLabels[catKey] || "SERVICE";
+            document.getElementById("selectedPackageName").textContent = pkg.name;
+            document.getElementById("selectedPackagePrice").textContent = `${pkg.price} TK`;
+
+            renderAllPackages();
+
+            if (window.innerWidth < 1024) {
+                document.getElementById("checkoutPanel").scrollIntoView({ behavior: "smooth", block: "start" });
             }
         }
 
         function filterCategory(cat) {
-            activeCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 text-slate-950 transition';
-                } else {
-                    btn.className = 'cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition';
-                }
+            state.category = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? "cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 text-slate-950 transition"
+                    : "cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition";
             });
-            syncSections();
+            updateCategorySectionsVisibility();
         }
 
-        function syncSections() {
-            document.getElementById('section-diamond').style.display = (activeCategory === 'all' || activeCategory === 'diamond') ? 'block' : 'none';
-            document.getElementById('section-membership').style.display = (activeCategory === 'all' || activeCategory === 'membership') ? 'block' : 'none';
-            document.getElementById('section-like').style.display = (activeCategory === 'all' || activeCategory === 'like') ? 'block' : 'none';
-            document.getElementById('section-bot').style.display = (activeCategory === 'all' || activeCategory === 'bot') ? 'block' : 'none';
+        function updateCategorySectionsVisibility() {
+            const sections = {
+                diamond: document.getElementById("section-diamond"),
+                membership: document.getElementById("section-membership"),
+                like: document.getElementById("section-like"),
+                bot: document.getElementById("section-bot")
+            };
+            Object.entries(sections).forEach(([key, el]) => {
+                if (!el) return;
+                el.style.display = (state.category === "all" || state.category === key) ? "" : "none";
+            });
         }
 
         function handleSearch(val) {
-            searchTerm = val;
-            renderStoreCatalog();
+            state.search = val;
+            renderAllPackages();
         }
 
         function resetAllFilters(e) {
             if (e) e.preventDefault();
-            searchTerm = '';
-            document.getElementById('packageSearch').value = '';
-            filterCategory('all');
-            renderStoreCatalog();
+            state.search = "";
+            document.getElementById("packageSearch").value = "";
+            filterCategory("all");
+            renderAllPackages();
         }
 
+        // ==========================================
+        // 6. ID CHECK, COPY & ORDER SUBMISSION
+        // ==========================================
         function verifyIdInput() {
-            const val = document.getElementById('primaryIdInput').value.trim();
-            const badge = document.getElementById('idVerifiedBadge');
-            if (!val || val.length < 4) {
-                showToast('সঠিক ID লিখুন (কমপক্ষে ৪ সংখ্যা)', 'error');
-                badge.classList.add('hidden');
-                badge.classList.remove('flex');
+            const inputVal = document.getElementById("primaryIdInput").value.trim();
+            const badge = document.getElementById("idVerifiedBadge");
+            const valSpan = document.getElementById("verifiedIdValue");
+
+            if (!/^\d{5,15}$/.test(inputVal)) {
+                badge.classList.add("hidden");
+                badge.classList.remove("flex");
+                showToast("সঠিক ডিজিট ID/UID লিখুন (৫-১৫ সংখ্যা)।", "error");
                 return;
             }
-            badge.classList.remove('hidden');
-            badge.classList.add('flex');
-            document.getElementById('verifiedIdValue').textContent = val;
-            showToast('ID Verified!', 'success');
+
+            valSpan.textContent = inputVal;
+            badge.classList.remove("hidden");
+            badge.classList.add("flex");
+            showToast("ID Format Verified!", "success");
         }
 
         function copyBkashNumber() {
-            copyToClipboard(BKASH_NUMBER, `bKash নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
-        }
-
-        function copyToClipboard(text, msg) {
-            const area = document.createElement('textarea');
-            area.value = text;
-            area.style.position = 'fixed';
-            area.style.opacity = '0';
-            document.body.appendChild(area);
-            area.select();
-            try {
-                document.execCommand('copy');
-                showToast(msg, 'success');
-            } catch (e) {
-                showToast(`Number: ${BKASH_NUMBER}`, 'error');
-            }
-            document.body.removeChild(area);
-        }
-
-        function handleScreenshotChange(input) {
-            const label = document.getElementById('screenshotLabel');
-            if (input.files && input.files[0]) {
-                label.textContent = input.files[0].name;
-                label.classList.add('text-emerald-300', 'font-semibold');
-            } else {
-                label.textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
-                label.classList.remove('text-emerald-300', 'font-semibold');
-            }
+            const num = document.getElementById("bkashNumberText").textContent.trim();
+            navigator.clipboard?.writeText(num);
+            showToast(`bKash Number (${num}) কপি হয়েছে!`, "success");
         }
 
         function handleOrderSubmit(e) {
             e.preventDefault();
 
-            const primaryVal = document.getElementById('primaryIdInput').value.trim();
-            const adminUid = document.getElementById('adminUidInput').value.trim();
-            const botName = document.getElementById('botNameInput').value.trim();
-            const senderBkash = document.getElementById('senderBkash').value.trim();
-            const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
-            const session = getGoogleSession();
+            const pkg = state.selectedPackage;
+            const primaryId = document.getElementById("primaryIdInput").value.trim();
+            const senderNumber = document.getElementById("senderNumberInput").value.trim();
+            const trxId = document.getElementById("trxIdInput").value.trim().toUpperCase();
+            const manualEmail = document.getElementById("customerEmailInput").value.trim();
+            const adminUid = document.getElementById("adminUidInput").value.trim();
+            const botName = document.getElementById("botNameInput").value.trim();
 
-            if (!primaryVal || !senderBkash || !trxId) {
-                showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন!', 'error');
+            if (!/^\d{5,15}$/.test(primaryId)) {
+                showToast("সঠিক UID / GUILD ID দিন।", "error");
                 return;
             }
 
-            if (selectedPackage.fieldMode === 'guild_admin_botname' && (!adminUid || !botName)) {
-                showToast('GUILD ID, ADMIN UID এবং BOT NAME সবগুলো দিন!', 'error');
+            if (!/^01[3-9]\d{8}$/.test(senderNumber)) {
+                showToast("সঠিক ১১ ডিজিটের bKash Sender নম্বর দিন।", "error");
                 return;
             }
 
-            let detailsText = `UID: ${primaryVal}`;
-            if (selectedPackage.fieldMode === 'guild_only') {
-                detailsText = `GUILD ID: ${primaryVal}`;
-            } else if (selectedPackage.fieldMode === 'guild_admin_botname') {
-                detailsText = `GUILD ID: ${primaryVal} | ADMIN UID: ${adminUid} | BOT NAME: ${botName}`;
+            if (trxId.length < 5) {
+                showToast("সঠিক Transaction ID (TrxID) লিখুন।", "error");
+                return;
             }
 
-            const orderId = 'FGS-' + Math.floor(1000 + Math.random() * 9000);
-            const record = {
-                orderId,
-                primaryId: primaryVal,
-                adminUid,
-                botName,
-                fieldMode: selectedPackage.fieldMode,
-                detailsText,
-                packageName: selectedPackage.name,
-                price: selectedPackage.price,
-                senderBkash,
+            if (state.selectedCategoryKey === "bot" && pkg.extraFields) {
+                if (!/^\d{5,15}$/.test(adminUid) || botName.length < 2) {
+                    showToast("এই বটের জন্য সঠিক ADMIN UID ও BOT NAME আবশ্যক।", "error");
+                    return;
+                }
+            }
+
+            const effectiveEmail = manualEmail || (state.session && state.session.email) || "";
+            if (!effectiveEmail) {
+                showToast("নিজের অর্ডার প্রাইভেটভাবে দেখার জন্য Email দিন বা Login করুন।", "error");
+                openAccountModal();
+                return;
+            }
+
+            // Auto-bind customer session if not logged in yet
+            if (!state.session) {
+                saveSession({ email: effectiveEmail, role: "customer" });
+            }
+
+            const orderId = "#FGS-" + Math.floor(1000 + Math.random() * 9000);
+            const newOrder = {
+                id: orderId,
+                packageName: pkg.name,
+                price: pkg.price,
+                category: state.selectedCategoryKey,
+                idLabel: pkg.idLabel || "UID",
+                primaryId,
+                adminUid: (state.selectedCategoryKey === "bot" && pkg.extraFields) ? adminUid : "",
+                botName: (state.selectedCategoryKey === "bot" && pkg.extraFields) ? botName : "",
+                senderNumber,
                 trxId,
-                googleEmail: session.email || '',
-                status: 'pending',
-                createdAt: new Date().toLocaleString('en-GB', { hour12: true }),
-                completedAt: ''
+                customerEmail: effectiveEmail,
+                status: "Pending",
+                createdAt: new Date().toLocaleString("en-GB")
             };
 
-            const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            saved.unshift(record);
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(saved));
+            saveOrders([newOrder, ...state.orders]);
+            e.target.reset();
+            document.getElementById("idVerifiedBadge").classList.add("hidden");
+            document.getElementById("idVerifiedBadge").classList.remove("flex");
+            selectPackage(pkg, state.selectedCategoryKey);
 
-            latestOrder = record;
-            renderOrdersHistory();
-
-            document.getElementById('mOrderId').textContent = `#${record.orderId}`;
-            document.getElementById('mDetails').textContent = record.detailsText;
-            document.getElementById('mPackage').textContent = record.packageName;
-            document.getElementById('mPrice').textContent = `${record.price.toLocaleString()} TK`;
-            document.getElementById('mPayment').textContent = `${record.senderBkash} / ${record.trxId}`;
-
-            const modal = document.getElementById('orderModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            document.getElementById('trxIdInput').value = '';
-            document.getElementById('adminUidInput').value = '';
-            document.getElementById('botNameInput').value = '';
-            document.getElementById('screenshotFile').value = '';
-            document.getElementById('screenshotLabel').textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
-        }
-
-        function buildOrderSummary(ord) {
-            return [
-                `${SHOP_NAME} - ORDER`,
-                `Order ID: #${ord.orderId}`,
-                `Package: ${ord.packageName}`,
-                `Price: ${Number(ord.price || 0).toLocaleString()} TK`,
-                `Details: ${ord.detailsText}`,
-                `Sender bKash: ${ord.senderBkash}`,
-                `TrxID: ${ord.trxId}`,
-                `Status: ${normalizeOrderStatus(ord) === 'completed' ? 'Completed' : 'Pending'}`
-            ].join('\n');
-        }
-
-        function copyOrderSummary() {
-            if (!latestOrder) return;
-            copyToClipboard(buildOrderSummary(latestOrder), 'অর্ডার ডিটেইলস কপি হয়েছে!');
-        }
-
-        function closeOrderModal() {
-            const modal = document.getElementById('orderModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function openOrderListFromModal() {
-            closeOrderModal();
+            showToast(`অর্ডার ${orderId} সফলভাবে জমা হয়েছে!`, "success");
             toggleOrdersDrawer(true);
         }
 
-        function setOrderStatusFilter(filter) {
-            orderStatusFilter = filter;
-            document.querySelectorAll('.ord-filter-btn').forEach(btn => {
-                const isActive = btn.dataset.filter === filter;
-                if (filter === 'all') {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-cyan-400 text-slate-950' : 'font-semibold text-slate-300 hover:bg-slate-800'}`;
-                } else if (filter === 'pending') {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-amber-400 text-slate-950' : 'font-semibold text-amber-300 hover:bg-slate-800'}`;
+        // ==========================================
+        // 7. SESSION & PRIVATE ORDER LIST RENDERING
+        // ==========================================
+        function openAccountModal() {
+            const modal = document.getElementById("accountModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (state.session && state.session.email) {
+                document.getElementById("loginEmailInput").value = state.session.email;
+            }
+        }
+
+        function closeAccountModal() {
+            const modal = document.getElementById("accountModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleSessionLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+            const passcode = document.getElementById("ownerPasscodeInput").value.trim();
+
+            if (passcode) {
+                if (email === SHOP_OWNER_EMAIL.toLowerCase() && passcode === SHOP_OWNER_PASSCODE) {
+                    saveSession({ email, role: "owner" });
+                    showToast("Shop Owner মোডে লগইন সম্পন্ন হয়েছে।", "success");
+                    closeAccountModal();
                 } else {
-                    btn.className = `ord-filter-btn py-1.5 rounded-lg text-xs transition ${isActive ? 'font-extrabold bg-emerald-400 text-slate-950' : 'font-semibold text-emerald-300 hover:bg-slate-800'}`;
+                    showToast("ভুল Owner Email বা Passcode!", "error");
                 }
-            });
-            renderOrdersHistory();
-        }
-
-        function handleOrderSearch(val) {
-            orderSearchTerm = val.toLowerCase().trim();
-            renderOrdersHistory();
-        }
-
-        function toggleOrderCompleted(orderId) {
-            if (getCurrentRole() !== 'owner') {
-                showToast('শুধু Owner status পরিবর্তন করতে পারেন', 'error');
                 return;
             }
 
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            let changedToCompleted = false;
-
-            const updated = orders.map(ord => {
-                if (ord.orderId !== orderId) return ord;
-                const currentStatus = normalizeOrderStatus(ord);
-                const nextStatus = currentStatus === 'completed' ? 'pending' : 'completed';
-                changedToCompleted = nextStatus === 'completed';
-                return {
-                    ...ord,
-                    status: nextStatus,
-                    completedAt: nextStatus === 'completed'
-                        ? new Date().toLocaleString('en-GB', { hour12: true })
-                        : ''
-                };
-            });
-
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updated));
-            renderOrdersHistory();
-            showToast(
-                changedToCompleted
-                    ? `Order #${orderId} Completed হিসেবে মার্ক করা হয়েছে!`
-                    : `Order #${orderId} Pending-এ ফিরিয়ে নেওয়া হয়েছে`,
-                changedToCompleted ? 'success' : 'info'
-            );
+            saveSession({ email, role: "customer" });
+            showToast(`লগইন হয়েছে: ${email}`, "success");
+            closeAccountModal();
         }
 
-        function copySingleOrder(orderId) {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            const ord = orders.find(item => item.orderId === orderId);
-            if (!ord) return;
-            copyToClipboard(buildOrderSummary(ord), `#${ord.orderId} কপি হয়েছে`);
+        function logoutSession() {
+            saveSession(null);
+            document.getElementById("loginEmailInput").value = "";
+            document.getElementById("ownerPasscodeInput").value = "";
+            showToast("লগআউট করা হয়েছে। প্রাইভেট রিসিট লুকানো হয়েছে।", "success");
+            closeAccountModal();
         }
 
-        function clearAllOrders() {
-            if (getCurrentRole() !== 'owner') {
-                showToast('শুধু Owner history clear করতে পারেন', 'error');
-                return;
-            }
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            if (orders.length === 0) return;
-            localStorage.removeItem(ORDERS_STORAGE_KEY);
-            renderOrdersHistory();
-            showToast('Order history clear করা হয়েছে', 'info');
-        }
+        function updateSessionUI() {
+            const headerLabel = document.getElementById("headerAccountLabel");
+            const roleBadge = document.getElementById("sessionRoleBadge");
+            const drawerTitle = document.getElementById("drawerTitle");
+            const drawerSubtitle = document.getElementById("drawerSubtitle");
+            const privacyNotice = document.getElementById("privacyNoticeText");
 
-        function renderOrdersHistory() {
-            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-            const badge = document.getElementById('orderBadgeCount');
-            const container = document.getElementById('ordersListContainer');
-            const isOwner = getCurrentRole() === 'owner';
-
-            const pendingCount = orders.filter(o => normalizeOrderStatus(o) === 'pending').length;
-
-            if (orders.length > 0) {
-                badge.textContent = pendingCount > 0 ? `${pendingCount}` : `${orders.length}`;
-                badge.classList.remove('hidden');
+            if (!state.session) {
+                headerLabel.textContent = "Login / Owner";
+                roleBadge.textContent = "Guest (No Private Receipts Visible)";
+                roleBadge.className = "font-bold text-slate-300";
+                drawerTitle.textContent = "Order List (Locked)";
+                drawerSubtitle.textContent = "Login to view only your own orders";
+                privacyNotice.innerHTML = `<i class="fa-solid fa-lock text-amber-400 mr-1"></i>Login Required for Privacy`;
+            } else if (isOwner()) {
+                headerLabel.textContent = "Owner View";
+                roleBadge.textContent = `Shop Owner (${state.session.email})`;
+                roleBadge.className = "font-bold text-emerald-400";
+                drawerTitle.textContent = "All Shop Orders (Owner)";
+                drawerSubtitle.textContent = "Full access for verified shop owner";
+                privacyNotice.innerHTML = `<i class="fa-solid fa-user-shield text-emerald-400 mr-1"></i>Owner Admin Access`;
             } else {
-                badge.classList.add('hidden');
+                headerLabel.textContent = "My Account";
+                roleBadge.textContent = `Customer (${maskEmail(state.session.email)})`;
+                roleBadge.className = "font-bold text-cyan-300";
+                drawerTitle.textContent = "My Private Order List";
+                drawerSubtitle.textContent = `Showing only orders for ${state.session.email}`;
+                privacyNotice.innerHTML = `<i class="fa-solid fa-shield-halved text-cyan-400 mr-1"></i>Others Cannot View Your Data`;
             }
+            updateOrderBadge();
+        }
 
-            if (orders.length === 0) {
+        function updateOrderBadge() {
+            const badge = document.getElementById("orderBadgeCount");
+            const count = getVisibleOrders().length;
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        function toggleOrdersDrawer(open) {
+            const drawer = document.getElementById("ordersDrawer");
+            if (open) {
+                renderOrdersDrawer();
+                drawer.classList.remove("hidden");
+                drawer.classList.add("flex");
+            } else {
+                drawer.classList.add("hidden");
+                drawer.classList.remove("flex");
+            }
+        }
+
+        function renderOrdersDrawer() {
+            const container = document.getElementById("ordersListContainer");
+            const visibleOrders = getVisibleOrders();
+
+            if (!state.session) {
                 container.innerHTML = `
-                    <div class="text-center py-12 space-y-2">
-                        <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center mx-auto text-xl">
-                            <i class="fa-solid fa-box-open"></i>
-                        </div>
-                        <p class="text-sm font-bold text-slate-300">এখনো কোনো অর্ডার নেই</p>
-                        <p class="text-xs text-slate-500">প্যাকেজ সিলেক্ট করে অর্ডার করুন।</p>
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 text-center space-y-3">
+                        <i class="fa-solid fa-lock text-2xl text-cyan-400"></i>
+                        <h4 class="font-bold text-white text-sm">প্রাইভেসি সুরক্ষায় অর্ডার লিস্ট লক করা আছে</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            অন্য কেউ যেন কারও নম্বর, TrxID বা UID দেখতে না পারে, সেজন্য পাবলিক লিস্ট বন্ধ রাখা হয়েছে। নিজের অর্ডার দেখতে বা শপ ওনার হিসেবে লগইন করুন।
+                        </p>
+                        <button type="button" onclick="openAccountModal()" class="px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-black text-xs">
+                            Login Now
+                        </button>
                     </div>
                 `;
                 return;
             }
 
-            const filteredOrders = orders.filter(ord => {
-                const st = normalizeOrderStatus(ord);
-                if (orderStatusFilter !== 'all' && st !== orderStatusFilter) return false;
-
-                if (orderSearchTerm) {
-                    const haystack = [
-                        ord.orderId,
-                        ord.packageName,
-                        ord.detailsText,
-                        ord.trxId,
-                        ord.senderBkash
-                    ].filter(Boolean).join(' ').toLowerCase();
-                    if (!haystack.includes(orderSearchTerm)) return false;
-                }
-                return true;
-            });
-
-            if (filteredOrders.length === 0) {
+            if (!visibleOrders.length) {
                 container.innerHTML = `
-                    <div class="text-center py-10 space-y-1.5">
-                        <p class="text-sm font-bold text-slate-300">কোনো ম্যাচিং অর্ডার পাওয়া যায়নি</p>
-                        <p class="text-xs text-slate-500">Filter বা Search keyword পরিবর্তন করে দেখুন।</p>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 text-center text-xs text-slate-400">
+                        এই অ্যাকাউন্টে এখনো কোনো অর্ডার নেই।
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = filteredOrders.map(ord => {
-                const isCompleted = normalizeOrderStatus(ord) === 'completed';
-                const statusLabel = isCompleted ? 'Completed' : 'Pending';
-                const statusBadgeClass = isCompleted
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+            const ownerMode = isOwner();
+
+            container.innerHTML = visibleOrders.map(order => {
+                const displaySender = ownerMode ? order.senderNumber : maskPhone(order.senderNumber);
+                const displayTrx = ownerMode ? order.trxId : maskTrxId(order.trxId);
+                const statusBadge = order.status === "Completed"
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">✓ Completed</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">⏳ Pending</span>`;
+
+                const ownerControls = ownerMode ? `
+                    <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-400 truncate">${order.customerEmail}</span>
+                        <button type="button" onclick="toggleOrderStatus('${order.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300">
+                            Toggle Status
+                        </button>
+                    </div>
+                ` : "";
+
+                const extraDetails = (order.adminUid || order.botName)
+                    ? `<div class="text-xs text-purple-300">Admin UID: <span class="font-mono">${order.adminUid || "-"}</span> • Bot: <span class="font-semibold">${order.botName || "-"}</span></div>`
+                    : "";
 
                 return `
-                    <div class="p-3.5 rounded-2xl bg-slate-900 border ${isCompleted ? 'border-emerald-500/25' : 'border-slate-800'} space-y-2.5">
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${statusBadgeClass}">
-                                ${isCompleted ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-regular fa-clock mr-1"></i>'}${statusLabel}
-                            </span>
+                            <span class="text-xs font-mono font-black text-cyan-400">${order.id}</span>
+                            ${statusBadge}
                         </div>
-
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
-                            <span class="text-sm font-extrabold text-emerald-400 shrink-0">${Number(ord.price || 0).toLocaleString()} TK</span>
+                            <span class="text-sm font-black text-white">${order.packageName}</span>
+                            <span class="text-sm font-black text-emerald-400">${order.price} TK</span>
                         </div>
-
-                        <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
-                            <p class="text-slate-300 break-all">${ord.detailsText}</p>
-                            <p>Sender: <span class="font-mono text-slate-200">${ord.senderBkash || '-'}</span> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
-                            ${ord.createdAt ? `<p class="text-[11px] text-slate-500">Created: ${ord.createdAt}</p>` : ''}
-                            ${isCompleted && ord.completedAt ? `<p class="text-[11px] text-emerald-400/90">Completed: ${ord.completedAt}</p>` : ''}
+                        <div class="text-xs text-slate-300">
+                            ${order.idLabel}: <span class="font-mono font-bold text-white">${order.primaryId}</span>
                         </div>
-
-                        <div class="flex items-center gap-2 pt-1">
-                            ${isOwner ? `
-                                <button type="button" onclick="toggleOrderCompleted('${ord.orderId}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                                    isCompleted
-                                        ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700'
-                                        : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold'
-                                }">
-                                    <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
-                                    <span>${isCompleted ? 'Mark Pending' : 'Mark Completed'}</span>
-                                </button>
-                            ` : ''}
-
-                            <button type="button" onclick="copySingleOrder('${ord.orderId}')" title="Copy Order Details" class="${isOwner ? '' : 'flex-1'} py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
-                                <i class="fa-regular fa-copy"></i>
-                                <span>Copy</span>
-                            </button>
+                        ${extraDetails}
+                        <div class="text-xs text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
+                            <span>Sender: <strong class="font-mono text-slate-200">${displaySender}</strong></span>
+                            <span>TrxID: <strong class="font-mono text-slate-200">${displayTrx}</strong></span>
                         </div>
+                        <div class="text-[11px] text-slate-500">${order.createdAt}</div>
+                        ${ownerControls}
                     </div>
                 `;
-            }).join('');
+            }).join("");
         }
 
-        function toggleOrdersDrawer(show) {
-            const drawer = document.getElementById('ordersDrawer');
-            if (show) {
-                updateRoleUI();
-                renderOrdersHistory();
-                drawer.classList.remove('hidden');
-            } else {
-                drawer.classList.add('hidden');
-            }
+        function toggleOrderStatus(orderId) {
+            if (!isOwner()) return;
+            const updated = state.orders.map(o => {
+                if (o.id === orderId) {
+                    return { ...o, status: o.status === "Completed" ? "Pending" : "Completed" };
+                }
+                return o;
+            });
+            saveOrders(updated);
+            showToast(`Order ${orderId} স্ট্যাটাস আপডেট হয়েছে।`, "success");
         }
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const palette = {
-                success: 'bg-emerald-600 border-emerald-400 text-white',
-                error: 'bg-rose-600 border-rose-400 text-white',
-                info: 'bg-slate-800 border-cyan-400/50 text-cyan-100'
-            };
-            const icons = {
-                success: 'fa-circle-check',
-                error: 'fa-circle-exclamation',
-                info: 'fa-circle-info'
-            };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-2 opacity-0 ${palette[type]}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+        // ==========================================
+        // 8. TOAST & INITIALIZATION
+        // ==========================================
+        let toastTimer = null;
+        function showToast(message, type = "success") {
+            const box = document.getElementById("toastBox");
+            const icon = document.getElementById("toastIcon");
+            const text = document.getElementById("toastMessage");
+
+            text.textContent = message;
+            icon.className = type === "error"
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-base"
+                : "fa-solid fa-circle-check text-emerald-400 text-base";
+
+            box.classList.remove("hidden");
+            box.classList.add("flex");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+                box.classList.remove("flex");
+            }, 3200);
         }
+
+        // Initialize store
+        updateSessionUI();
+        selectPackage(PACKAGES.diamond[0], "diamond");
     </script>
 </body>
 </html>
