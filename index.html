@@ -460,7 +460,7 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Customer Own Order Slip Drawer (Only shows customer's own submitted slip on their device) -->
+    <!-- Customer Own Order Slip Drawer -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
@@ -479,6 +479,28 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function applyHashAdminView() {
+            var storeView = document.getElementById('storefrontView');
+            var adminView = document.getElementById('adminDashboardView');
+            var backBtn = document.getElementById('backToStoreBtn');
+            if (!storeView || !adminView) return;
+
+            if (window.location.hash === '#admin') {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                if (backBtn) backBtn.classList.remove('hidden');
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+                if (backBtn) backBtn.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', applyHashAdminView);
+        window.addEventListener('hashchange', applyHashAdminView);
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -582,35 +604,20 @@
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
             renderCustomerSlip();
-            checkHashRoute();
-            window.addEventListener('hashchange', checkHashRoute);
+            applyHashAdminView();
         });
 
-        function checkHashRoute() {
-            if (window.location.hash === '#admin') {
-                switchMainView('admin');
-            }
-        }
-
         function switchMainView(view) {
-            const storeView = document.getElementById('storefrontView');
-            const adminView = document.getElementById('adminDashboardView');
-            const backBtn = document.getElementById('backToStoreBtn');
-
             if (view === 'admin') {
-                storeView.classList.add('hidden');
-                adminView.classList.remove('hidden');
-                backBtn.classList.remove('hidden');
                 if (window.location.hash !== '#admin') {
                     window.location.hash = '#admin';
                 }
+                applyHashAdminView();
             } else {
-                adminView.classList.add('hidden');
-                storeView.classList.remove('hidden');
-                backBtn.classList.add('hidden');
                 if (window.location.hash === '#admin') {
                     history.replaceState(null, '', window.location.pathname + window.location.search);
                 }
+                applyHashAdminView();
             }
         }
 
@@ -904,7 +911,6 @@
                 submitBtn.disabled = false;
             }
 
-            // Save only this customer's own slip locally on their browser
             const mySlips = JSON.parse(localStorage.getItem(LOCAL_SLIP_KEY) || '[]');
             mySlips.unshift(record);
             localStorage.setItem(LOCAL_SLIP_KEY, JSON.stringify(mySlips));
@@ -1201,7 +1207,6 @@
             }, 3000);
         }
 
-        // Expose UI handlers used by inline HTML attributes
         window.resetAllFilters = resetAllFilters;
         window.toggleOrdersDrawer = toggleOrdersDrawer;
         window.copyBkashNumber = copyBkashNumber;
