@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahim Game Shop — Web Glory Bot Dashboard</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #182236;
+      --border: #26334d;
+      --accent: #ff6b00;
+      --accent-2: #ff9e00;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* হেডার */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    /* ট্যাব নেভিগেশন */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* স্ট্যাটস কার্ড */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-card h2 {
+      font-size: 1.6rem;
+      margin-top: 4px;
+    }
+
+    /* বট কনসোল */
+    .bot-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .bot-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--accent-2);
+    }
+
+    .bot-log {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      height: 160px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .log-entry {
+      margin-bottom: 6px;
+    }
+
+    .log-bot {
+      color: var(--green);
+    }
+
+    .log-user {
+      color: var(--blue);
+    }
+
+    .cmd-bar {
+      display: flex;
+      gap: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* কার্ড ও ফর্ম */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+    }
+
+    .badge-wait {
+      background: rgba(255, 107, 0, 0.15);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- টপবার -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>🤖 Fahim Glory Bot Dashboard</h1>
+        <p>গিল্ড গ্লোরি অটো-ট্র্যাকার, বট কমান্ড কনসোল ও অর্ডার ম্যানেজার</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span> Bot Online
+      </div>
+    </div>
+
+    <!-- নেভিগেশন ট্যাব -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tracker', this)">📊 গ্লোরি বট ও লিডারবোর্ড</button>
+      <button class="tab-btn" onclick="switchTab('orders', this)">🛒 গ্লোরি বট অর্ডার ম্যানেজার</button>
+    </div>
+
+    <!-- ট্যাব ১: গ্লোরি বট ও লিডারবোর্ড -->
+    <div id="tab-tracker" class="tab-content active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>মোট গিল্ড গ্লোরি</span>
+          <h2 id="statTotal">0</h2>
+        </div>
+        <div class="stat-card">
+          <span>সাপ্তাহিক টার্গেট</span>
+          <h2 id="statTarget">100,000</h2>
+        </div>
+        <div class="stat-card">
+          <span>টার্গেট বাকি</span>
+          <h2 id="statRemain" style="color: var(--accent);">100,000</h2>
+        </div>
+        <div class="stat-card">
+          <span>অগ্রগতি (Progress)</span>
+          <h2 id="statPercent" style="color: var(--green);">0%</h2>
+        </div>
+      </div>
+
+      <!-- ইন্টারেক্টিভ বট কনসোল -->
+      <div class="bot-box">
+        <h3>⚡ Glory Bot Command Console</h3>
+        <div class="bot-log" id="botLog">
+          <div class="log-entry log-bot">[GloryBot]: সিস্টেম প্রস্তুত! কমান্ড লিখুন অথবা <b>/help</b> লিখে Enter চাপুন।</div>
+        </div>
+        <form class="cmd-bar" onsubmit="handleBotCommand(event)">
+          <input type="text" id="botInput" placeholder="যেমন: /add 102938475 5500 Fahim অথবা /help" autocomplete="off" />
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </div>
+
+      <!-- ম্যানুয়াল মেম্বার ফর্ম -->
+      <div class="card">
+        <h3>➕ সরাসরি মেম্বার গ্লোরি যোগ / আপডেট</h3>
+        <form class="form-grid" onsubmit="manualAddMember(event)">
+          <input type="text" id="mName" placeholder="প্লেয়ারের নাম" required />
+          <input type="text" id="mUid" placeholder="Free Fire UID" required />
+          <input type="number" id="mGlory" placeholder="গ্লোরি পয়েন্ট" min="0" required />
+          <button type="submit" class="btn-primary">আপডেট করুন</button>
+        </form>
+      </div>
+
+      <!-- লিডারবোর্ড টেবিল -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0;">🏆 লাইভ গিল্ড লিডারবোর্ড</h3>
+          <button class="btn-danger" onclick="clearMembers()">সব ডাটা রিসেট</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>র‍্যাংক</th>
+                <th>নাম</th>
+                <th>UID</th>
+                <th>গ্লোরি</th>
+                <th>স্ট্যাটাস</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="memberTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ট্যাব ২: গ্লোরি বট অর্ডার ম্যানেজার -->
+    <div id="tab-orders" class="tab-content">
+      <div class="card">
+        <h3>📝 নতুন Glory Bot অর্ডার এন্ট্রি</h3>
+        <form class="form-grid" onsubmit="addOrder(event)">
+          <input type="text" id="oCustomer" placeholder="কাস্টমারের নাম" required />
+          <input type="text" id="oGuildId" placeholder="Guild ID / UID" required />
+          <select id="oPackage">
+            <option value="Glory Bot (Weekly)">Glory Bot (Weekly)</option>
+            <option value="Glory Bot (Monthly)">Glory Bot (Monthly)</option>
+            <option value="Normal Bot">Normal Bot</option>
+            <option value="Voice Bot">Voice Bot</option>
+            <option value="Permanent Bot">Permanent Bot</option>
+          </select>
+          <input type="text" id="oTrx" placeholder="bKash TrxID / লাস্ট ডিজিট" required />
+          <button type="submit" class="btn-primary">অর্ডার যোগ করুন</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>📦 কাস্টমার অর্ডার তালিকা</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>কাস্টমার</th>
+                <th>Guild / UID</th>
+                <th>প্যাকেজ</th>
+                <th>TrxID</th>
+                <th>স্ট্যাটাস</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let target = Number(localStorage.getItem('fgs_glory_target')) || 100000;
+    let members = JSON.parse(localStorage.getItem('fgs_glory_members')) || [
+      { uid: '102938475', name: 'Fahim', glory: 7200 },
+      { uid: '203948576', name: 'Rafi', glory: 4100 }
+    ];
+    let orders = JSON.parse(localStorage.getItem('fgs_bot_orders')) || [];
+
+    function saveAll() {
+      localStorage.setItem('fgs_glory_target', target);
+      localStorage.setItem('fgs_glory_members', JSON.stringify(members));
+      localStorage.setItem('fgs_bot_orders', JSON.stringify(orders));
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function appendLog(sender, text) {
+      const log = document.getElementById('botLog');
+      const div = document.createElement('div');
+      div.className = 'log-entry ' + (sender === 'bot' ? 'log-bot' : 'log-user');
+      div.innerHTML = sender === 'bot' ? `[GloryBot]: ${text}` : `[Admin]: ${text}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleBotCommand(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('botInput');
+      const raw = inputEl.value.trim();
+      if (!raw) return;
+
+      appendLog('user', raw);
+      inputEl.value = '';
+
+      const parts = raw.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+
+      if (cmd === '/help') {
+        appendLog('bot', 'কমান্ডসমূহ: <b>/add [UID] [Glory] [Name]</b> | <b>/target [Number]</b> | <b>/del [UID]</b> | <b>/stats</b>');
+      } else if (cmd === '/add' && parts.length >= 4) {
+        const uid = parts[1];
+        const glory = Number(parts[2]);
+        const name = parts.slice(3).join(' ');
+        if (isNaN(glory) || glory < 0) {
+          appendLog('bot', '❌ সঠিক গ্লোরি সংখ্যা দিন।');
+          return;
+        }
+        upsertMember(uid, name, glory);
+        appendLog('bot', `✅ ${name} (${uid})-এর গ্লোরি ${glory.toLocaleString()} আপডেট হয়েছে।`);
+      } else if (cmd === '/target' && parts.length === 2) {
+        const newT = Number(parts[1]);
+        if (isNaN(newT) || newT <= 0) {
+          appendLog('bot', '❌ সঠিক টার্গেট সংখ্যা দিন।');
+          return;
+        }
+        target = newT;
+        saveAll();
+        renderAll();
+        appendLog('bot', `🎯 সাপ্তাহিক গ্লোরি টার্গেট ${target.toLocaleString()} সেট করা হয়েছে।`);
+      } else if (cmd === '/del' && parts.length === 2) {
+        deleteMember(parts[1]);
+        appendLog('bot', `🗑️ UID ${parts[1]} তালিকা থেকে মুছে ফেলা হয়েছে।`);
+      } else if (cmd === '/stats') {
+        const total = members.reduce((s, m) => s + m.glory, 0);
+        appendLog('bot', `📊 মোট মেম্বার: ${members.length} | মোট গ্লোরি: ${total.toLocaleString()} / ${target.toLocaleString()}`);
+      } else {
+        appendLog('bot', '⚠️ অজানা কমান্ড! সঠিক নিয়ম জানতে <b>/help</b> লিখুন।');
+      }
+    }
+
+    function upsertMember(uid, name, glory) {
+      const idx = members.findIndex(m => m.uid === uid);
+      if (idx > -1) {
+        members[idx].name = name;
+        members[idx].glory = glory;
+      } else {
+        members.push({ uid, name, glory });
+      }
+      saveAll();
+      renderAll();
+    }
+
+    function manualAddMember(e) {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const uid = document.getElementById('mUid').value.trim();
+      const glory = Number(document.getElementById('mGlory').value);
+      upsertMember(uid, name, glory);
+      appendLog('bot', `✅ ফর্ম থেকে ${name} (${uid})-এর গ্লোরি আপডেট হয়েছে।`);
+      e.target.reset();
+    }
+
+    function deleteMember(uid) {
+      members = members.filter(m => m.uid !== uid);
+      saveAll();
+      renderAll();
+    }
+
+    function clearMembers() {
+      if (confirm('সব মেম্বারের গ্লোরি ডাটা মুছে ফেলবেন?')) {
+        members = [];
+        saveAll();
+        renderAll();
+        appendLog('bot', '🧹 সব মেম্বার ডাটা রিসেট করা হয়েছে।');
+      }
+    }
+
+    function addOrder(e) {
+      e.preventDefault();
+      const order = {
+        id: Date.now(),
+        customer: document.getElementById('oCustomer').value.trim(),
+        guildId: document.getElementById('oGuildId').value.trim(),
+        pkg: document.getElementById('oPackage').value,
+        trx: document.getElementById('oTrx').value.trim(),
+        done: false
+      };
+      orders.unshift(order);
+      saveAll();
+      renderAll();
+      e.target.reset();
+    }
+
+    function toggleOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (o) o.done = !o.done;
+      saveAll();
+      renderAll();
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(x => x.id !== id);
+      saveAll();
+      renderAll();
+    }
+
+    function renderAll() {
+      const sorted = [...members].sort((a, b) => b.glory - a.glory);
+      const total = sorted.reduce((s, m) => s + m.glory, 0);
+      const remain = Math.max(0, target - total);
+      const pct = Math.min(100, Math.round((total / target) * 100));
+
+      document.getElementById('statTotal').textContent = total.toLocaleString();
+      document.getElementById('statTarget').textContent = target.toLocaleString();
+      document.getElementById('statRemain').textContent = remain.toLocaleString();
+      document.getElementById('statPercent').textContent = pct + '%';
+
+      const mBody = document.getElementById('memberTable');
+      mBody.innerHTML = sorted.length
+        ? sorted.map((m, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td>${m.name}</td>
+            <td>${m.uid}</td>
+            <td><strong>${m.glory.toLocaleString()}</strong></td>
+            <td>${m.glory >= 2000 ? '<span class="badge badge-ok">টার্গেট পূরণ</span>' : '<span class="badge badge-wait">চলমান</span>'}</td>
+            <td><button class="btn-danger" onclick="deleteMember('${m.uid}')">মুছুন</button></td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">কোনো ডাটা নেই</td></tr>';
+
+      const oBody = document.getElementById('orderTable');
+      oBody.innerHTML = orders.length
+        ? orders.map(o => `
+          <tr>
+            <td>${o.customer}</td>
+            <td>${o.guildId}</td>
+            <td>${o.pkg}</td>
+            <td>${o.trx}</td>
+            <td>${o.done ? '<span class="badge badge-ok">Active / Done</span>' : '<span class="badge badge-wait">Pending</span>'}</td>
+            <td style="display:flex;gap:6px;">
+              <button class="btn-success" onclick="toggleOrder(${o.id})">${o.done ? 'Undo' : 'Complete'}</button>
+              <button class="btn-danger" onclick="deleteOrder(${o.id})">মুছুন</button>
+            </td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">কোনো অর্ডার নেই</td></tr>';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
