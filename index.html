@@ -109,21 +109,17 @@
                 </div>
             </a>
 
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <button type="button" id="navStoreBtn" onclick="switchMainView('store')" class="px-3 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
-                    Store
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="backToStoreBtn" onclick="switchMainView('store')" class="hidden px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
+                    Back to Store
                 </button>
-                <button type="button" id="navAdminBtn" onclick="switchMainView('admin')" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-extrabold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <span>Admin</span>
-                </button>
-                <a href="https://wa.me/8801814479348" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition">
+                <a href="https://wa.me/8801814479348" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>WhatsApp</span>
+                    <span>WhatsApp Support</span>
                 </a>
-                <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-100 transition active:scale-95">
+                <button type="button" onclick="toggleOrdersDrawer(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 transition active:scale-95">
                     <i class="fa-solid fa-receipt text-cyan-400"></i>
-                    <span class="hidden sm:inline">My Orders</span>
+                    <span>Order List</span>
                     <span id="orderBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-cyan-400 text-slate-950">0</span>
                 </button>
             </div>
@@ -176,7 +172,7 @@
                             </button>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            📌 Send Money করে অর্ডার সাবমিট করুন এবং Payment Screenshot + প্রয়োজনীয় ID দিন।
+                            📌 Send Money করে অর্ডার সাবমিট করুন এবং Order List থেকে ডিটেইলস কপি করে নিন।
                         </p>
                     </div>
                 </div>
@@ -375,7 +371,7 @@
 
                             <div>
                                 <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-                                    Payment Screenshot <span class="text-slate-500 font-normal">(Optional - Send on WhatsApp)</span>
+                                    Payment Screenshot <span class="text-slate-500 font-normal">(Optional)</span>
                                 </label>
                                 <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 border border-dashed border-slate-700 hover:border-cyan-400/60 cursor-pointer transition">
                                     <div class="flex items-center gap-2.5 text-xs text-slate-300 truncate">
@@ -397,13 +393,13 @@
             </div>
         </div>
 
-        <!-- ADMIN DASHBOARD VIEW (FIREBASE AUTH + FIRESTORE) -->
+        <!-- ADMIN DASHBOARD VIEW (ONLY ACCESSIBLE VIA #admin) -->
         <section id="adminDashboardView" class="hidden glass-panel border border-slate-800 rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">FIREBASE FIRESTORE & AUTH</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Owner Order Management</h2>
-                    <p id="adminSessionStatus" class="text-xs sm:text-sm text-slate-400 mt-1">Sign in with owner Google account to view & manage live orders.</p>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">OWNER PANEL</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Order List & Management</h2>
+                    <p id="adminSessionStatus" class="text-xs sm:text-sm text-slate-400 mt-1">Sign in with authorized owner account.</p>
                 </div>
                 <div class="flex items-center gap-2.5">
                     <button type="button" id="adminGoogleLoginBtn" onclick="loginAdminGoogle()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition active:scale-95">
@@ -418,7 +414,7 @@
 
             <div id="adminOrdersList" class="space-y-3">
                 <div class="text-center py-10 text-slate-400 text-sm">
-                    Admin Google login korle live Firestore orders ekhane dekhabe.
+                    Owner login korle live orders ekhane dekhabe.
                 </div>
             </div>
         </section>
@@ -441,62 +437,14 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Order Modal with Direct WhatsApp Send -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="glass-panel border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-            <div class="text-center space-y-2">
-                <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h3 class="text-xl font-black text-white">Order Submitted & Ready!</h3>
-                <p class="text-xs text-slate-300">অর্ডার ডাটাবেসে যুক্ত হয়েছে। WhatsApp-এ মেসেজ পাঠিয়ে Payment Screenshot যুক্ত করে দিন।</p>
-            </div>
-
-            <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Order ID:</span>
-                    <span id="mOrderId" class="font-mono font-bold text-cyan-400">-</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-400 shrink-0">Details:</span>
-                    <span id="mDetails" class="font-semibold text-white text-right">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Package:</span>
-                    <span id="mPackage" class="font-bold text-amber-300">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Amount:</span>
-                    <span id="mPrice" class="font-extrabold text-emerald-400">-</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Sender / TrxID:</span>
-                    <span id="mPayment" class="font-mono text-pink-300">-</span>
-                </div>
-            </div>
-
-            <div class="space-y-2.5">
-                <button type="button" onclick="sendOrderOnWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> Send Order on WhatsApp (01814479348)
-                </button>
-                <button type="button" onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                    <i class="fa-regular fa-copy"></i> Copy Order Summary
-                </button>
-                <button type="button" onclick="closeOrderModal()" class="w-full py-2 px-4 rounded-xl text-slate-400 hover:text-white text-xs font-semibold transition">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- My Orders Slide-Over Drawer -->
+    <!-- Order List Slide-Over Drawer -->
     <div id="ordersDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleOrdersDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel border-l border-slate-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-lg"></i>
-                    <h3 class="text-lg font-black text-white">My Recent Orders</h3>
+                    <h3 class="text-lg font-black text-white">Order List</h3>
                 </div>
                 <button type="button" onclick="toggleOrdersDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -533,7 +481,6 @@
 
         const SHOP_NAME = 'FAHIM GAME SHOP';
         const BKASH_NUMBER = '01814479348';
-        const WHATSAPP_NUMBER = '8801814479348';
         const ADMIN_EMAIL = 'pikachu79348@gmail.com';
 
         const firebaseConfig = {
@@ -602,31 +549,41 @@
         let selectedPackage = catalogData[0];
         let activeCategory = 'all';
         let searchTerm = '';
-        let latestOrder = null;
         let unsubscribeAdminOrders = null;
 
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreCatalog();
             selectPackageItem(catalogData[0].id, false);
             renderOrdersHistory();
+            checkHashRoute();
+            window.addEventListener('hashchange', checkHashRoute);
         });
+
+        function checkHashRoute() {
+            if (window.location.hash === '#admin') {
+                switchMainView('admin');
+            }
+        }
 
         function switchMainView(view) {
             const storeView = document.getElementById('storefrontView');
             const adminView = document.getElementById('adminDashboardView');
-            const navStore = document.getElementById('navStoreBtn');
-            const navAdmin = document.getElementById('navAdminBtn');
+            const backBtn = document.getElementById('backToStoreBtn');
 
             if (view === 'admin') {
                 storeView.classList.add('hidden');
                 adminView.classList.remove('hidden');
-                navAdmin.className = 'px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5';
-                navStore.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition';
+                backBtn.classList.remove('hidden');
+                if (window.location.hash !== '#admin') {
+                    window.location.hash = '#admin';
+                }
             } else {
                 adminView.classList.add('hidden');
                 storeView.classList.remove('hidden');
-                navStore.className = 'px-3 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition';
-                navAdmin.className = 'px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-extrabold transition flex items-center gap-1.5';
+                backBtn.classList.add('hidden');
+                if (window.location.hash === '#admin') {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
             }
         }
 
@@ -803,7 +760,7 @@
             copyToClipboard(BKASH_NUMBER, `bKash নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
         }
 
-        function copyToClipboard(text, msg) {
+        function copyToClipboard(text, msg = 'কপি হয়েছে!') {
             const area = document.createElement('textarea');
             area.value = text;
             area.style.position = 'fixed';
@@ -814,9 +771,46 @@
                 document.execCommand('copy');
                 showToast(msg, 'success');
             } catch (e) {
-                showToast(`Number: ${BKASH_NUMBER}`, 'error');
+                showToast('Copy failed', 'error');
             }
             document.body.removeChild(area);
+        }
+
+        function formatOrderCopyText(ord) {
+            const lines = [
+                `${SHOP_NAME} — Order #${ord.orderId}`,
+                `Package: ${ord.packageName}`,
+                `Amount: ${Number(ord.price || 0).toLocaleString()} TK`
+            ];
+
+            if (ord.fieldMode === 'guild_only') {
+                lines.push(`GUILD ID: ${ord.primaryId}`);
+            } else if (ord.fieldMode === 'guild_admin_botname') {
+                lines.push(`GUILD ID: ${ord.primaryId}`);
+                lines.push(`ADMIN UID: ${ord.adminUid}`);
+                lines.push(`BOT NAME: ${ord.botName}`);
+            } else {
+                lines.push(`UID: ${ord.primaryId}`);
+            }
+
+            lines.push(`Sender bKash: ${ord.senderBkash}`);
+            lines.push(`TrxID: ${ord.trxId}`);
+            if (ord.screenshotName && ord.screenshotName !== 'Not attached on web') {
+                lines.push(`Screenshot: ${ord.screenshotName}`);
+            }
+            return lines.join('\n');
+        }
+
+        function copyOrderById(orderId, source = 'local') {
+            let found = null;
+            if (source === 'admin' && window._adminOrdersMap && window._adminOrdersMap[orderId]) {
+                found = window._adminOrdersMap[orderId];
+            } else {
+                const saved = JSON.parse(localStorage.getItem('fahim_game_shop_v3_orders') || '[]');
+                found = saved.find(item => item.orderId === orderId);
+            }
+            if (!found) return;
+            copyToClipboard(formatOrderCopyText(found), `#${found.orderId} কপি হয়েছে!`);
         }
 
         function handleScreenshotChange(input) {
@@ -881,10 +875,8 @@
                     ...record,
                     createdAt: serverTimestamp()
                 });
-                showToast('অর্ডার ডাটাবেসে সেভ হয়েছে!', 'success');
             } catch (err) {
                 console.error('Firestore order error:', err);
-                showToast('ডাটাবেস সেভে সমস্যা হলেও WhatsApp অর্ডার রেডি আছে', 'info');
             } finally {
                 submitBtn.disabled = false;
             }
@@ -893,67 +885,15 @@
             saved.unshift(record);
             localStorage.setItem('fahim_game_shop_v3_orders', JSON.stringify(saved));
 
-            latestOrder = record;
             renderOrdersHistory();
-
-            document.getElementById('mOrderId').textContent = `#${record.orderId}`;
-            document.getElementById('mDetails').textContent = record.detailsText;
-            document.getElementById('mPackage').textContent = record.packageName;
-            document.getElementById('mPrice').textContent = `${record.price.toLocaleString()} TK`;
-            document.getElementById('mPayment').textContent = `${record.senderBkash} / ${record.trxId}`;
-
-            const modal = document.getElementById('orderModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            toggleOrdersDrawer(true);
+            showToast(`#${record.orderId} Order List-এ যুক্ত হয়েছে`, 'success');
 
             document.getElementById('trxIdInput').value = '';
             document.getElementById('adminUidInput').value = '';
             document.getElementById('botNameInput').value = '';
             document.getElementById('screenshotFile').value = '';
             document.getElementById('screenshotLabel').textContent = 'স্ক্রিনশট সিলেক্ট করুন (JPG/PNG)';
-        }
-
-        function buildWhatsAppMessage(ord) {
-            const lines = [
-                `💎 *${SHOP_NAME} - NEW ORDER*`,
-                `🆔 Order ID: #${ord.orderId}`,
-                `📦 Package: ${ord.packageName}`,
-                `💰 Price: ${ord.price.toLocaleString()} TK`
-            ];
-
-            if (ord.fieldMode === 'guild_only') {
-                lines.push(`🏰 GUILD ID: ${ord.primaryId}`);
-            } else if (ord.fieldMode === 'guild_admin_botname') {
-                lines.push(`🏰 GUILD ID: ${ord.primaryId}`);
-                lines.push(`👑 ADMIN UID: ${ord.adminUid}`);
-                lines.push(`🤖 BOT NAME: ${ord.botName}`);
-            } else {
-                lines.push(`🎮 UID: ${ord.primaryId}`);
-            }
-
-            lines.push(`💳 bKash Personal (Send Money): ${BKASH_NUMBER}`);
-            lines.push(`📱 Sender bKash: ${ord.senderBkash}`);
-            lines.push(`🧾 TrxID: ${ord.trxId}`);
-            lines.push(`📸 Payment Screenshot attached.`);
-
-            return lines.join('\n');
-        }
-
-        function sendOrderOnWhatsApp() {
-            if (!latestOrder) return;
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage(latestOrder))}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        function copyOrderSummary() {
-            if (!latestOrder) return;
-            copyToClipboard(buildWhatsAppMessage(latestOrder), 'অর্ডার ডিটেইলস কপি হয়েছে!');
-        }
-
-        function closeOrderModal() {
-            const modal = document.getElementById('orderModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
         }
 
         function renderOrdersHistory() {
@@ -983,17 +923,19 @@
 
             container.innerHTML = orders.map(ord => `
                 <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-xs font-bold text-cyan-400">#${ord.orderId}</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">${ord.status}</span>
+                        <button type="button" onclick="copyOrderById('${ord.orderId}', 'local')" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-[11px] font-bold flex items-center gap-1 transition active:scale-95">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-sm font-bold text-white truncate">${ord.packageName}</span>
-                        <span class="text-sm font-extrabold text-emerald-400 shrink-0">${ord.price.toLocaleString()} TK</span>
+                        <span class="text-sm font-extrabold text-emerald-400 shrink-0">${Number(ord.price || 0).toLocaleString()} TK</span>
                     </div>
-                    <div class="text-xs text-slate-400 pt-1 border-t border-slate-800/80 space-y-1">
+                    <div class="text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 space-y-1">
                         <p class="text-slate-300 break-all">${ord.detailsText}</p>
-                        <p>TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
+                        <p>bKash: <strong class="text-slate-200">${ord.senderBkash}</strong> • TrxID: <strong class="text-pink-300 font-mono">${ord.trxId}</strong></p>
                     </div>
                 </div>
             `).join('');
@@ -1020,7 +962,7 @@
 
         async function logoutAdminGoogle() {
             await signOut(auth);
-            showToast('Admin Signed Out', 'info');
+            showToast('Signed Out', 'info');
         }
 
         onAuthStateChanged(auth, (user) => {
@@ -1038,7 +980,7 @@
                 statusEl.textContent = 'Not signed in';
                 loginBtn.classList.remove('hidden');
                 logoutBtn.classList.add('hidden');
-                listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Owner Google account diye login korun.</div>`;
+                listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Authorized owner account diye sign in korun.</div>`;
                 return;
             }
 
@@ -1046,24 +988,28 @@
             logoutBtn.classList.remove('hidden');
 
             if (user.email !== ADMIN_EMAIL) {
-                statusEl.textContent = `Signed in as ${user.email} (Unauthorized)`;
-                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm font-semibold">Only ${ADMIN_EMAIL} is allowed to view orders.</div>`;
+                statusEl.textContent = 'Unauthorized account';
+                listEl.innerHTML = `<div class="text-center py-10 text-rose-400 text-sm font-semibold">Access denied. Unauthorized account.</div>`;
                 return;
             }
 
-            statusEl.textContent = `Admin Logged In: ${user.email}`;
+            statusEl.textContent = 'Owner Session Active';
             const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
 
             unsubscribeAdminOrders = onSnapshot(q, (snap) => {
                 if (snap.empty) {
-                    listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Ekhono kono Firestore order asheni.</div>`;
+                    listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No orders found yet.</div>`;
                     return;
                 }
 
+                window._adminOrdersMap = {};
                 listEl.innerHTML = '';
+
                 snap.forEach((docSnap) => {
                     const d = docSnap.data();
                     const id = docSnap.id;
+                    const displayCode = d.orderId || id.slice(0, 6);
+                    window._adminOrdersMap[displayCode] = { ...d, orderId: displayCode };
                     const isCompleted = d.status === 'Completed';
 
                     const row = document.createElement('div');
@@ -1071,7 +1017,7 @@
                     row.innerHTML = `
                         <div class="space-y-1 text-xs sm:text-sm">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-mono font-bold text-cyan-400">#${d.orderId || id.slice(0, 6)}</span>
+                                <span class="font-mono font-bold text-cyan-400">#${displayCode}</span>
                                 <span class="font-extrabold text-white">${d.packageName}</span>
                                 <span class="font-black text-emerald-400">${Number(d.price || 0).toLocaleString()} TK</span>
                                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${d.status || 'Pending'}</span>
@@ -1079,7 +1025,10 @@
                             <p class="text-slate-300 text-xs">${d.detailsText || ''}</p>
                             <p class="text-slate-400 text-xs">bKash: <strong class="text-pink-300">${d.senderBkash || ''}</strong> • TrxID: <strong class="font-mono text-white">${d.trxId || ''}</strong> • Photo: ${d.screenshotName || 'N/A'}</p>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" onclick="copyOrderById('${displayCode}', 'admin')" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-bold text-xs flex items-center gap-1 transition">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
                             <button type="button" data-doc-id="${id}" data-act="complete" class="admin-act-btn px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
                                 Completed
                             </button>
@@ -1143,9 +1092,7 @@
         window.verifyIdInput = verifyIdInput;
         window.handleOrderSubmit = handleOrderSubmit;
         window.handleScreenshotChange = handleScreenshotChange;
-        window.sendOrderOnWhatsApp = sendOrderOnWhatsApp;
-        window.copyOrderSummary = copyOrderSummary;
-        window.closeOrderModal = closeOrderModal;
+        window.copyOrderById = copyOrderById;
         window.switchMainView = switchMainView;
         window.loginAdminGoogle = loginAdminGoogle;
         window.logoutAdminGoogle = logoutAdminGoogle;
