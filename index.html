@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -128,13 +127,13 @@
         <div class="lg:col-span-8 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-            <span>FAHIM GAME SHOP • INSTANT & TRUSTED</span>
+            <span>FAHIM GAME SHOP • LIVE SYNC & TRUSTED</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
             💎 Free Fire <span class="text-cyan-400">Top-Up</span>, Memberships, Likes & <span class="text-amber-400">All Guild Bot</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            প্যাকেজ কিনতে এবং অর্ডার সাবমিট করতে <strong class="text-white">Google Account</strong> দিয়ে লগইন করতে হবে। Guest অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না। লগইন করে নিজের প্রোফাইল নাম সেট করতে পারবেন।
+            প্যাকেজ কিনতে এবং অর্ডার সাবমিট করতে <strong class="text-white">Google Account</strong> দিয়ে লগইন করতে হবে। অর্ডার করলে তা রিয়েল-টাইমে সব ডিভাইসে <strong>Pending / Complete</strong> হিসেবে দেখা যাবে।
           </p>
           <div id="guestWarningStrip" class="flex flex-wrap items-center justify-between gap-3 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-xs text-amber-200">
             <span>
@@ -213,7 +212,7 @@
             <div class="space-y-1">
               <p class="text-sm font-bold text-white">Google Account দিয়ে লগইন আবশ্যক</p>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Guest অ্যাকাউন্ট দিয়ে কোনো প্যাকেজ কেনা বা অর্ডার করা যাবে না। লগইন করে নিজের প্রোফাইল নাম সেট করুন এবং অর্ডার করুন।
+                Guest অ্যাকাউন্ট দিয়ে কোনো প্যাকেজ কেনা বা অর্ডার করা যাবে না। Google Login করে নিজের প্রোফাইল নাম সেট করুন এবং অর্ডার করুন।
               </p>
             </div>
             <button type="button" onclick="openGoogleLoginModal()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
@@ -272,9 +271,14 @@
             <div class="flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
               <div>
-                <h3 class="text-lg font-extrabold text-white">Live Orders</h3>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-extrabold text-white">Live Orders</h3>
+                  <span id="syncModeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Real-Time Sync
+                  </span>
+                </div>
                 <p id="liveOrdersSubtext" class="text-[11px] text-slate-400">
-                  শুধু কাস্টমারদের করা অর্ডার (Pending / Complete) দেখাচ্ছে।
+                  সব ডিভাইসের অর্ডার (Pending / Complete) লাইভ দেখাচ্ছে।
                 </p>
               </div>
             </div>
@@ -305,7 +309,7 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Support Button (Clean URL without automatic prefilled text) -->
+  <!-- Floating WhatsApp Support Button -->
   <a
     href="https://wa.me/8801814479348"
     target="_blank"
@@ -331,10 +335,21 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        আপনার Google ইমেইল ও প্রোফাইল নাম দিয়ে লগইন করুন। Admin অ্যাকাউন্ট দিয়ে লগইন করলে Admin প্যানেল সক্রিয় হবে এবং বাকি সব ইমেইল <strong>Member</strong> হিসেবে গণ্য হবে।
+        এক ক্লিকে Google Popup দিয়ে লগইন করুন অথবা নিচে আপনার ইমেইল ও প্রোফাইল নাম দিয়ে সাইন-ইন করুন।
       </p>
 
-      <form onsubmit="handleGoogleLoginSubmit(event)" class="space-y-3.5">
+      <button type="button" onclick="signInWithGooglePopup()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
+        <i class="fa-brands fa-google text-rose-600 text-base"></i>
+        <span>Instant Google Sign-In</span>
+      </button>
+
+      <div class="relative flex items-center py-1">
+        <div class="flex-grow border-t border-slate-800"></div>
+        <span class="px-2.5 text-[11px] uppercase tracking-wider text-slate-400">অথবা ইমেইল ও নাম দিয়ে</span>
+        <div class="flex-grow border-t border-slate-800"></div>
+      </div>
+
+      <form onsubmit="handleGoogleLoginSubmit(event)" class="space-y-3">
         <div>
           <label for="googleEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Google Email Address *</label>
           <input type="email" id="googleEmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
@@ -343,14 +358,13 @@
           <label for="googleNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Your Profile Name *</label>
           <input type="text" id="googleNameInput" required maxlength="35" placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
         </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" onclick="quickFillMemberLogin()" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer">
+        <div class="flex flex-wrap gap-2 pt-0.5">
+          <button type="button" onclick="quickFillMemberLogin()" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer">
             Sample Member
           </button>
         </div>
-        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-          <i class="fa-brands fa-google text-rose-600"></i>
-          <span>Continue with Google</span>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Continue with Email & Name</span>
         </button>
       </form>
     </div>
@@ -384,8 +398,37 @@
   <!-- Toast Notification -->
   <div id="toastBanner" class="fixed top-20 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
 
-  <script>
-    // Encoded admin credential check (never rendered or exposed in UI or member data)
+  <!-- Firebase Modular SDK + Live Orders Synchronization -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase Web App Config (fahim-game-shop)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCG2MAJ47MQo0U8vY",
+      authDomain: "fahim-game-shop.firebaseapp.com",
+      projectId: "fahim-game-shop",
+      storageBucket: "fahim-game-shop.appspot.com",
+      messagingSenderId: "478942862596",
+      appId: "1:478942862596:web:347c"
+    };
+
     const _ADMIN_SIG = "cGlrYWNodTc5MzQ4QGdtYWlsLmNvbQ==";
     function isAdminEmail(email) {
       try {
@@ -399,7 +442,6 @@
     const USER_STORAGE_KEY = "fahim_shop_user_session_v1";
     const ORDERS_STORAGE_KEY = "fahim_shop_live_orders_v1";
 
-    // inputMode: 'player_uid' | 'like_uid' | 'guild_only' | 'guild_admin_botname'
     const FOLDERS = [
       {
         id: "topup_bd",
@@ -479,7 +521,13 @@
       }
     ];
 
-    let currentUser = null; // { displayName, isAdmin } (email never rendered or stored in order items)
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firestoreConnected = false;
+    let unsubscribeOrders = null;
+
+    let currentUser = null; // { uid, displayName, isAdmin, provider }
     let selectedPackage = {
       folderId: "topup_bd",
       folderTitle: "TOP UP (BD)",
@@ -487,54 +535,65 @@
       price: 23,
       inputMode: "player_uid"
     };
-    let orders = []; // Starts completely empty; only real submitted orders appear
+    let orders = [];
     let statusFilter = "ALL";
 
-    function loadOrdersFromStorage() {
+    function loadLocalOrders() {
       try {
         const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        orders = Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (err) {
-        orders = [];
+        return [];
       }
     }
 
-    function saveOrdersToStorage() {
+    function saveLocalOrders() {
       try {
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
       } catch (err) {
-        showToast("অর্ডার সেভ করা যায়নি।", "error");
+        // Ignore storage errors
       }
     }
 
-    function loadUserFromStorage() {
+    function loadLocalUser() {
       try {
         const raw = localStorage.getItem(USER_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (!parsed || !parsed.displayName) return null;
         return {
+          uid: parsed.uid || "local_user",
           displayName: String(parsed.displayName).trim(),
-          isAdmin: Boolean(parsed.isAdmin)
+          isAdmin: Boolean(parsed.isAdmin),
+          provider: parsed.provider || "manual"
         };
       } catch (err) {
         return null;
       }
     }
 
-    function saveUserToStorage(userObj) {
+    function saveLocalUser(userObj) {
       try {
         if (userObj) {
-          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({
-            displayName: userObj.displayName,
-            isAdmin: Boolean(userObj.isAdmin)
-          }));
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
         } else {
           localStorage.removeItem(USER_STORAGE_KEY);
         }
       } catch (err) {
         // Ignore storage errors
+      }
+    }
+
+    function updateSyncBadge(isLive) {
+      const badge = document.getElementById("syncModeBadge");
+      if (!badge) return;
+      if (isLive) {
+        badge.textContent = "Firestore Live";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      } else {
+        badge.textContent = "Local Sync";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
       }
     }
 
@@ -548,10 +607,20 @@
       clearTimeout(window.__toastTimeout);
       window.__toastTimeout = setTimeout(() => {
         el.classList.add("hidden");
-      }, 2600);
+      }, 2800);
     }
 
     function copyToClipboard(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(message || "কপি হয়েছে!", "success"))
+          .catch(() => fallbackCopy(text, message));
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
@@ -565,6 +634,19 @@
         showToast("কপি করা যায়নি।", "error");
       }
       document.body.removeChild(ta);
+    }
+
+    async function syncUserProfileDoc(userObj) {
+      if (!db || !userObj?.uid) return;
+      try {
+        await setDoc(doc(db, "users", userObj.uid), {
+          displayName: userObj.displayName,
+          role: userObj.isAdmin ? "admin" : "member",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        // Ignore rule/network fallback errors
+      }
     }
 
     function openGoogleLoginModal() {
@@ -588,7 +670,35 @@
       }
     }
 
-    function handleGoogleLoginSubmit(e) {
+    async function signInWithGooglePopup() {
+      if (!auth) {
+        showToast("ইমেইল ও নাম দিয়ে নিচের ফর্ম থেকে লগইন করুন।", "info");
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        const result = await signInWithPopup(auth, provider);
+        const fbUser = result.user;
+        const adminFlag = isAdminEmail(fbUser.email);
+        const userObj = {
+          uid: fbUser.uid,
+          displayName: fbUser.displayName || (fbUser.email ? fbUser.email.split("@")[0] : "Member"),
+          isAdmin: adminFlag,
+          provider: "google"
+        };
+        currentUser = userObj;
+        saveLocalUser(userObj);
+        await syncUserProfileDoc(userObj);
+        closeGoogleLoginModal();
+        renderAll();
+        showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল!" : "Member হিসেবে Google লগইন সফল!", "success");
+      } catch (err) {
+        showToast("Google Popup ব্লক বা ক্যানসেল হয়েছে—ইমেইল ও নাম দিয়ে লগইন করুন।", "info");
+      }
+    }
+
+    async function handleGoogleLoginSubmit(e) {
       e.preventDefault();
       const emailRaw = document.getElementById("googleEmailInput").value.trim().toLowerCase();
       const nameRaw = document.getElementById("googleNameInput").value.trim();
@@ -599,21 +709,32 @@
       }
 
       const adminFlag = isAdminEmail(emailRaw);
+      const safeUid = (auth?.currentUser?.uid) || ("member_" + btoa(emailRaw).replace(/[^a-zA-Z0-9]/g, "").slice(0, 18));
       const userObj = {
+        uid: safeUid,
         displayName: nameRaw,
-        isAdmin: adminFlag
+        isAdmin: adminFlag,
+        provider: "email_profile"
       };
 
       currentUser = userObj;
-      saveUserToStorage(userObj);
+      saveLocalUser(userObj);
+      await syncUserProfileDoc(userObj);
       closeGoogleLoginModal();
       renderAll();
-      showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল হয়েছে!" : "Member হিসেবে Google লগইন সফল হয়েছে!", "success");
+      showToast(adminFlag ? "Admin হিসেবে লগইন সফল হয়েছে!" : "Member হিসেবে লগইন সফল হয়েছে!", "success");
     }
 
-    function logoutUser() {
+    async function logoutUser() {
+      try {
+        if (auth && auth.currentUser) {
+          await signOut(auth);
+        }
+      } catch (err) {
+        // Ignore signOut error
+      }
       currentUser = null;
-      saveUserToStorage(null);
+      saveLocalUser(null);
       renderAll();
       showToast("আপনি এখন Guest মোডে আছেন।", "info");
     }
@@ -636,14 +757,15 @@
       modal.classList.remove("flex");
     }
 
-    function handleSaveProfileName(e) {
+    async function handleSaveProfileName(e) {
       e.preventDefault();
       if (!currentUser) return;
       const updatedName = document.getElementById("editProfileNameInput").value.trim();
       if (!updatedName) return;
 
       currentUser.displayName = updatedName;
-      saveUserToStorage(currentUser);
+      saveLocalUser(currentUser);
+      await syncUserProfileDoc(currentUser);
       closeProfileModal();
       renderAll();
       showToast("প্রোফাইল নাম সেভ হয়েছে!", "success");
@@ -682,7 +804,7 @@
       renderOrderForm();
     }
 
-    function handleOrderSubmit(e) {
+    async function handleOrderSubmit(e) {
       e.preventDefault();
       const errEl = document.getElementById("formValidationError");
       errEl.classList.add("hidden");
@@ -735,8 +857,17 @@
         return;
       }
 
+      const orderId = "ORD-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
+      const createdAtStr = new Date().toLocaleString("en-BD", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
       const newOrder = {
-        id: "ORD-" + Date.now().toString(36).toUpperCase(),
+        id: orderId,
+        userId: currentUser.uid,
         memberName: currentUser.displayName,
         folderTitle: selectedPackage.folderTitle,
         packageName: selectedPackage.name,
@@ -746,21 +877,37 @@
         senderBkash,
         trxId,
         status: "Pending",
-        createdAt: new Date().toLocaleString("en-BD", {
-          day: "2-digit",
-          month: "short",
-          hour: "2-digit",
-          minute: "2-digit"
-        })
+        createdAt: createdAtStr,
+        createdAtMs: Date.now()
       };
 
-      orders.unshift(newOrder);
-      saveOrdersToStorage();
+      let savedToCloud = false;
+      if (db) {
+        try {
+          await setDoc(doc(db, "orders", orderId), {
+            ...newOrder,
+            serverCreatedAt: serverTimestamp()
+          });
+          savedToCloud = true;
+        } catch (err) {
+          savedToCloud = false;
+        }
+      }
+
+      if (!savedToCloud || !firestoreConnected) {
+        orders.unshift(newOrder);
+        saveLocalOrders();
+        renderLiveOrders();
+      }
 
       document.getElementById("orderSubmitForm").reset();
       renderOrderForm();
-      renderLiveOrders();
-      showToast("অর্ডার সফলভাবে Live Orders তালিকায় যুক্ত হয়েছে (Pending)!", "success");
+      showToast(
+        savedToCloud
+          ? "অর্ডার লাইভ ডাটাবেসে যুক্ত হয়েছে (Pending) — সব ডিভাইসে দেখাবে!"
+          : "অর্ডার Live Orders তালিকায় যুক্ত হয়েছে (Pending)!",
+        "success"
+      );
     }
 
     function setStatusFilter(filter) {
@@ -777,17 +924,60 @@
       renderLiveOrders();
     }
 
-    function changeOrderStatus(orderId, targetStatus) {
+    async function changeOrderStatus(orderId, targetStatus) {
       if (!currentUser?.isAdmin) {
         showToast("শুধুমাত্র Admin অর্ডারের স্ট্যাটাস পরিবর্তন করতে পারবেন।", "error");
         return;
       }
-      const idx = orders.findIndex((o) => o.id === orderId);
-      if (idx === -1) return;
-      orders[idx].status = targetStatus;
-      saveOrdersToStorage();
-      renderLiveOrders();
+
+      let updatedCloud = false;
+      if (db) {
+        try {
+          await updateDoc(doc(db, "orders", orderId), {
+            status: targetStatus,
+            updatedAt: serverTimestamp()
+          });
+          updatedCloud = true;
+        } catch (err) {
+          updatedCloud = false;
+        }
+      }
+
+      if (!updatedCloud || !firestoreConnected) {
+        const idx = orders.findIndex((o) => o.id === orderId);
+        if (idx !== -1) {
+          orders[idx].status = targetStatus;
+          saveLocalOrders();
+          renderLiveOrders();
+        }
+      }
+
       showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে।`, "success");
+    }
+
+    async function removeOrderByAdmin(orderId) {
+      if (!currentUser?.isAdmin) {
+        showToast("শুধুমাত্র Admin অর্ডার ডিলিট করতে পারবেন।", "error");
+        return;
+      }
+
+      let deletedCloud = false;
+      if (db) {
+        try {
+          await deleteDoc(doc(db, "orders", orderId));
+          deletedCloud = true;
+        } catch (err) {
+          deletedCloud = false;
+        }
+      }
+
+      if (!deletedCloud || !firestoreConnected) {
+        orders = orders.filter((o) => o.id !== orderId);
+        saveLocalOrders();
+        renderLiveOrders();
+      }
+
+      showToast("অর্ডারটি মুছে ফেলা হয়েছে।", "info");
     }
 
     function copyFullOrderText(orderId) {
@@ -978,7 +1168,7 @@
 
       subtext.textContent = isAdmin
         ? "Admin View: পূর্ণ তথ্য, কপি বাটন এবং Pending / Complete স্ট্যাটাস কন্ট্রোল সক্রিয়।"
-        : "কাস্টমারদের করা অর্ডার (Pending / Complete) — Member Name, Package ও Price দেখাচ্ছে।";
+        : "সব ডিভাইসের অর্ডার (Pending / Complete) — Member Name, Package ও Price দেখাচ্ছে।";
 
       const visibleOrders = orders.filter((o) =>
         statusFilter === "ALL" ? true : o.status === statusFilter
@@ -987,7 +1177,7 @@
       if (visibleOrders.length === 0) {
         feed.innerHTML = `
           <div class="text-center py-8 px-4 rounded-2xl bg-slate-950/70 border border-dashed border-slate-800 text-xs text-slate-400">
-            এখনো কোনো অর্ডার নেই। কাস্টমার অর্ডার করলে এখানে Pending / Complete আকারে দেখাবে।
+            এখনো কোনো অর্ডার নেই। যেকোনো ডিভাইস থেকে অর্ডার করলে এখানে লাইভ Pending / Complete আকারে দেখাবে।
           </div>
         `;
         return;
@@ -999,7 +1189,6 @@
           ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Complete</span>`
           : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">Pending</span>`;
 
-        // Regular members / non-admin viewers see Member Name, Package Name, Price, and Pending/Complete status only
         if (!isAdmin) {
           return `
             <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
@@ -1017,7 +1206,6 @@
           `;
         }
 
-        // Admin view: full details, per-field copy buttons, full-order copy button, and Pending/Complete toggle
         const d = ord.details || {};
         const detailPairs = [];
         if (d.playerUid) detailPairs.push({ label: "Player UID", val: d.playerUid });
@@ -1078,6 +1266,14 @@
                 >
                   Complete
                 </button>
+                <button
+                  type="button"
+                  onclick="removeOrderByAdmin('${escapeJs(ord.id)}')"
+                  title="Delete Order"
+                  class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
 
               <button
@@ -1092,6 +1288,102 @@
           </div>
         `;
       }).join("");
+    }
+
+    function startRealtimeOrdersListener() {
+      if (!db) {
+        orders = loadLocalOrders();
+        updateSyncBadge(false);
+        renderLiveOrders();
+        return;
+      }
+
+      if (unsubscribeOrders) {
+        unsubscribeOrders();
+        unsubscribeOrders = null;
+      }
+
+      try {
+        const ordersCol = collection(db, "orders");
+        unsubscribeOrders = onSnapshot(
+          ordersCol,
+          (snapshot) => {
+            firestoreConnected = true;
+            updateSyncBadge(true);
+            const cloudList = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              cloudList.push({
+                id: data.id || docSnap.id,
+                userId: data.userId || "",
+                memberName: data.memberName || "Member",
+                folderTitle: data.folderTitle || "",
+                packageName: data.packageName || "",
+                price: Number(data.price || 0),
+                inputMode: data.inputMode || "player_uid",
+                details: data.details || {},
+                senderBkash: data.senderBkash || "",
+                trxId: data.trxId || "",
+                status: data.status === "Complete" ? "Complete" : "Pending",
+                createdAt: data.createdAt || "",
+                createdAtMs: Number(data.createdAtMs || data.serverCreatedAt?.toMillis?.() || 0)
+              });
+            });
+
+            cloudList.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            orders = cloudList;
+            saveLocalOrders();
+            renderLiveOrders();
+          },
+          () => {
+            firestoreConnected = false;
+            updateSyncBadge(false);
+            orders = loadLocalOrders();
+            renderLiveOrders();
+          }
+        );
+      } catch (err) {
+        firestoreConnected = false;
+        updateSyncBadge(false);
+        orders = loadLocalOrders();
+        renderLiveOrders();
+      }
+    }
+
+    function initFirebaseAndAuth() {
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+      } catch (err) {
+        app = null;
+        auth = null;
+        db = null;
+      }
+
+      currentUser = loadLocalUser();
+      orders = loadLocalOrders();
+      renderAll();
+      startRealtimeOrdersListener();
+
+      if (auth) {
+        onAuthStateChanged(auth, (fbUser) => {
+          if (fbUser && fbUser.email) {
+            const localSaved = loadLocalUser();
+            const adminFlag = isAdminEmail(fbUser.email);
+            currentUser = {
+              uid: fbUser.uid,
+              displayName: (localSaved && localSaved.displayName) || fbUser.displayName || fbUser.email.split("@")[0],
+              isAdmin: adminFlag,
+              provider: "google"
+            };
+            saveLocalUser(currentUser);
+            renderHeader();
+            renderOrderForm();
+            renderLiveOrders();
+          }
+        });
+      }
     }
 
     function escapeHtml(value) {
@@ -1117,12 +1409,31 @@
       renderLiveOrders();
     }
 
+    // Expose required handlers to global scope for inline event attributes
+    Object.assign(window, {
+      copyToClipboard,
+      openGoogleLoginModal,
+      closeGoogleLoginModal,
+      quickFillMemberLogin,
+      signInWithGooglePopup,
+      handleGoogleLoginSubmit,
+      logoutUser,
+      openProfileModal,
+      closeProfileModal,
+      handleSaveProfileName,
+      toggleFolder,
+      setAllFoldersState,
+      selectPackage,
+      handleOrderSubmit,
+      setStatusFilter,
+      changeOrderStatus,
+      removeOrderByAdmin,
+      copyFullOrderText
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
-      loadOrdersFromStorage();
-      currentUser = loadUserFromStorage();
-      renderAll();
+      initFirebaseAndAuth();
     });
   </script>
 </body>
 </html>
-```
