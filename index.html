@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAHIM GAME SHOP | Free Fire Top-Up & Bot Shop</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Hind Siliguri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -166,7 +163,7 @@
       </div>
     </section>
 
-    <!-- Main 2-Column Layout: Folders on Left, Order Form & Live Orders on Right -->
+    <!-- Main 2-Column Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
       <!-- Left: 4 Expandable Folders (7 Cols) -->
@@ -204,7 +201,6 @@
             </span>
           </div>
 
-          <!-- Guest Lock Box -->
           <div id="guestOrderLock" class="rounded-2xl bg-slate-950/90 border border-amber-500/35 p-4 text-center space-y-3">
             <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto text-lg">
               <i class="fa-brands fa-google"></i>
@@ -221,7 +217,6 @@
             </button>
           </div>
 
-          <!-- Active Order Form -->
           <form id="orderSubmitForm" onsubmit="handleOrderSubmit(event)" class="hidden space-y-3.5">
             <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs">
               <div class="truncate">
@@ -233,10 +228,8 @@
               </button>
             </div>
 
-            <!-- Dynamic ID Fields -->
             <div id="dynamicIdFields" class="space-y-3"></div>
 
-            <!-- Payment Fields -->
             <div class="bg-pink-500/10 border border-pink-500/30 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-pink-300">bKash Personal (Send Money Only): 01814479348</span>
@@ -335,7 +328,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        এক ক্লিকে Google Popup দিয়ে লগইন করুন অথবা নিচে আপনার ইমেইল ও প্রোফাইল নাম দিয়ে সাইন-ইন করুন।
+        এক ক্লিকে Google Sign-In দিয়ে লগইন করুন অথবা নিচে আপনার ইমেইল, নাম ও পাসওয়ার্ড দিয়ে সাইন-ইন করুন।
       </p>
 
       <button type="button" onclick="signInWithGooglePopup()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
@@ -345,18 +338,22 @@
 
       <div class="relative flex items-center py-1">
         <div class="flex-grow border-t border-slate-800"></div>
-        <span class="px-2.5 text-[11px] uppercase tracking-wider text-slate-400">অথবা ইমেইল ও নাম দিয়ে</span>
+        <span class="px-2.5 text-[11px] uppercase tracking-wider text-slate-400">অথবা ইমেইল, নাম ও পাসওয়ার্ড</span>
         <div class="flex-grow border-t border-slate-800"></div>
       </div>
 
       <form onsubmit="handleGoogleLoginSubmit(event)" class="space-y-3">
         <div>
-          <label for="googleEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Google Email Address *</label>
+          <label for="googleEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
           <input type="email" id="googleEmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
         </div>
         <div>
           <label for="googleNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Your Profile Name *</label>
           <input type="text" id="googleNameInput" required maxlength="35" placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="loginPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1">Password (Firebase Auth) *</label>
+          <input type="password" id="loginPasswordInput" required minlength="6" placeholder="আপনার Firebase পাসওয়ার্ড লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
         </div>
         <div class="flex flex-wrap gap-2 pt-0.5">
           <button type="button" onclick="quickFillMemberLogin()" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer">
@@ -364,7 +361,7 @@
           </button>
         </div>
         <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-          <span>Continue with Email & Name</span>
+          <span>Sign In with Email & Password</span>
         </button>
       </form>
     </div>
@@ -405,6 +402,9 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -419,14 +419,14 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Firebase Web App Config (fahim-game-shop)
     const firebaseConfig = {
-      apiKey: "AIzaSyCG2MAJ47MQo0U8vY",
+      apiKey: "AIzaSyCG2MAJ47MQoOU8vYXC_EzBIHnZSGbueMs",
       authDomain: "fahim-game-shop.firebaseapp.com",
       projectId: "fahim-game-shop",
-      storageBucket: "fahim-game-shop.appspot.com",
+      storageBucket: "fahim-game-shop.firebasestorage.app",
       messagingSenderId: "478942862596",
-      appId: "1:478942862596:web:347c"
+      appId: "1:478942862596:web:347cb7556c02ed29ec0451",
+      measurementId: "G-YLFKWS3J7P"
     };
 
     const _ADMIN_SIG = "cGlrYWNodTc5MzQ4QGdtYWlsLmNvbQ==";
@@ -551,9 +551,7 @@
     function saveLocalOrders() {
       try {
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-      } catch (err) {
-        // Ignore storage errors
-      }
+      } catch (err) {}
     }
 
     function loadLocalUser() {
@@ -580,9 +578,7 @@
         } else {
           localStorage.removeItem(USER_STORAGE_KEY);
         }
-      } catch (err) {
-        // Ignore storage errors
-      }
+      } catch (err) {}
     }
 
     function updateSyncBadge(isLive) {
@@ -644,15 +640,14 @@
           role: userObj.isAdmin ? "admin" : "member",
           updatedAt: serverTimestamp()
         }, { merge: true });
-      } catch (err) {
-        console.warn("User profile sync skipped:", err?.message || err);
-      }
+      } catch (err) {}
     }
 
     function openGoogleLoginModal() {
       const modal = document.getElementById("googleLoginModal");
-      document.getElementById("googleEmailInput").value = "";
+      document.getElementById("googleEmailInput").value = currentUser?.email || "";
       document.getElementById("googleNameInput").value = currentUser?.displayName || "";
+      document.getElementById("loginPasswordInput").value = "";
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
@@ -672,12 +667,13 @@
 
     async function signInWithGooglePopup() {
       if (!auth) {
-        showToast("Firebase Auth পাওয়া যায়নি—ইমেইল ও নাম দিয়ে লগইন করুন।", "info");
+        showToast("Firebase Auth পাওয়া যায়নি।", "error");
         return;
       }
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+
       try {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: "select_account" });
         const result = await signInWithPopup(auth, provider);
         const fbUser = result.user;
         const adminFlag = isAdminEmail(fbUser.email);
@@ -695,8 +691,12 @@
         renderAll();
         showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল!" : "Member হিসেবে Google লগইন সফল!", "success");
       } catch (err) {
-        console.error("Google sign-in error:", err);
-        showToast("Google Popup দিয়ে লগইন সম্পন্ন হয়নি—Instant Google Sign-In বা ইমেইল দিয়ে চেষ্টা করুন।", "info");
+        try {
+          showToast("Google Sign-In পেজে নিয়ে যাওয়া হচ্ছে...", "info");
+          await signInWithRedirect(auth, provider);
+        } catch (redirErr) {
+          showToast("Google Login শুরু করা যায়নি: " + (redirErr?.message || err?.message), "error");
+        }
       }
     }
 
@@ -704,53 +704,38 @@
       e.preventDefault();
       const emailRaw = document.getElementById("googleEmailInput").value.trim().toLowerCase();
       const nameRaw = document.getElementById("googleNameInput").value.trim();
+      const passwordRaw = document.getElementById("loginPasswordInput").value;
 
-      if (!emailRaw || !nameRaw) {
-        showToast("Google ইমেইল এবং প্রোফাইল নাম লিখুন।", "error");
+      if (!emailRaw || !nameRaw || !passwordRaw) {
+        showToast("ইমেইল, প্রোফাইল নাম এবং পাসওয়ার্ড দিন।", "error");
         return;
       }
 
-      const adminFlag = isAdminEmail(emailRaw);
-      if (adminFlag && auth && (!auth.currentUser || auth.currentUser.email?.toLowerCase() !== emailRaw)) {
-        try {
-          const provider = new GoogleAuthProvider();
-          provider.setCustomParameters({ login_hint: emailRaw, prompt: "select_account" });
-          const result = await signInWithPopup(auth, provider);
-          if (result?.user?.email?.toLowerCase() === emailRaw) {
-            currentUser = {
-              uid: result.user.uid,
-              email: result.user.email,
-              displayName: nameRaw,
-              isAdmin: true,
-              provider: "google"
-            };
-            saveLocalUser(currentUser);
-            await syncUserProfileDoc(currentUser);
-            closeGoogleLoginModal();
-            renderAll();
-            showToast("Admin হিসেবে Google লগইন সফল হয়েছে!", "success");
-            return;
-          }
-        } catch (err) {
-          showToast("Admin অ্যাকাউন্টের জন্য Google Sign-In সম্পন্ন করুন, নাহলে Firestore Rules-এ update/delete আটকাতে পারে।", "info");
-        }
+      if (!auth) {
+        showToast("Firebase Auth চালু নেই।", "error");
+        return;
       }
 
-      const safeUid = (auth?.currentUser?.uid) || ("member_" + btoa(emailRaw).replace(/[^a-zA-Z0-9]/g, "").slice(0, 18));
-      const userObj = {
-        uid: safeUid,
-        email: emailRaw,
-        displayName: nameRaw,
-        isAdmin: adminFlag,
-        provider: "email_profile"
-      };
-
-      currentUser = userObj;
-      saveLocalUser(userObj);
-      await syncUserProfileDoc(userObj);
-      closeGoogleLoginModal();
-      renderAll();
-      showToast(adminFlag ? "Admin হিসেবে সাইন-ইন হয়েছে (Google Auth যাচাই করে নিন)!" : "Member হিসেবে লগইন সফল হয়েছে!", "success");
+      try {
+        const cred = await signInWithEmailAndPassword(auth, emailRaw, passwordRaw);
+        const fbUser = cred.user;
+        const adminFlag = isAdminEmail(fbUser.email);
+        const userObj = {
+          uid: fbUser.uid,
+          email: fbUser.email || emailRaw,
+          displayName: nameRaw,
+          isAdmin: adminFlag,
+          provider: "password"
+        };
+        currentUser = userObj;
+        saveLocalUser(userObj);
+        await syncUserProfileDoc(userObj);
+        closeGoogleLoginModal();
+        renderAll();
+        showToast(adminFlag ? "Admin হিসেবে Firebase লগইন সফল!" : "Member হিসেবে লগইন সফল!", "success");
+      } catch (err) {
+        showToast("লগইন ব্যর্থ হয়েছে: " + (err?.message || "Invalid credentials"), "error");
+      }
     }
 
     async function logoutUser() {
@@ -758,9 +743,7 @@
         if (auth && auth.currentUser) {
           await signOut(auth);
         }
-      } catch (err) {
-        // Ignore signOut error
-      }
+      } catch (err) {}
       currentUser = null;
       saveLocalUser(null);
       renderAll();
@@ -845,7 +828,7 @@
 
       if (db && (!auth || !auth.currentUser)) {
         openGoogleLoginModal();
-        showToast("Firestore-এ অর্ডার সেভ করতে Instant Google Sign-In দিয়ে লগইন করুন।", "error");
+        showToast("Firestore-এ অর্ডার সেভ করতে Firebase অ্যাকাউন্টে সাইন-ইন করুন।", "error");
         return;
       }
 
@@ -923,10 +906,9 @@
           });
           document.getElementById("orderSubmitForm").reset();
           renderOrderForm();
-          showToast("অর্ডার লাইভ ডাটাবেসে যুক্ত হয়েছে (Pending) — সব ডিভাইসে দেখাবে!", "success");
+          showToast("অর্ডার লাইভ ডাটাবেসে যুক্ত হয়েছে (Pending)!", "success");
           return;
         } catch (err) {
-          console.error("Order submit error:", err);
           showToast("Firestore-এ অর্ডার পাঠানো যায়নি: " + (err?.message || "Permission error"), "error");
           return;
         }
@@ -966,11 +948,10 @@
             status: targetStatus,
             updatedAt: serverTimestamp()
           });
-          showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে (Live আপডেট হচ্ছে)!`, "success");
+          showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে!`, "success");
           return;
         } catch (err) {
-          console.error("Status update error:", err);
-          showToast("স্ট্যাটাস আপডেট হয়নি: " + (err?.message || "Admin Google Login দিয়ে সাইন-ইন করুন"), "error");
+          showToast("স্ট্যাটাস আপডেট হয়নি: " + (err?.message || "Permission error"), "error");
           return;
         }
       }
@@ -993,11 +974,10 @@
       if (db) {
         try {
           await deleteDoc(doc(db, "orders", orderId));
-          showToast("অর্ডারটি Firestore ও Live Orders থেকে মুছে ফেলা হয়েছে।", "info");
+          showToast("অর্ডারটি মুছে ফেলা হয়েছে।", "info");
           return;
         } catch (err) {
-          console.error("Delete order error:", err);
-          showToast("অর্ডার ডিলিট হয়নি: " + (err?.message || "Admin Google Login দিয়ে সাইন-ইন করুন"), "error");
+          showToast("অর্ডার ডিলিট হয়নি: " + (err?.message || "Permission error"), "error");
           return;
         }
       }
@@ -1363,8 +1343,7 @@
             saveLocalOrders();
             renderLiveOrders();
           },
-          (err) => {
-            console.warn("Firestore snapshot fallback:", err?.message || err);
+          () => {
             firestoreConnected = false;
             updateSyncBadge(false);
             orders = loadLocalOrders();
@@ -1396,6 +1375,27 @@
       startRealtimeOrdersListener();
 
       if (auth) {
+        getRedirectResult(auth)
+          .then(async (result) => {
+            if (result?.user && result.user.email) {
+              const fbUser = result.user;
+              const adminFlag = isAdminEmail(fbUser.email);
+              const userObj = {
+                uid: fbUser.uid,
+                email: fbUser.email,
+                displayName: fbUser.displayName || fbUser.email.split("@")[0],
+                isAdmin: adminFlag,
+                provider: "google"
+              };
+              currentUser = userObj;
+              saveLocalUser(userObj);
+              await syncUserProfileDoc(userObj);
+              renderAll();
+              showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল!" : "Member হিসেবে Google লগইন সফল!", "success");
+            }
+          })
+          .catch(() => {});
+
         onAuthStateChanged(auth, (fbUser) => {
           if (fbUser && fbUser.email) {
             const localSaved = loadLocalUser();
@@ -1405,10 +1405,10 @@
               email: fbUser.email,
               displayName: (localSaved && localSaved.displayName) || fbUser.displayName || fbUser.email.split("@")[0],
               isAdmin: adminFlag,
-              provider: "google"
+              provider: localSaved?.provider || "google"
             };
             saveLocalUser(currentUser);
-          } else if (currentUser?.provider === "google") {
+          } else if (currentUser?.provider === "google" || currentUser?.provider === "password") {
             currentUser = null;
             saveLocalUser(null);
           }
