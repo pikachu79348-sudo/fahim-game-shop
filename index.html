@@ -1,43 +1,26 @@
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" class="dark">
 <head>
-  <!-- Mobile viewport and document title -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fahim Game Shop (Editz Fahim) — Free Fire Top-Up &amp; Bot Storefront</title>
-
-  <!-- Inline SVG dynamic favicon matching FAHIM GAME SHOP brand mark -->
-  <link
-    id="dynamic-favicon"
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23cbd5e1' stroke-width='2'/%3E%3Ctext x='32' y='34' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='15' fill='%230b63f6'%3EFAHIM%3C/text%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='8.5' fill='%230f172a'%3EGAME SHOP%3C/text%3E%3C/svg%3E"
-  />
-
-  <!-- Inter Medium-Friendly Web Font -->
+  <title>FAHIM GAME SHOP | Free Fire Top-Up & Bot Shop</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              surface: '#f4f7fb',
-              card: '#ffffff',
-              primary: '#0b63f6'
-            }
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif']
           }
         }
       }
@@ -45,2157 +28,1100 @@
   </script>
 
   <style>
-    /* Medium mobile-first typography scale & overflow protection */
-    html {
-      font-size: 15.5px;
-      line-height: 1.5;
-      -webkit-text-size-adjust: 100%;
-    }
-    @media (min-width: 640px) {
-      html {
-        font-size: 16px;
-      }
-    }
     body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f4f7fb;
-      color: #0f172a;
+      background-color: #090d16;
+      color: #f8fafc;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
       overflow-x: hidden;
-      padding-bottom: 6.75rem; /* Safe area clearance above fixed z-50 bottom nav */
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .hero-surface {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.2), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(226, 19, 110, 0.16), transparent 45%),
+        #111827;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .pkg-card {
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-2px);
+      border-color: #22d3ee;
+    }
+
+    .pkg-selected {
+      border-color: #10b981 !important;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(17, 24, 39, 0.96)) !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.22);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .live-dot {
+      animation: pulseDot 1.6s infinite;
     }
   </style>
 </head>
-<body class="bg-[#f4f7fb] text-slate-900 antialiased selection:bg-[#0b63f6] selection:text-white">
-  <!-- Main Application Shell -->
-  <div id="app-root" class="min-h-screen w-full flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950">
 
-    <!-- Top Header Bar with Inline SVG Brand Logo, Clear Title, Orders Pill & User Trigger -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/85">
-      <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2.5">
-        <!-- Brand Logo + Title -->
-        <button
-          id="brand-home-btn"
-          type="button"
-          class="flex items-center gap-2.5 min-w-0 flex-1 text-left group focus:outline-none"
-          title="Fahim Game Shop — Home"
-        >
-          <span class="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shrink-0 p-1 shadow-2xs group-hover:border-blue-300 transition">
-            <!-- Inline SVG FAHIM GAME SHOP Mark with Controller & Cart Accents -->
-            <svg class="w-full h-full" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fahim Game Shop Logo">
-              <text x="4" y="25" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="-0.6" fill="#0b63f6">FAHIM</text>
-              <g transform="translate(64, 9) rotate(-10)">
-                <rect x="0" y="3" width="24" height="12" rx="6" fill="#0f172a" />
-                <circle cx="6.5" cy="9" r="1.5" fill="#e2e8f0" />
-                <circle cx="17.5" cy="7.5" r="1.5" fill="#38bdf8" />
-                <circle cx="17.5" cy="11" r="1.5" fill="#facc15" />
-              </g>
-              <text x="4" y="45" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.4" fill="#0f172a">GAME SHOP</text>
-              <path d="M67 36H70L72.5 46H84L86.5 39H71.2" stroke="#0b63f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="74" cy="49.5" r="1.7" fill="#0f172a" />
-              <circle cx="82.5" cy="49.5" r="1.7" fill="#0f172a" />
-            </svg>
-          </span>
+  <!-- Top Notice Strip -->
+  <div class="bg-gradient-to-r from-cyan-600 via-blue-600 to-pink-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold">
+    ⚡ Fast Delivery | 100% Trusted | Google Login Required to Order • bKash Personal (Send Money Only): 01814479348
+  </div>
 
-          <span class="min-w-0 flex-1">
-            <span class="block text-[15.5px] sm:text-[17.5px] font-extrabold text-slate-900 leading-tight whitespace-nowrap truncate">
-              Fahim Game Shop
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-black flex items-center justify-center text-lg shadow-lg shadow-cyan-500/20">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white">FAHIM GAME SHOP</h1>
+            <span id="headerRoleBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              Guest
             </span>
-          </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            Free Fire Top-Up • UID Memberships • Like Services • All Guild Bot
+          </p>
+        </div>
+      </div>
+
+      <!-- Auth & Profile Controls -->
+      <div id="authControls" class="flex items-center gap-2">
+        <button type="button" id="googleLoginBtn" onclick="openGoogleLoginModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-brands fa-google text-rose-600"></i>
+          <span>Google Login</span>
         </button>
 
-        <!-- Right Orders Counter Pill & User Account Pill -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            id="top-orders-pill"
-            type="button"
-            class="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#f4f7fb] hover:bg-blue-50 text-slate-800 hover:text-[#0b63f6] border border-slate-200 text-[12px] sm:text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition"
-          >
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0b63f6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
-            </svg>
-            <span id="top-orders-count">0 Orders</span>
+        <div id="loggedInUserBox" class="hidden items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
+          <span id="userRoleTag" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+            MEMBER
+          </span>
+          <span id="userDisplayNameText" class="text-xs sm:text-sm font-bold text-white max-w-[120px] sm:max-w-[160px] truncate">
+            Member
+          </span>
+          <button type="button" onclick="openProfileModal()" title="Edit Profile Name" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs cursor-pointer">
+            <i class="fa-solid fa-user-pen"></i>
           </button>
-
-          <button
-            id="top-user-btn"
-            type="button"
-            class="min-h-[36px] px-2.5 py-1 rounded-full bg-[#0b63f6] hover:bg-blue-700 text-white text-[12px] sm:text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition"
-            aria-label="Account and Profile"
-          >
-            <span id="top-user-avatar-wrap" class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center overflow-hidden text-[11px] font-extrabold shrink-0">
-              EF
-            </span>
-            <span id="top-user-label" class="hidden sm:inline max-w-[96px] truncate">Sign In</span>
+          <button type="button" onclick="logoutUser()" title="Logout" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Main Page Container -->
-    <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 space-y-5">
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 flex-1">
 
-      <!-- SIGN-IN / SIGN-UP VIEW (No Owner/Member labels or email addresses rendered) -->
-      <section id="auth-view" class="hidden py-2">
-        <div class="rounded-3xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5">
-          <div class="text-center space-y-2">
-            <!-- Inline SVG Brand Emblem -->
-            <div class="w-28 h-20 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mx-auto p-2 shadow-2xs">
-              <svg class="w-full h-full" viewBox="0 0 144 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fahim Game Shop Emblem">
-                <text x="6" y="36" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.8" fill="#0b63f6">FAHIM</text>
-                <g transform="translate(96, 12) rotate(-10)">
-                  <rect x="0" y="4" width="36" height="18" rx="9" fill="#0f172a" />
-                  <circle cx="9.5" cy="13" r="2.2" fill="#e2e8f0" />
-                  <circle cx="26.5" cy="10.5" r="2.2" fill="#38bdf8" />
-                  <circle cx="26.5" cy="16" r="2.2" fill="#facc15" />
-                </g>
-                <text x="6" y="66" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="17" letter-spacing="0.6" fill="#0f172a">GAME SHOP</text>
-                <path d="M100 52H104.5L108.5 67H126L130 56H106.5" stroke="#0b63f6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="111" cy="72.5" r="2.5" fill="#0f172a" />
-                <circle cx="123.5" cy="72.5" r="2.5" fill="#0f172a" />
-              </svg>
-            </div>
-            <h1 id="auth-heading" class="text-[22px] sm:text-[24px] font-extrabold text-slate-900 tracking-tight">
-              Welcome back
-            </h1>
-            <p id="auth-subheading" class="text-[14.5px] text-slate-500">
-              Sign in to Fahim Game Shop (Editz Fahim)
-            </p>
+    <!-- Hero & bKash Payment Card -->
+    <section class="hero-surface rounded-2xl sm:rounded-3xl border border-slate-800 p-5 sm:p-7 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+            <span>FAHIM GAME SHOP • INSTANT & TRUSTED</span>
           </div>
-
-          <!-- Continue with Google Button -->
-          <button
-            id="open-google-chooser-btn"
-            type="button"
-            class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#f4f7fb] border border-slate-300 text-slate-900 text-[15px] font-bold flex items-center justify-center gap-2.5 shadow-2xs transition"
-          >
-            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.8 5 12 5z" />
-              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z" />
-              <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.3 0 11.1 0 12.5s.6 3.2 1.6 5.1l3.7-2.8z" />
-              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.8-2.2-6.7-5.2l-3.7 2.8C3.5 20.4 7.4 24 12 24z" />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
-
-          <!-- Divider -->
-          <div class="relative flex items-center py-0.5">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span id="auth-divider-text" class="px-3 text-[13px] font-medium text-slate-400">or continue with account</span>
-            <div class="flex-grow border-t border-slate-200"></div>
-          </div>
-
-          <!-- Account Sign-In / Sign-Up Form -->
-          <form id="auth-email-form" class="space-y-4">
-            <div id="signup-name-field" class="hidden space-y-1.5">
-              <label for="auth-name-input" class="block text-[14px] font-bold text-slate-800">
-                Display Name
-              </label>
-              <input
-                id="auth-name-input"
-                type="text"
-                placeholder="Your display name"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="auth-email-input" class="block text-[14px] font-bold text-slate-800">
-                Account Email
-              </label>
-              <input
-                id="auth-email-input"
-                type="email"
-                required
-                placeholder="Enter account email"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <label for="auth-password-input" class="block text-[14px] font-bold text-slate-800">
-                  Password
-                </label>
-                <button
-                  id="forgot-password-btn"
-                  type="button"
-                  class="text-[13px] font-semibold text-[#0b63f6] hover:text-blue-700"
-                >
-                  Forgot Password?
-                </button>
-              </div>
-              <div class="relative">
-                <input
-                  id="auth-password-input"
-                  type="password"
-                  required
-                  placeholder="Enter password"
-                  class="w-full min-h-[46px] pl-3.5 pr-11 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-                />
-                <button
-                  id="toggle-password-visibility-btn"
-                  type="button"
-                  class="absolute right-2 top-1/2 -translate-y-1/2 min-w-[34px] min-h-[34px] flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-xl"
-                  aria-label="Toggle password visibility"
-                >
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <button
-              id="auth-submit-btn"
-              type="submit"
-              class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[15.5px] font-extrabold shadow-2xs transition"
-            >
-              Sign In
-            </button>
-          </form>
-
-          <!-- Mode Switcher -->
-          <div class="text-center pt-1">
-            <span id="auth-mode-prompt" class="text-[14px] text-slate-500">Don't have an account?</span>
-            <button
-              id="toggle-auth-mode-btn"
-              type="button"
-              class="ml-1 text-[14px] font-extrabold text-[#0b63f6] hover:text-blue-700"
-            >
-              Sign Up
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            💎 Free Fire <span class="text-cyan-400">Top-Up</span>, Memberships, Likes & <span class="text-amber-400">All Guild Bot</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            প্যাকেজ কিনতে এবং অর্ডার সাবমিট করতে <strong class="text-white">Google Account</strong> দিয়ে লগইন করতে হবে। Guest অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না। লগইন করে নিজের প্রোফাইল নাম সেট করতে পারবেন।
+          </p>
+          <div id="guestWarningStrip" class="flex flex-wrap items-center justify-between gap-3 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-xs text-amber-200">
+            <span>
+              <i class="fa-solid fa-lock text-amber-400 mr-1.5"></i>
+              আপনি বর্তমানে <strong>Guest</strong> হিসেবে আছেন। অর্ডার করতে Google Login করুন।
+            </span>
+            <button type="button" onclick="openGoogleLoginModal()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition cursor-pointer">
+              Login with Google
             </button>
           </div>
         </div>
+
+        <!-- bKash Payment Card -->
+        <div class="lg:col-span-4 bg-slate-950/90 border border-pink-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-400">PAYMENT METHOD</span>
+            <span class="px-2 py-0.5 rounded bg-[#e2136e] text-white text-[11px] font-bold">bKash Personal</span>
+          </div>
+          <p class="text-xs text-slate-300 font-semibold">bKash Personal (Send Money Only)</p>
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5">
+            <span class="text-base sm:text-lg font-mono font-black text-white tracking-wider select-all">01814479348</span>
+            <button type="button" onclick="copyToClipboard('01814479348', 'bKash নম্বর 01814479348 কপি হয়েছে!')" class="px-3 py-1.5 rounded-lg bg-[#e2136e] hover:bg-[#b80d58] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            📌 Send Money করে নিচের ফর্মে আপনার bKash নম্বর ও TrxID দিন। সাপোর্টের জন্য নিচের Support বাটনে ক্লিক করুন।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Layout: Folders on Left, Order Form & Live Orders on Right -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Left: 4 Expandable Folders (7 Cols) -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-white">📁 সার্ভিস ফোল্ডারসমূহ</h3>
+            <p class="text-xs text-slate-400">ফোল্ডার খুলে বা বন্ধ করে পছন্দের প্যাকেজ সিলেক্ট করুন</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setAllFoldersState(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
+              সব খুলুন
+            </button>
+            <button type="button" onclick="setAllFoldersState(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
+              সব বন্ধ করুন
+            </button>
+          </div>
+        </div>
+
+        <div id="foldersList" class="space-y-4"></div>
       </section>
 
-      <!-- SIGNED-IN STOREFRONT SHELL -->
-      <div id="storefront-shell" class="hidden space-y-5">
+      <!-- Right: Order Form + Live Orders Feed (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
 
-        <!-- HOME TAB -->
-        <section id="tab-home" class="space-y-5">
-
-          <!-- Compact bKash Personal Payment Bar Right Above Package Catalog (No large hero banner card) -->
-          <div class="rounded-2xl bg-white border border-slate-200/90 px-4 py-3 shadow-2xs flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-[12px] font-bold text-slate-500">bKash Personal (Send Money Only):</p>
-              <p class="text-[16.5px] font-extrabold text-slate-900 tracking-wide">01814479348</p>
-            </div>
-            <button
-              id="copy-bkash-btn"
-              type="button"
-              class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[13px] font-extrabold flex items-center gap-1.5 shrink-0 transition"
-            >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-              </svg>
-              <span>Copy</span>
-            </button>
-          </div>
-
-          <!-- Category Filter Pills Strip -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-[16px] font-extrabold text-slate-900">Categories (37 Packages)</h2>
-              <button
-                id="reset-filter-btn"
-                type="button"
-                class="text-[13px] font-bold text-[#0b63f6] hover:text-blue-700"
-              >
-                Low &rarr; High BDT
-              </button>
-            </div>
-            <div id="category-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-          </div>
-
-          <!-- Packages Catalog Grid -->
-          <div id="packages-section" class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h2 id="active-packages-heading" class="text-[17.5px] font-extrabold text-slate-900">
-                All Packages
-              </h2>
-              <span id="packages-count-label" class="text-[13px] font-semibold text-slate-500">
-                37 packages
-              </span>
-            </div>
-
-            <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
-
-          <!-- Live Recent Orders Section on Home -->
-          <div class="space-y-2.5 pt-1">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11.5px] font-extrabold">
-                  <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                  LIVE
-                </span>
-                <h2 class="text-[17px] font-extrabold text-slate-900">Recent Orders</h2>
-              </div>
-              <button
-                id="view-all-orders-link"
-                type="button"
-                class="text-[13px] font-bold text-[#0b63f6] hover:text-blue-700"
-              >
-                All Orders &rarr;
-              </button>
-            </div>
-
-            <div id="live-recent-orders-list" class="space-y-2.5"></div>
-          </div>
-        </section>
-
-        <!-- ORDERS TAB -->
-        <section id="tab-orders" class="hidden space-y-4">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Order Form Card -->
+        <section class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
             <div>
-              <h1 class="text-[20px] font-extrabold text-slate-900">Orders</h1>
-              <p id="orders-subtitle" class="text-[13.5px] text-slate-500">
-                Live order status &amp; details
+              <h3 class="text-lg font-extrabold text-cyan-400">🛒 অর্ডার ফর্ম</h3>
+              <p id="selectedFolderHint" class="text-xs text-slate-400">TOP UP (BD) • Player UID only</p>
+            </div>
+            <span id="selectedPackagePill" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold">
+              25 Diamond — 23 TK
+            </span>
+          </div>
+
+          <!-- Guest Lock Box -->
+          <div id="guestOrderLock" class="rounded-2xl bg-slate-950/90 border border-amber-500/35 p-4 text-center space-y-3">
+            <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto text-lg">
+              <i class="fa-brands fa-google"></i>
+            </div>
+            <div class="space-y-1">
+              <p class="text-sm font-bold text-white">Google Account দিয়ে লগইন আবশ্যক</p>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Guest অ্যাকাউন্ট দিয়ে কোনো প্যাকেজ কেনা বা অর্ডার করা যাবে না। লগইন করে নিজের প্রোফাইল নাম সেট করুন এবং অর্ডার করুন।
               </p>
             </div>
-            <button
-              id="orders-back-home-btn"
-              type="button"
-              class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0b63f6] text-[13px] font-bold transition"
-            >
-              + New Order
+            <button type="button" onclick="openGoogleLoginModal()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-brands fa-google text-rose-600"></i>
+              <span>Sign in with Google</span>
             </button>
           </div>
 
-          <div id="orders-list-container" class="space-y-3"></div>
-        </section>
-
-        <!-- PROFILE TAB -->
-        <section id="tab-profile" class="hidden space-y-4">
-          <div class="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div id="profile-avatar-box" class="w-14 h-14 rounded-2xl bg-[#0b63f6] text-white font-extrabold text-[18px] flex items-center justify-center overflow-hidden shrink-0">
-                  EF
-                </div>
-                <div class="min-w-0">
-                  <h1 id="profile-display-name" class="text-[18.5px] font-extrabold text-slate-900 truncate">
-                    Editz Fahim
-                  </h1>
-                  <p class="text-[13px] font-semibold text-slate-500 truncate">
-                    Fahim Game Shop • Editz Fahim
-                  </p>
-                </div>
+          <!-- Active Order Form -->
+          <form id="orderSubmitForm" onsubmit="handleOrderSubmit(event)" class="hidden space-y-3.5">
+            <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs">
+              <div class="truncate">
+                <span class="text-slate-400">Member Name:</span>
+                <strong id="activeMemberNameLabel" class="text-white ml-1">-</strong>
               </div>
-
-              <button
-                id="profile-sign-out-btn"
-                type="button"
-                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[13px] font-extrabold shrink-0 transition"
-              >
-                Sign Out
+              <button type="button" onclick="openProfileModal()" class="text-cyan-400 hover:underline font-bold shrink-0 ml-2 cursor-pointer">
+                Edit Name
               </button>
             </div>
 
-            <!-- Wallet Balance & Total Orders / Spent Summary -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div class="rounded-2xl bg-[#f4f7fb] border border-slate-200/80 p-3.5">
-                <p class="text-[12.5px] font-semibold text-slate-500">Wallet Balance</p>
-                <p class="text-[20px] font-extrabold text-[#0b63f6] mt-0.5">00</p>
-                <p class="text-[12px] font-medium text-slate-600 mt-0.5">bKash Personal Ready</p>
-              </div>
+            <!-- Dynamic ID Fields -->
+            <div id="dynamicIdFields" class="space-y-3"></div>
 
-              <div class="rounded-2xl bg-[#f4f7fb] border border-slate-200/80 p-3.5">
-                <p class="text-[12.5px] font-semibold text-slate-500">Total Orders &amp; Spent</p>
-                <p id="profile-total-orders" class="text-[20px] font-extrabold text-slate-900 mt-0.5">0 Orders</p>
-                <p id="profile-total-spent" class="text-[12.5px] font-bold text-[#0b63f6] mt-0.5">Spent: &#2547;0</p>
-              </div>
-            </div>
-
-            <!-- Permanent 6-Digit Support PIN Card -->
-            <div class="rounded-2xl bg-blue-50/75 border border-blue-200 p-4 space-y-2.5">
-              <div>
-                <p class="text-[14px] font-extrabold text-slate-900">Support PIN</p>
-                <p class="text-[12.5px] text-slate-600">
-                  Permanent 6-digit Support PIN for your account &amp; order verification.
-                </p>
-              </div>
-              <div class="flex items-center justify-between gap-2.5">
-                <div
-                  id="profile-support-pin"
-                  class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-[18px] font-extrabold tracking-[0.22em] text-slate-900 flex items-center"
-                >
-                  000000
-                </div>
-                <button
-                  id="copy-support-pin-btn"
-                  type="button"
-                  class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[13.5px] font-extrabold shrink-0 transition"
-                >
+            <!-- Payment Fields -->
+            <div class="bg-pink-500/10 border border-pink-500/30 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-pink-300">bKash Personal (Send Money Only): 01814479348</span>
+                <button type="button" onclick="copyToClipboard('01814479348', 'bKash নম্বর 01814479348 কপি হয়েছে!')" class="text-[11px] px-2.5 py-1 rounded-md bg-[#e2136e] text-white font-bold shrink-0 cursor-pointer">
                   Copy
                 </button>
               </div>
-            </div>
-          </div>
-
-          <!-- Editable Display Name & Profile Picture Form -->
-          <div class="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4">
-            <div>
-              <h2 class="text-[17px] font-extrabold text-slate-900">Profile Settings</h2>
-              <p class="text-[13px] text-slate-500">Update your display name or profile picture.</p>
-            </div>
-
-            <form id="customize-profile-form" class="space-y-3.5">
-              <div class="space-y-1.5">
-                <label for="profile-name-input" class="block text-[14px] font-bold text-slate-800">
-                  Display Name
-                </label>
-                <input
-                  id="profile-name-input"
-                  type="text"
-                  required
-                  placeholder="Enter display name"
-                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-                />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="senderBkashInput" class="block text-[11px] font-semibold text-slate-300 mb-1">Your bKash Number *</label>
+                  <input type="tel" id="senderBkashInput" required placeholder="01XXXXXXXXX" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400" />
+                </div>
+                <div>
+                  <label for="trxIdField" class="block text-[11px] font-semibold text-slate-300 mb-1">Transaction ID (TrxID) *</label>
+                  <input type="text" id="trxIdField" required placeholder="e.g. TX94K82L" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white uppercase focus:outline-none focus:border-pink-400" />
+                </div>
               </div>
+            </div>
 
-              <div class="space-y-1.5">
-                <label for="profile-avatar-input" class="block text-[14px] font-bold text-slate-800">
-                  Profile Picture <span class="text-[12px] font-medium text-slate-500">(Optional)</span>
-                </label>
-                <input
-                  id="profile-avatar-input"
-                  type="file"
-                  accept="image/*"
-                  class="block w-full text-[13px] text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-[13px] file:font-bold file:bg-blue-50 file:text-[#0b63f6] hover:file:bg-blue-100"
-                />
-              </div>
+            <p id="formValidationError" class="text-rose-400 text-xs font-semibold hidden"></p>
 
-              <button
-                type="submit"
-                class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[14.5px] font-extrabold transition"
-              >
-                Save Changes
-              </button>
-            </form>
-          </div>
+            <button type="submit" id="placeOrderSubmitBtn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-bolt"></i>
+              <span id="placeOrderBtnLabel">Place Order — 23 TK</span>
+            </button>
+          </form>
         </section>
-      </div>
-    </main>
 
-    <!-- Expandable Floating Support Action Button Above Bottom Navigation -->
-    <div id="floating-support-widget" class="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-2.5">
-      <div id="support-expanded-menu" class="hidden flex-col items-end gap-2">
-        <div class="px-3.5 py-2 rounded-2xl bg-white border border-slate-200 shadow-md text-[12px] font-bold text-slate-700 max-w-[230px] text-right">
-          bKash Personal: 01814479348 • Share your 6-digit Support PIN for help.
-        </div>
-
-        <a
-          href="https://wa.me/8801814479348"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="min-h-[42px] px-3.5 py-2 rounded-full bg-white hover:bg-emerald-50 border border-slate-200 shadow-md flex items-center gap-2 text-[13.5px] font-extrabold text-slate-900 transition"
-        >
-          <span>WhatsApp Inbox</span>
-          <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
-            </svg>
-          </span>
-        </a>
-
-        <button
-          id="collapse-support-btn"
-          type="button"
-          class="w-11 h-11 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-lg flex items-center justify-center transition"
-          aria-label="Close support menu"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <button
-        id="expand-support-btn"
-        type="button"
-        class="flex items-center gap-2 focus:outline-none group"
-        aria-label="Open support menu"
-      >
-        <span class="px-3.5 py-2 rounded-full bg-white group-hover:bg-[#f4f7fb] border border-slate-200 shadow-md text-[13.5px] font-extrabold text-slate-900 transition">
-          Support
-        </span>
-        <span class="w-12 h-12 rounded-full bg-[#0b63f6] group-hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
-          </svg>
-        </span>
-      </button>
-    </div>
-
-    <!-- Fixed Bottom Navigation Bar at z-50 (Home, Orders, Profile) -->
-    <nav
-      id="bottom-nav"
-      aria-label="Primary Navigation"
-      class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90"
-    >
-      <div class="max-w-3xl mx-auto px-2 py-1.5 grid grid-cols-3 gap-1">
-        <button
-          type="button"
-          data-nav-tab="home"
-          class="bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[12.5px] font-bold text-[#0b63f6] bg-blue-50/80 transition"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-          </svg>
-          <span>Home</span>
-        </button>
-
-        <button
-          type="button"
-          data-nav-tab="orders"
-          class="bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[12.5px] font-semibold text-slate-600 hover:bg-[#f4f7fb] transition"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-            <rect x="9" y="3" width="6" height="4" rx="1" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M9 16h4" />
-          </svg>
-          <span>Orders</span>
-        </button>
-
-        <button
-          type="button"
-          data-nav-tab="profile"
-          class="bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[12.5px] font-semibold text-slate-600 hover:bg-[#f4f7fb] transition"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-          <span>Profile</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Google Sign-In Modal (No role badges or email addresses displayed) -->
-    <div
-      id="google-chooser-modal"
-      class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Continue with Google"
-    >
-      <div class="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-[17px] font-extrabold text-slate-900">Continue with Google</h2>
-          <button
-            id="close-google-chooser-btn"
-            type="button"
-            class="min-w-[36px] min-h-[36px] rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500"
-            aria-label="Close Google modal"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <p class="text-[13.5px] text-slate-500">
-          Select a quick account or enter your display name and Google email.
-        </p>
-
-        <div class="space-y-2">
-          <button
-            type="button"
-            data-quick-google="owner"
-            class="quick-google-btn w-full p-3 rounded-2xl bg-[#f4f7fb] hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 flex items-center justify-between gap-3 text-left transition"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-10 h-10 rounded-full bg-[#0b63f6] text-white font-extrabold text-[14px] flex items-center justify-center shrink-0">
-                EF
-              </span>
-              <span class="text-[15px] font-extrabold text-slate-900 truncate">Editz Fahim</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-[#0b63f6] text-white text-[12.5px] font-extrabold shrink-0">
-              Select
-            </span>
-          </button>
-
-          <button
-            type="button"
-            data-quick-google="member"
-            class="quick-google-btn w-full p-3 rounded-2xl bg-[#f4f7fb] hover:bg-slate-100 border border-slate-200 flex items-center justify-between gap-3 text-left transition"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-10 h-10 rounded-full bg-slate-700 text-white font-extrabold text-[14px] flex items-center justify-center shrink-0">
-                FG
-              </span>
-              <span class="text-[15px] font-extrabold text-slate-900 truncate">FF Gamer</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-[12.5px] font-extrabold shrink-0">
-              Select
-            </span>
-          </button>
-        </div>
-
-        <form id="custom-google-form" class="space-y-3 pt-2 border-t border-slate-200">
-          <div class="space-y-1">
-            <label for="custom-google-name" class="block text-[13.5px] font-bold text-slate-800">
-              Display Name
-            </label>
-            <input
-              id="custom-google-name"
-              type="text"
-              placeholder="Your Name"
-              class="w-full min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[14.5px] text-slate-900"
-            />
-          </div>
-
-          <div class="space-y-1">
-            <label for="custom-google-email" class="block text-[13.5px] font-bold text-slate-800">
-              Google Email
-            </label>
-            <input
-              id="custom-google-email"
-              type="email"
-              required
-              placeholder="you@example.com"
-              class="w-full min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[14.5px] text-slate-900"
-            />
-          </div>
-
-          <button
-            type="submit"
-            class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[14.5px] font-extrabold transition"
-          >
-            Continue with Google
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Checkout Modal with bKash Personal 01814479348, Dynamic Inputs, TrxID & Screenshot Preview -->
-    <div
-      id="checkout-modal"
-      class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Package Checkout"
-    >
-      <div class="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span id="checkout-category-tag" class="inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold bg-blue-50 text-[#0b63f6] border border-blue-200">
-              Category
-            </span>
-            <h2 id="checkout-package-title" class="text-[18px] font-extrabold text-slate-900 mt-1">
-              Package Title
-            </h2>
-            <p id="checkout-package-price" class="text-[16px] font-extrabold text-[#0b63f6]">
-              &#2547;0
-            </p>
-          </div>
-          <button
-            id="close-checkout-modal-btn"
-            type="button"
-            class="min-w-[38px] min-h-[38px] rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500"
-            aria-label="Close checkout"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- bKash Personal Payment Number & Copy -->
-        <div class="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-[12px] font-bold text-blue-900">bKash Personal (Send Money Only):</p>
-            <p class="text-[17px] font-extrabold text-slate-900">01814479348</p>
-          </div>
-          <button
-            id="checkout-copy-bkash-btn"
-            type="button"
-            class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[12.5px] font-extrabold shrink-0 transition"
-          >
-            Copy
-          </button>
-        </div>
-
-        <!-- Checkout Form -->
-        <form id="checkout-order-form" class="space-y-3.5">
-          <div id="checkout-dynamic-fields" class="space-y-3"></div>
-
-          <div class="space-y-1.5">
-            <label for="checkout-trx-input" class="block text-[14px] font-bold text-slate-800">
-              bKash Transaction ID (TrxID) <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="checkout-trx-input"
-              type="text"
-              required
-              placeholder="Enter bKash TrxID"
-              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900 uppercase"
-            />
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="checkout-screenshot-input" class="block text-[14px] font-bold text-slate-800">
-              Payment Screenshot <span class="text-[12.5px] font-medium text-slate-500">(Optional)</span>
-            </label>
-            <input
-              id="checkout-screenshot-input"
-              type="file"
-              accept="image/*"
-              class="block w-full text-[13px] text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-[13px] file:font-bold file:bg-blue-50 file:text-[#0b63f6] hover:file:bg-blue-100"
-            />
-            <div id="checkout-screenshot-preview-wrap" class="hidden pt-1">
-              <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 max-h-44 flex items-center justify-center">
-                <img
-                  id="checkout-screenshot-preview-img"
-                  src=""
-                  alt="Selected payment screenshot preview"
-                  class="max-h-44 w-auto object-contain"
-                />
-                <button
-                  id="clear-screenshot-btn"
-                  type="button"
-                  class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[12px] font-bold"
-                >
-                  Remove
-                </button>
+        <!-- Live Orders Feed -->
+        <section class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+              <div>
+                <h3 class="text-lg font-extrabold text-white">Live Orders</h3>
+                <p id="liveOrdersSubtext" class="text-[11px] text-slate-400">
+                  শুধু কাস্টমারদের করা অর্ডার (Pending / Complete) দেখাচ্ছে।
+                </p>
               </div>
             </div>
+            <div class="flex items-center gap-1 text-xs">
+              <button type="button" onclick="setStatusFilter('ALL')" id="btnFilter-ALL" class="px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold cursor-pointer">All</button>
+              <button type="button" onclick="setStatusFilter('Pending')" id="btnFilter-Pending" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold cursor-pointer">Pending</button>
+              <button type="button" onclick="setStatusFilter('Complete')" id="btnFilter-Complete" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold cursor-pointer">Complete</button>
+            </div>
           </div>
 
-          <button
-            type="submit"
-            class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[15.5px] font-extrabold shadow-2xs transition"
-          >
-            Confirm Order
-          </button>
-        </form>
+          <div id="liveOrdersFeed" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+        </section>
+
       </div>
     </div>
+  </main>
 
-    <!-- Screenshot Viewer Modal -->
-    <div
-      id="screenshot-modal"
-      class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Payment Screenshot"
-    >
-      <div class="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-[16px] font-extrabold text-slate-900">Payment Screenshot</h3>
-          <button
-            id="close-screenshot-modal-btn"
-            type="button"
-            class="min-h-[38px] px-3 py-1.5 rounded-xl text-[13px] font-bold bg-[#f4f7fb] hover:bg-slate-200 text-slate-700 transition"
-          >
-            Close
-          </button>
-        </div>
-        <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 max-h-[65vh] flex items-center justify-center">
-          <img
-            id="screenshot-modal-img"
-            src=""
-            alt="Order Payment Screenshot"
-            class="max-h-[62vh] w-auto object-contain"
-            onerror="this.src='https://placehold.co/600x400/e2e8f0/0f172a?text=Screenshot+Unavailable';"
-          />
-        </div>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-[#070a11] py-7 px-4 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-400">
+      <div>
+        <p class="text-sm font-extrabold text-white">FAHIM GAME SHOP</p>
+        <p class="mt-0.5">⚡ Fast Delivery • 100% Trusted • bKash Personal (Send Money Only): 01814479348</p>
+      </div>
+      <div>
+        <p>WhatsApp Support: <span class="text-emerald-400 font-semibold">01814479348</span> • © 2026 FAHIM GAME SHOP</p>
       </div>
     </div>
+  </footer>
 
-    <!-- Toast Notification Banner -->
-    <div
-      id="toast-banner"
-      class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-[13.5px] font-bold shadow-lg border border-slate-700 max-w-[90vw] text-center"
-      role="status"
-      aria-live="polite"
-    ></div>
+  <!-- Floating WhatsApp Support Button (Clean URL without automatic prefilled text) -->
+  <a
+    href="https://wa.me/8801814479348"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Support"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-2xl shadow-emerald-500/35 transition hover:scale-105 active:scale-95"
+  >
+    <i class="fa-brands fa-whatsapp text-xl"></i>
+    <span>Support</span>
+  </a>
+
+  <!-- Google Account Sign-In Modal -->
+  <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-brands fa-google text-rose-500 text-lg"></i>
+          <h3 class="text-lg font-extrabold text-white">Google Account Login</h3>
+        </div>
+        <button type="button" onclick="closeGoogleLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        আপনার Google ইমেইল ও প্রোফাইল নাম দিয়ে লগইন করুন। Admin অ্যাকাউন্ট দিয়ে লগইন করলে Admin প্যানেল সক্রিয় হবে এবং বাকি সব ইমেইল <strong>Member</strong> হিসেবে গণ্য হবে।
+      </p>
+
+      <form onsubmit="handleGoogleLoginSubmit(event)" class="space-y-3.5">
+        <div>
+          <label for="googleEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Google Email Address *</label>
+          <input type="email" id="googleEmailInput" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="googleNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Your Profile Name *</label>
+          <input type="text" id="googleNameInput" required maxlength="35" placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="quickFillMemberLogin()" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer">
+            Sample Member
+          </button>
+        </div>
+        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-brands fa-google text-rose-600"></i>
+          <span>Continue with Google</span>
+        </button>
+      </form>
+    </div>
   </div>
 
-  <!-- Storefront Logic, 37-Package Catalog & Role Permissions -->
+  <!-- Profile Name Modal -->
+  <div id="profileEditModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-white">Edit Profile Name</h3>
+        <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs flex items-center justify-between">
+        <span class="text-slate-400">Account Role:</span>
+        <span id="modalAccountRole" class="font-extrabold text-cyan-400">-</span>
+      </div>
+      <form onsubmit="handleSaveProfileName(event)" class="space-y-3.5">
+        <div>
+          <label for="editProfileNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Display Name *</label>
+          <input type="text" id="editProfileNameInput" required maxlength="35" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+          Save Name
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed top-20 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
+
   <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'fahim_game_shop_v7';
-      const OWNER_EMAIL = 'pikachu79348@gmail.com';
-      const BKASH_NUMBER = '01814479348';
-
-      // Filter categories matching the 37 packages
-      const FILTER_CATEGORIES = [
-        'All',
-        'UID Diamonds',
-        'Memberships',
-        'Likes',
-        'Guild Bots'
-      ];
-
-      // All 37 packages (26 Diamonds + 3 Memberships + 2 Likes + 6 Guild Bots), sorted Low -> High BDT
-      const RAW_PACKAGES = [
-        // UID Diamonds (26 packages: 23 TK -> 15,890 TK)
-        { id: 'd-25', category: 'UID Diamonds', name: '25 Diamond', price: 23 },
-        { id: 'd-50', category: 'UID Diamonds', name: '50 Diamond', price: 38 },
-        { id: 'd-75', category: 'UID Diamonds', name: '75 Diamond', price: 62 },
-        { id: 'd-100', category: 'UID Diamonds', name: '100 Diamond', price: 75 },
-        { id: 'd-115', category: 'UID Diamonds', name: '115 Diamond', price: 80 },
-        { id: 'd-240', category: 'UID Diamonds', name: '240 Diamond', price: 160 },
-        { id: 'd-355', category: 'UID Diamonds', name: '355 Diamond', price: 240 },
-        { id: 'd-405', category: 'UID Diamonds', name: '405 Diamond', price: 280 },
-        { id: 'd-505', category: 'UID Diamonds', name: '505 Diamond', price: 340 },
-        { id: 'd-610', category: 'UID Diamonds', name: '610 Diamond', price: 399 },
-        { id: 'd-725', category: 'UID Diamonds', name: '725 Diamond', price: 480 },
-        { id: 'd-850', category: 'UID Diamonds', name: '850 Diamond', price: 569 },
-        { id: 'd-1090', category: 'UID Diamonds', name: '1090 Diamond', price: 715 },
-        { id: 'd-1240', category: 'UID Diamonds', name: '1240 Diamond', price: 795 },
-        { id: 'd-1505', category: 'UID Diamonds', name: '1505 Diamond', price: 975 },
-        { id: 'd-1850', category: 'UID Diamonds', name: '1850 Diamond', price: 1190 },
-        { id: 'd-2090', category: 'UID Diamonds', name: '2090 Diamond', price: 1350 },
-        { id: 'd-2530', category: 'UID Diamonds', name: '2530 Diamond', price: 1595 },
-        { id: 'd-3010', category: 'UID Diamonds', name: '3010 Diamond', price: 1935 },
-        { id: 'd-4010', category: 'UID Diamonds', name: '4010 Diamond', price: 2540 },
-        { id: 'd-5060', category: 'UID Diamonds', name: '5060 Diamond', price: 3190 },
-        { id: 'd-7590', category: 'UID Diamonds', name: '7590 Diamond', price: 4770 },
-        { id: 'd-10120', category: 'UID Diamonds', name: '10120 Diamond', price: 6360 },
-        { id: 'd-15180', category: 'UID Diamonds', name: '15180 Diamond', price: 9550 },
-        { id: 'd-20240', category: 'UID Diamonds', name: '20240 Diamond', price: 12780 },
-        { id: 'd-25300', category: 'UID Diamonds', name: '25300 Diamond', price: 15890 },
-
-        // Memberships (3 packages)
-        { id: 'm-weekly-lite', category: 'Memberships', name: 'Weekly Lite', price: 41 },
-        { id: 'm-weekly', category: 'Memberships', name: 'Weekly', price: 158 },
-        { id: 'm-monthly', category: 'Memberships', name: 'Monthly', price: 774 },
-
-        // Likes (2 packages)
-        { id: 'l-daily-220', category: 'Likes', name: 'Daily 220 Likes (30 Days)', price: 220 },
-        { id: 'l-full-30k', category: 'Likes', name: 'FF Full 30K Likes (30 Days)', price: 3500 },
-
-        // Guild Bots (6 packages)
-        { id: 'b-glory', category: 'Guild Bots', name: 'Glory Bot', price: 150 },
-        { id: 'b-normal-1m', category: 'Guild Bots', name: 'Normal Bot (1 Month)', price: 600 },
-        { id: 'b-voice-1m', category: 'Guild Bots', name: 'Voice Bot (1 Month)', price: 1000 },
-        { id: 'b-guild-max-plus-1m', category: 'Guild Bots', name: 'Guild Max Plus (1 Month Voice Bot)', price: 1600 },
-        { id: 'b-normal-12m', category: 'Guild Bots', name: 'Normal Bot (12 Months)', price: 3400 },
-        { id: 'b-voice-12m', category: 'Guild Bots', name: 'Voice Bot (12 Months)', price: 4000 }
-      ];
-
-      // Strictly sorted from lowest to highest BDT overall and per category
-      const PACKAGES = [...RAW_PACKAGES].sort((a, b) => {
-        if (a.price !== b.price) return a.price - b.price;
-        return FILTER_CATEGORIES.indexOf(a.category) - FILTER_CATEGORIES.indexOf(b.category);
-      });
-
-      const SEED_ORDERS = [
-        {
-          id: 'FGS-901201',
-          userKey: 'email:pikachu79348@gmail.com',
-          customerName: 'Editz Fahim',
-          customerAvatar: '',
-          customerPin: '482910',
-          category: 'UID Diamonds',
-          packageName: '115 Diamond',
-          price: 80,
-          gameUid: '2194881024',
-          guildId: '',
-          adminUid: '',
-          botName: '',
-          paymentNumber: BKASH_NUMBER,
-          trxId: '9A7B6C5D4E',
-          screenshotDataUrl: '',
-          status: 'Done',
-          createdAt: '03:10 AM'
-        },
-        {
-          id: 'FGS-901202',
-          userKey: 'email:ffgamer.member@example.com',
-          customerName: 'FF Gamer',
-          customerAvatar: '',
-          customerPin: '719305',
-          category: 'Memberships',
-          packageName: 'Weekly',
-          price: 158,
-          gameUid: '1847293011',
-          guildId: '',
-          adminUid: '',
-          botName: '',
-          paymentNumber: BKASH_NUMBER,
-          trxId: '8F3G2H1J4K',
-          screenshotDataUrl: '',
-          status: 'Done',
-          createdAt: '03:42 AM'
-        },
-        {
-          id: 'FGS-901203',
-          userKey: 'email:botplayer@example.com',
-          customerName: 'Rafi Bot',
-          customerAvatar: '',
-          customerPin: '562841',
-          category: 'Guild Bots',
-          packageName: 'Glory Bot',
-          price: 150,
-          gameUid: '',
-          guildId: '30948120',
-          adminUid: '',
-          botName: '',
-          paymentNumber: BKASH_NUMBER,
-          trxId: '6L9M4N2P7Q',
-          screenshotDataUrl: '',
-          status: 'Pending',
-          createdAt: '04:15 AM'
-        },
-        {
-          id: 'FGS-901204',
-          userKey: 'email:voiceuser@example.com',
-          customerName: 'Tanim Voice',
-          customerAvatar: '',
-          customerPin: '830194',
-          category: 'Guild Bots',
-          packageName: 'Voice Bot (1 Month)',
-          price: 1000,
-          gameUid: '',
-          guildId: '40192837',
-          adminUid: '2748192055',
-          botName: 'FahimVoiceBot',
-          paymentNumber: BKASH_NUMBER,
-          trxId: '4R8S1T5U9V',
-          screenshotDataUrl: '',
-          status: 'Pending',
-          createdAt: '04:50 AM'
-        }
-      ];
-
-      // Generate permanent 6-digit Support PIN using crypto.getRandomValues
-      function generatePermanentSixDigitPin() {
-        try {
-          if (window.crypto && window.crypto.getRandomValues) {
-            const buf = new Uint32Array(1);
-            window.crypto.getRandomValues(buf);
-            return String(100000 + (buf[0] % 900000));
-          }
-        } catch (err) {
-          // Fallback below
-        }
-        return String(Math.floor(100000 + Math.random() * 900000));
+    // Encoded admin credential check (never rendered or exposed in UI or member data)
+    const _ADMIN_SIG = "cGlrYWNodTc5MzQ4QGdtYWlsLmNvbQ==";
+    function isAdminEmail(email) {
+      try {
+        return btoa(String(email || "").trim().toLowerCase()) === _ADMIN_SIG;
+      } catch (err) {
+        return false;
       }
+    }
 
-      function normalizeEmail(email) {
-        return String(email || '').trim().toLowerCase();
+    const BKASH_NUMBER = "01814479348";
+    const USER_STORAGE_KEY = "fahim_shop_user_session_v1";
+    const ORDERS_STORAGE_KEY = "fahim_shop_live_orders_v1";
+
+    // inputMode: 'player_uid' | 'like_uid' | 'guild_only' | 'guild_admin_botname'
+    const FOLDERS = [
+      {
+        id: "topup_bd",
+        title: "TOP UP (BD)",
+        subtitle: "Player UID only • 26 Diamond Packages",
+        icon: "💎",
+        open: true,
+        inputMode: "player_uid",
+        packages: [
+          { name: "25 Diamond", price: 23 },
+          { name: "50 Diamond", price: 38 },
+          { name: "75 Diamond", price: 62 },
+          { name: "100 Diamond", price: 75 },
+          { name: "115 Diamond", price: 80 },
+          { name: "240 Diamond", price: 160 },
+          { name: "355 Diamond", price: 240 },
+          { name: "405 Diamond", price: 280 },
+          { name: "505 Diamond", price: 340 },
+          { name: "610 Diamond", price: 399 },
+          { name: "725 Diamond", price: 480 },
+          { name: "850 Diamond", price: 569 },
+          { name: "1090 Diamond", price: 715 },
+          { name: "1240 Diamond", price: 795 },
+          { name: "1505 Diamond", price: 975 },
+          { name: "1850 Diamond", price: 1190 },
+          { name: "2090 Diamond", price: 1350 },
+          { name: "2530 Diamond", price: 1595 },
+          { name: "3010 Diamond", price: 1935 },
+          { name: "4010 Diamond", price: 2540 },
+          { name: "5060 Diamond", price: 3190 },
+          { name: "7590 Diamond", price: 4770 },
+          { name: "10120 Diamond", price: 6360 },
+          { name: "15180 Diamond", price: 9550 },
+          { name: "20240 Diamond", price: 12780 },
+          { name: "25300 Diamond", price: 15890 }
+        ]
+      },
+      {
+        id: "weekly_monthly",
+        title: "Weekly & Monthy",
+        subtitle: "Player UID only • UID Memberships",
+        icon: "👑",
+        open: true,
+        inputMode: "player_uid",
+        packages: [
+          { name: "Weekly Lite", price: 41 },
+          { name: "Weekly", price: 158 },
+          { name: "Monthly", price: 774 }
+        ]
+      },
+      {
+        id: "free_fire_like",
+        title: "FREE FIRE LIKE",
+        subtitle: "Like Player ID only • Profile Like Services",
+        icon: "👍",
+        open: true,
+        inputMode: "like_uid",
+        packages: [
+          { name: "DALIY 220Like (30 day)", price: 220 },
+          { name: "FF FULL 30K Like (30 Dine)", price: 3500 }
+        ]
+      },
+      {
+        id: "all_guild_bot",
+        title: "ALL GUILD BOT",
+        subtitle: "GOLORY BOT: GUILD ID only • Others: GUILD ID + ADMIN UID + BOT NAME",
+        icon: "🤖",
+        open: true,
+        packages: [
+          { name: "GOLORY BOT", price: 150, inputMode: "guild_only" },
+          { name: "NORMAL BOT (1-Month)", price: 600, inputMode: "guild_admin_botname" },
+          { name: "VOICE BOT (1- Month)", price: 1000, inputMode: "guild_admin_botname" },
+          { name: "GUILD MAX PLUS (1-Month Voice bot)", price: 1600, inputMode: "guild_admin_botname" },
+          { name: "NORMAL BOT (12-Month)", price: 3400, inputMode: "guild_admin_botname" },
+          { name: "VOICE BOT (12- Month)", price: 4000, inputMode: "guild_admin_botname" }
+        ]
       }
+    ];
 
-      function isOwnerEmail(email) {
-        return normalizeEmail(email) === OWNER_EMAIL;
+    let currentUser = null; // { displayName, isAdmin } (email never rendered or stored in order items)
+    let selectedPackage = {
+      folderId: "topup_bd",
+      folderTitle: "TOP UP (BD)",
+      name: "25 Diamond",
+      price: 23,
+      inputMode: "player_uid"
+    };
+    let orders = []; // Starts completely empty; only real submitted orders appear
+    let statusFilter = "ALL";
+
+    function loadOrdersFromStorage() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        orders = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        orders = [];
       }
+    }
 
-      function formatBDT(amount) {
-        const val = Number(amount) || 0;
-        return `৳${val.toLocaleString('en-US')}`;
+    function saveOrdersToStorage() {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      } catch (err) {
+        showToast("অর্ডার সেভ করা যায়নি।", "error");
       }
+    }
 
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function initialsOf(name) {
-        const parts = String(name || 'EF').trim().split(/\s+/).filter(Boolean);
-        if (!parts.length) return 'EF';
-        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-
-      function nowTimeLabel() {
-        try {
-          return new Date().toLocaleTimeString('en-US', {
-            hour: '2-digit',
-            minute: '2-digit'
-          });
-        } catch (e) {
-          return 'Just now';
-        }
-      }
-
-      function createInitialState() {
+    function loadUserFromStorage() {
+      try {
+        const raw = localStorage.getItem(USER_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.displayName) return null;
         return {
-          activeAccountKey: null,
-          activeTab: 'home',
-          selectedCategory: 'All',
-          accounts: {
-            'email:pikachu79348@gmail.com': {
-              key: 'email:pikachu79348@gmail.com',
-              displayName: 'Editz Fahim',
-              email: OWNER_EMAIL,
-              provider: 'google',
-              supportPin: '482910',
-              avatarDataUrl: ''
-            }
-          },
-          orders: SEED_ORDERS
+          displayName: String(parsed.displayName).trim(),
+          isAdmin: Boolean(parsed.isAdmin)
         };
+      } catch (err) {
+        return null;
       }
+    }
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            const initial = createInitialState();
-            saveState(initial);
-            return initial;
-          }
-          const parsed = JSON.parse(raw);
-          const fallback = createInitialState();
-          const mergedAccounts = { ...fallback.accounts, ...(parsed.accounts || {}) };
-
-          Object.keys(mergedAccounts).forEach((k) => {
-            const acc = mergedAccounts[k];
-            if (!acc.supportPin || !/^\d{6}$/.test(String(acc.supportPin))) {
-              acc.supportPin = generatePermanentSixDigitPin();
-            }
-          });
-
-          const orders = Array.isArray(parsed.orders) && parsed.orders.length > 0
-            ? parsed.orders
-            : SEED_ORDERS;
-
-          return {
-            activeAccountKey: parsed.activeAccountKey || null,
-            activeTab: ['home', 'orders', 'profile'].includes(parsed.activeTab) ? parsed.activeTab : 'home',
-            selectedCategory: FILTER_CATEGORIES.includes(parsed.selectedCategory) ? parsed.selectedCategory : 'All',
-            accounts: mergedAccounts,
-            orders
-          };
-        } catch (err) {
-          return createInitialState();
+    function saveUserToStorage(userObj) {
+      try {
+        if (userObj) {
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({
+            displayName: userObj.displayName,
+            isAdmin: Boolean(userObj.isAdmin)
+          }));
+        } else {
+          localStorage.removeItem(USER_STORAGE_KEY);
         }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const el = document.getElementById("toastBanner");
+      el.textContent = message;
+      el.className = `fixed top-20 right-4 z-50 px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-xl ${
+        type === "error" ? "bg-rose-600" : type === "info" ? "bg-slate-800 border border-cyan-500/40 text-cyan-100" : "bg-emerald-600"
+      }`;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2600);
+    }
+
+    function copyToClipboard(text, message) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(message || "কপি হয়েছে!", "success");
+      } catch (err) {
+        showToast("কপি করা যায়নি।", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openGoogleLoginModal() {
+      const modal = document.getElementById("googleLoginModal");
+      document.getElementById("googleEmailInput").value = "";
+      document.getElementById("googleNameInput").value = currentUser?.displayName || "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGoogleLoginModal() {
+      const modal = document.getElementById("googleLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function quickFillMemberLogin() {
+      document.getElementById("googleEmailInput").value = "player.member@gmail.com";
+      if (!document.getElementById("googleNameInput").value.trim()) {
+        document.getElementById("googleNameInput").value = "Rakib Hasan";
+      }
+    }
+
+    function handleGoogleLoginSubmit(e) {
+      e.preventDefault();
+      const emailRaw = document.getElementById("googleEmailInput").value.trim().toLowerCase();
+      const nameRaw = document.getElementById("googleNameInput").value.trim();
+
+      if (!emailRaw || !nameRaw) {
+        showToast("Google ইমেইল এবং প্রোফাইল নাম লিখুন।", "error");
+        return;
       }
 
-      function saveState(nextState) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
-        } catch (err) {
-          showToast('Storage limit reached — could not save changes');
-        }
+      const adminFlag = isAdminEmail(emailRaw);
+      const userObj = {
+        displayName: nameRaw,
+        isAdmin: adminFlag
+      };
+
+      currentUser = userObj;
+      saveUserToStorage(userObj);
+      closeGoogleLoginModal();
+      renderAll();
+      showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল হয়েছে!" : "Member হিসেবে Google লগইন সফল হয়েছে!", "success");
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveUserToStorage(null);
+      renderAll();
+      showToast("আপনি এখন Guest মোডে আছেন।", "info");
+    }
+
+    function openProfileModal() {
+      if (!currentUser) {
+        openGoogleLoginModal();
+        return;
+      }
+      document.getElementById("modalAccountRole").textContent = currentUser.isAdmin ? "Admin" : "Member";
+      document.getElementById("editProfileNameInput").value = currentUser.displayName;
+      const modal = document.getElementById("profileEditModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById("profileEditModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleSaveProfileName(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const updatedName = document.getElementById("editProfileNameInput").value.trim();
+      if (!updatedName) return;
+
+      currentUser.displayName = updatedName;
+      saveUserToStorage(currentUser);
+      closeProfileModal();
+      renderAll();
+      showToast("প্রোফাইল নাম সেভ হয়েছে!", "success");
+    }
+
+    function toggleFolder(folderId) {
+      const target = FOLDERS.find((f) => f.id === folderId);
+      if (target) {
+        target.open = !target.open;
+        renderFolders();
+      }
+    }
+
+    function setAllFoldersState(isOpen) {
+      FOLDERS.forEach((f) => {
+        f.open = isOpen;
+      });
+      renderFolders();
+    }
+
+    function selectPackage(folderId, pkgIndex) {
+      const folder = FOLDERS.find((f) => f.id === folderId);
+      if (!folder) return;
+      const pkg = folder.packages[pkgIndex];
+      if (!pkg) return;
+
+      selectedPackage = {
+        folderId: folder.id,
+        folderTitle: folder.title,
+        name: pkg.name,
+        price: pkg.price,
+        inputMode: pkg.inputMode || folder.inputMode
+      };
+
+      renderFolders();
+      renderOrderForm();
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("formValidationError");
+      errEl.classList.add("hidden");
+
+      if (!currentUser) {
+        openGoogleLoginModal();
+        showToast("Guest অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না। Google Login করুন।", "error");
+        return;
       }
 
-      let state = loadState();
-      let signupMode = false;
-      let currentCheckoutPackage = null;
-      let uploadedScreenshotDataUrl = '';
-      let uploadedAvatarDataUrl = '';
-      let toastTimeout = null;
+      const senderBkash = document.getElementById("senderBkashInput").value.trim();
+      const trxId = document.getElementById("trxIdField").value.trim().toUpperCase();
 
-      function showToast(msg) {
-        const toast = document.getElementById('toast-banner');
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.remove('hidden');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 2500);
-      }
-
-      function copyToClipboard(text, message) {
-        const value = String(text ?? '').trim();
-        if (!value) {
-          showToast('Nothing to copy');
+      const details = {};
+      if (selectedPackage.inputMode === "player_uid") {
+        details.playerUid = (document.getElementById("input_playerUid")?.value || "").trim();
+        if (!details.playerUid) {
+          errEl.textContent = "দয়া করে Player UID লিখুন।";
+          errEl.classList.remove("hidden");
           return;
         }
-        try {
-          const input = document.createElement('textarea');
-          input.value = value;
-          input.setAttribute('readonly', '');
-          input.style.position = 'fixed';
-          input.style.top = '-9999px';
-          input.style.left = '-9999px';
-          document.body.appendChild(input);
-          input.focus();
-          input.select();
-          input.setSelectionRange(0, input.value.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(input);
-          showToast(ok ? (message || `Copied: ${value}`) : 'Copy failed');
-        } catch (e) {
-          showToast('Copy failed');
+      } else if (selectedPackage.inputMode === "like_uid") {
+        details.likePlayerId = (document.getElementById("input_likePlayerId")?.value || "").trim();
+        if (!details.likePlayerId) {
+          errEl.textContent = "দয়া করে Like Player ID লিখুন।";
+          errEl.classList.remove("hidden");
+          return;
+        }
+      } else if (selectedPackage.inputMode === "guild_only") {
+        details.guildId = (document.getElementById("input_guildId")?.value || "").trim();
+        if (!details.guildId) {
+          errEl.textContent = "দয়া করে GUILD ID লিখুন।";
+          errEl.classList.remove("hidden");
+          return;
+        }
+      } else if (selectedPackage.inputMode === "guild_admin_botname") {
+        details.guildId = (document.getElementById("input_guildId")?.value || "").trim();
+        details.adminUid = (document.getElementById("input_adminUid")?.value || "").trim();
+        details.botName = (document.getElementById("input_botName")?.value || "").trim();
+        if (!details.guildId || !details.adminUid || !details.botName) {
+          errEl.textContent = "এই বট প্যাকেজের জন্য GUILD ID, ADMIN UID এবং BOT NAME সবগুলো লিখুন।";
+          errEl.classList.remove("hidden");
+          return;
         }
       }
 
-      function getCurrentUser() {
-        if (!state.activeAccountKey) return null;
-        return state.accounts[state.activeAccountKey] || null;
+      if (!senderBkash || !trxId) {
+        errEl.textContent = "দয়া করে আপনার bKash নম্বর এবং Transaction ID (TrxID) লিখুন।";
+        errEl.classList.remove("hidden");
+        return;
       }
 
-      function signInOrRegister({ displayName, email, provider }) {
-        const cleanEmail = normalizeEmail(email);
-        if (!cleanEmail) return null;
-        const key = `email:${cleanEmail}`;
-        const existing = state.accounts[key];
-        const defaultName = isOwnerEmail(cleanEmail) ? 'Editz Fahim' : 'FF Gamer';
-        const finalName = String(displayName || '').trim() || (existing && existing.displayName) || defaultName;
-        const pin = existing && /^\d{6}$/.test(String(existing.supportPin))
-          ? String(existing.supportPin)
-          : generatePermanentSixDigitPin();
+      const newOrder = {
+        id: "ORD-" + Date.now().toString(36).toUpperCase(),
+        memberName: currentUser.displayName,
+        folderTitle: selectedPackage.folderTitle,
+        packageName: selectedPackage.name,
+        price: selectedPackage.price,
+        inputMode: selectedPackage.inputMode,
+        details,
+        senderBkash,
+        trxId,
+        status: "Pending",
+        createdAt: new Date().toLocaleString("en-BD", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      };
 
-        state.accounts[key] = {
-          key,
-          displayName: finalName,
-          email: cleanEmail,
-          provider: provider || (existing && existing.provider) || 'email',
-          supportPin: pin,
-          avatarDataUrl: existing && existing.avatarDataUrl ? existing.avatarDataUrl : ''
-        };
-        state.activeAccountKey = key;
-        state.activeTab = 'home';
-        saveState(state);
-        return state.accounts[key];
-      }
+      orders.unshift(newOrder);
+      saveOrdersToStorage();
 
-      function getVisibleOrdersForUser(user) {
-        if (!user) return [];
-        if (isOwnerEmail(user.email)) {
-          return state.orders;
-        }
-        return state.orders.filter((o) => o.userKey === user.key);
-      }
+      document.getElementById("orderSubmitForm").reset();
+      renderOrderForm();
+      renderLiveOrders();
+      showToast("অর্ডার সফলভাবে Live Orders তালিকায় যুক্ত হয়েছে (Pending)!", "success");
+    }
 
-      function getCategoryIconSvg(category) {
-        switch (category) {
-          case 'UID Diamonds':
-            return `
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 7.5-8 10.5-8-10.5L12 3z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5h16" />
-              </svg>
-            `;
-          case 'Memberships':
-            return `
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 2v4M16 2v4M3 10h18" />
-              </svg>
-            `;
-          case 'Likes':
-            return `
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3" />
-              </svg>
-            `;
-          case 'Guild Bots':
-          default:
-            return `
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <rect x="4" y="7" width="16" height="12" rx="3" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M9 12h.01M15 12h.01M9 16h6" />
-              </svg>
-            `;
-        }
-      }
-
-      function getCategoryBadgeClasses(category) {
-        switch (category) {
-          case 'UID Diamonds':
-            return 'from-[#0b63f6] to-sky-500';
-          case 'Memberships':
-            return 'from-indigo-600 to-purple-600';
-          case 'Likes':
-            return 'from-rose-600 to-pink-500';
-          case 'Guild Bots':
-          default:
-            return 'from-emerald-600 to-teal-600';
-        }
-      }
-
-      function renderHeader() {
-        const user = getCurrentUser();
-        const ordersCountEl = document.getElementById('top-orders-count');
-        const userLabel = document.getElementById('top-user-label');
-        const avatarWrap = document.getElementById('top-user-avatar-wrap');
-
-        const visibleCount = user ? getVisibleOrdersForUser(user).length : 0;
-        if (ordersCountEl) {
-          ordersCountEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'Order' : 'Orders'}`;
-        }
-
-        if (!user) {
-          if (userLabel) userLabel.textContent = 'Sign In';
-          if (avatarWrap) {
-            avatarWrap.innerHTML = `
-              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            `;
-          }
+    function setStatusFilter(filter) {
+      statusFilter = filter;
+      ["ALL", "Pending", "Complete"].forEach((mode) => {
+        const btn = document.getElementById("btnFilter-" + mode);
+        if (!btn) return;
+        if (mode === filter) {
+          btn.className = "px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold cursor-pointer";
         } else {
-          const init = initialsOf(user.displayName);
-          if (userLabel) userLabel.textContent = user.displayName;
-          if (avatarWrap) {
-            if (user.avatarDataUrl) {
-              avatarWrap.innerHTML = `<img src="${escapeHtml(user.avatarDataUrl)}" alt="${escapeHtml(user.displayName)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHtml(init)}';" />`;
-            } else {
-              avatarWrap.textContent = init;
-            }
-          }
+          btn.className = "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold cursor-pointer";
         }
+      });
+      renderLiveOrders();
+    }
+
+    function changeOrderStatus(orderId, targetStatus) {
+      if (!currentUser?.isAdmin) {
+        showToast("শুধুমাত্র Admin অর্ডারের স্ট্যাটাস পরিবর্তন করতে পারবেন।", "error");
+        return;
       }
+      const idx = orders.findIndex((o) => o.id === orderId);
+      if (idx === -1) return;
+      orders[idx].status = targetStatus;
+      saveOrdersToStorage();
+      renderLiveOrders();
+      showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে।`, "success");
+    }
 
-      function renderAuthScreen() {
-        const heading = document.getElementById('auth-heading');
-        const subheading = document.getElementById('auth-subheading');
-        const divider = document.getElementById('auth-divider-text');
-        const nameField = document.getElementById('signup-name-field');
-        const submitBtn = document.getElementById('auth-submit-btn');
-        const prompt = document.getElementById('auth-mode-prompt');
-        const toggleBtn = document.getElementById('toggle-auth-mode-btn');
+    function copyFullOrderText(orderId) {
+      if (!currentUser?.isAdmin) return;
+      const ord = orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      const d = ord.details || {};
+      const lines = [
+        "FAHIM GAME SHOP - ORDER DETAILS",
+        `Order ID: ${ord.id}`,
+        `Member Name: ${ord.memberName}`,
+        `Folder: ${ord.folderTitle}`,
+        `Package: ${ord.packageName} — ${ord.price} TK`,
+        d.playerUid ? `Player UID: ${d.playerUid}` : "",
+        d.likePlayerId ? `Like Player ID: ${d.likePlayerId}` : "",
+        d.guildId ? `GUILD ID: ${d.guildId}` : "",
+        d.adminUid ? `ADMIN UID: ${d.adminUid}` : "",
+        d.botName ? `BOT NAME: ${d.botName}` : "",
+        `bKash Personal: ${BKASH_NUMBER}`,
+        `Sender bKash: ${ord.senderBkash}`,
+        `TrxID: ${ord.trxId}`,
+        `Status: ${ord.status}`
+      ].filter(Boolean);
+      copyToClipboard(lines.join("\n"), "সম্পূর্ণ অর্ডার তথ্য কপি হয়েছে!");
+    }
 
-        if (signupMode) {
-          if (heading) heading.textContent = 'Create an account';
-          if (subheading) subheading.textContent = 'Join Fahim Game Shop (Editz Fahim)';
-          if (divider) divider.textContent = 'or create with account';
-          if (nameField) nameField.classList.remove('hidden');
-          if (submitBtn) submitBtn.textContent = 'Sign Up';
-          if (prompt) prompt.textContent = 'Already have an account?';
-          if (toggleBtn) toggleBtn.textContent = 'Sign In';
-        } else {
-          if (heading) heading.textContent = 'Welcome back';
-          if (subheading) subheading.textContent = 'Sign in to Fahim Game Shop (Editz Fahim)';
-          if (divider) divider.textContent = 'or continue with account';
-          if (nameField) nameField.classList.add('hidden');
-          if (submitBtn) submitBtn.textContent = 'Sign In';
-          if (prompt) prompt.textContent = "Don't have an account?";
-          if (toggleBtn) toggleBtn.textContent = 'Sign Up';
-        }
+    function renderHeader() {
+      const badge = document.getElementById("headerRoleBadge");
+      const loginBtn = document.getElementById("googleLoginBtn");
+      const userBox = document.getElementById("loggedInUserBox");
+
+      if (!currentUser) {
+        badge.textContent = "Guest";
+        badge.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700";
+        loginBtn.classList.remove("hidden");
+        userBox.classList.add("hidden");
+        userBox.classList.remove("flex");
+      } else {
+        badge.textContent = currentUser.isAdmin ? "Admin" : "Member";
+        badge.className = currentUser.isAdmin
+          ? "px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950"
+          : "px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
+
+        loginBtn.classList.add("hidden");
+        userBox.classList.remove("hidden");
+        userBox.classList.add("flex");
+
+        const roleTag = document.getElementById("userRoleTag");
+        roleTag.textContent = currentUser.isAdmin ? "ADMIN" : "MEMBER";
+        roleTag.className = currentUser.isAdmin
+          ? "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40"
+          : "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
+
+        document.getElementById("userDisplayNameText").textContent = currentUser.displayName;
       }
+    }
 
-      function renderCategoryPills() {
-        const strip = document.getElementById('category-filter-pills');
-        if (!strip) return;
+    function renderFolders() {
+      const container = document.getElementById("foldersList");
+      container.innerHTML = FOLDERS.map((folder) => {
+        const cards = folder.packages
+          .map((pkg, idx) => {
+            const isSelected =
+              selectedPackage.folderId === folder.id && selectedPackage.name === pkg.name;
+            return `
+              <button
+                type="button"
+                onclick="selectPackage('${folder.id}', ${idx})"
+                class="pkg-card text-left p-3.5 rounded-xl bg-slate-950/90 border ${
+                  isSelected ? "pkg-selected" : "border-slate-800"
+                } flex flex-col justify-between gap-1.5 cursor-pointer"
+              >
+                <span class="text-xs sm:text-sm font-bold text-white leading-snug">${escapeHtml(pkg.name)}</span>
+                <span class="text-sm font-black text-cyan-400">${pkg.price.toLocaleString()} TK</span>
+              </button>
+            `;
+          })
+          .join("");
 
-        strip.innerHTML = FILTER_CATEGORIES.map((cat) => {
-          const active = state.selectedCategory === cat;
-          const count = cat === 'All' ? PACKAGES.length : PACKAGES.filter((p) => p.category === cat).length;
-          return `
-            <button
-              type="button"
-              data-category-pill="${escapeHtml(cat)}"
-              class="category-pill-btn min-h-[38px] px-3.5 py-1.5 rounded-full text-[13px] font-extrabold shrink-0 transition border ${
-                active
-                  ? 'bg-[#0b63f6] text-white border-[#0b63f6] shadow-2xs'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:text-[#0b63f6]'
-              }"
-            >
-              ${escapeHtml(cat)} (${count})
-            </button>
-          `;
-        }).join('');
-
-        strip.querySelectorAll('.category-pill-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const cat = btn.getAttribute('data-category-pill') || 'All';
-            state.selectedCategory = cat;
-            saveState(state);
-            renderHome();
-          });
-        });
-      }
-
-      function renderPackages() {
-        const grid = document.getElementById('packages-grid');
-        const heading = document.getElementById('active-packages-heading');
-        const countLabel = document.getElementById('packages-count-label');
-        if (!grid) return;
-
-        const list = state.selectedCategory === 'All'
-          ? PACKAGES
-          : PACKAGES.filter((p) => p.category === state.selectedCategory);
-
-        if (heading) {
-          heading.textContent = state.selectedCategory === 'All'
-            ? 'All Packages (Low → High BDT)'
-            : `${state.selectedCategory} (Low → High BDT)`;
-        }
-        if (countLabel) {
-          countLabel.textContent = `${list.length} ${list.length === 1 ? 'package' : 'packages'}`;
-        }
-
-        grid.innerHTML = list.map((pkg) => `
-          <article class="rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 p-4 shadow-2xs flex items-center justify-between gap-3 transition">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${getCategoryBadgeClasses(pkg.category)} text-white flex items-center justify-center shrink-0">
-                ${getCategoryIconSvg(pkg.category)}
-              </div>
-              <div class="min-w-0">
-                <span class="block text-[11.5px] font-bold text-[#0b63f6] truncate">${escapeHtml(pkg.category)}</span>
-                <h3 class="text-[15px] font-extrabold text-slate-900 leading-snug truncate">${escapeHtml(pkg.name)}</h3>
-                <p class="text-[15.5px] font-extrabold text-slate-900 mt-0.5">${escapeHtml(formatBDT(pkg.price))}</p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              data-order-pkg-id="${escapeHtml(pkg.id)}"
-              class="order-pkg-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[13px] font-extrabold shrink-0 transition"
-            >
-              Order
-            </button>
-          </article>
-        `).join('');
-
-        grid.querySelectorAll('.order-pkg-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const pkgId = btn.getAttribute('data-order-pkg-id');
-            const pkg = PACKAGES.find((item) => item.id === pkgId);
-            if (pkg) openCheckout(pkg);
-          });
-        });
-      }
-
-      function renderAvatarCircle(name, avatarDataUrl, sizeClass = 'w-9 h-9 text-[12px]') {
-        const safeName = escapeHtml(name || 'Gamer');
-        const init = escapeHtml(initialsOf(name || 'Gamer'));
-        if (avatarDataUrl) {
-          return `
-            <span class="relative inline-flex ${sizeClass} rounded-full overflow-hidden border border-slate-200 bg-[#0b63f6] shrink-0">
-              <img
-                src="${escapeHtml(avatarDataUrl)}"
-                alt="${safeName}"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden w-full h-full items-center justify-center font-extrabold text-white bg-[#0b63f6]">${init}</span>
-            </span>
-          `;
-        }
         return `
-          <span class="inline-flex ${sizeClass} rounded-full items-center justify-center font-extrabold text-white bg-[#0b63f6] shrink-0">
-            ${init}
-          </span>
-        `;
-      }
-
-      function renderLiveRecentOrders() {
-        const container = document.getElementById('live-recent-orders-list');
-        if (!container) return;
-
-        const recentOrders = state.orders.slice(0, 5);
-        if (!recentOrders.length) {
-          container.innerHTML = `
-            <div class="rounded-2xl bg-white border border-slate-200 p-4 text-center text-[13.5px] text-slate-500">
-              No recent orders yet.
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = recentOrders.map((ord) => {
-          const isDone = ord.status === 'Done';
-          const badgeCls = isDone
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-            : 'bg-amber-100 text-amber-800 border-amber-200';
-          const customer = ord.customerName || 'Gamer';
-
-          return `
-            <div class="rounded-2xl bg-white border border-slate-200/90 px-3.5 py-3 shadow-2xs flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                ${renderAvatarCircle(customer, ord.customerAvatar, 'w-9 h-9 text-[12px]')}
-                <div class="min-w-0">
-                  <p class="text-[14px] font-extrabold text-slate-900 truncate">
-                    ${escapeHtml(customer)} <span class="font-semibold text-slate-500">• ${escapeHtml(ord.packageName)}</span>
-                  </p>
-                  <p class="text-[12px] font-semibold text-slate-500 truncate">
-                    ${escapeHtml(ord.category)} • ${escapeHtml(formatBDT(ord.price))} • ${escapeHtml(ord.createdAt || '')}
-                  </p>
-                </div>
-              </div>
-
-              <span class="px-2.5 py-1 rounded-full text-[11.5px] font-extrabold border shrink-0 ${badgeCls}">
-                ${escapeHtml(ord.status)}
-              </span>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function renderHome() {
-        renderCategoryPills();
-        renderPackages();
-        renderLiveRecentOrders();
-      }
-
-      function buildFullOrderText(order) {
-        const lines = [
-          `Order ID: ${order.id}`,
-          `Status: ${order.status}`,
-          `Account Name: ${order.customerName || 'Gamer'}`,
-          `Support PIN: ${order.customerPin || 'N/A'}`,
-          `Category: ${order.category}`,
-          `Package: ${order.packageName}`,
-          `Price: ${formatBDT(order.price)}`
-        ];
-        if (order.gameUid) lines.push(`Game UID: ${order.gameUid}`);
-        if (order.guildId) lines.push(`Guild ID: ${order.guildId}`);
-        if (order.adminUid) lines.push(`Admin UID: ${order.adminUid}`);
-        if (order.botName) lines.push(`Bot Name: ${order.botName}`);
-        lines.push(`bKash Personal: ${order.paymentNumber || BKASH_NUMBER}`);
-        lines.push(`TrxID: ${order.trxId || 'N/A'}`);
-        if (order.createdAt) lines.push(`Time: ${order.createdAt}`);
-        return lines.join('\n');
-      }
-
-      function renderOrders() {
-        const user = getCurrentUser();
-        const container = document.getElementById('orders-list-container');
-        const subtitle = document.getElementById('orders-subtitle');
-        if (!user || !container) return;
-
-        const ownerView = isOwnerEmail(user.email);
-        const visibleOrders = getVisibleOrdersForUser(user);
-
-        if (subtitle) {
-          subtitle.textContent = ownerView
-            ? `${visibleOrders.length} total order${visibleOrders.length === 1 ? '' : 's'} — full details, copy & status controls`
-            : `${visibleOrders.length} order${visibleOrders.length === 1 ? '' : 's'} — live status & profile view`;
-        }
-
-        if (!visibleOrders.length) {
-          container.innerHTML = `
-            <div class="rounded-3xl bg-white border border-slate-200/90 p-6 text-center space-y-2 shadow-2xs">
-              <p class="text-[16px] font-extrabold text-slate-900">No Orders Found</p>
-              <p class="text-[13.5px] text-slate-500">Place an order from Home using bKash Personal (${escapeHtml(BKASH_NUMBER)}).</p>
-              <button
-                type="button"
-                id="orders-empty-home-btn"
-                class="mt-2 min-h-[42px] px-4 py-2 rounded-2xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[13.5px] font-extrabold transition"
-              >
-                Browse Packages
-              </button>
-            </div>
-          `;
-          document.getElementById('orders-empty-home-btn')?.addEventListener('click', () => setActiveTab('home'));
-          return;
-        }
-
-        container.innerHTML = visibleOrders.map((ord) => {
-          const isDone = ord.status === 'Done';
-          const statusCls = isDone
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-            : 'bg-amber-100 text-amber-800 border-amber-200';
-          const name = ord.customerName || (ord.userKey === user.key ? user.displayName : 'Gamer');
-          const avatar = ord.customerAvatar || (ord.userKey === user.key ? user.avatarDataUrl : '');
-
-          // Member view: own orders with live Pending/Done status, package & price summary, account name, and profile picture
-          if (!ownerView) {
-            return `
-              <article class="rounded-3xl bg-white border border-slate-200/90 p-4 shadow-2xs space-y-3">
-                <div class="flex items-center justify-between gap-2.5">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    ${renderAvatarCircle(name, avatar, 'w-10 h-10 text-[12.5px]')}
-                    <div class="min-w-0">
-                      <p class="text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(name)}</p>
-                      <p class="text-[12px] font-semibold text-slate-500">${escapeHtml(ord.id)} • ${escapeHtml(ord.createdAt || '')}</p>
-                    </div>
-                  </div>
-                  <span class="px-3 py-1 rounded-full text-[12px] font-extrabold border shrink-0 ${statusCls}">
-                    ${escapeHtml(ord.status)}
-                  </span>
-                </div>
-
-                <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
-                  <div class="min-w-0">
-                    <p class="text-[12px] font-bold text-[#0b63f6] truncate">${escapeHtml(ord.category)}</p>
-                    <p class="text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(ord.packageName)}</p>
-                  </div>
-                  <span class="text-[15.5px] font-extrabold text-slate-900 shrink-0">${escapeHtml(formatBDT(ord.price))}</span>
-                </div>
-              </article>
-            `;
-          }
-
-          // Owner view: full order & reset details, individual Copy + Copy All Details, screenshot modal, Pending/Done toggle
-          const detailFields = [];
-          if (ord.gameUid) detailFields.push({ label: 'Game UID', value: ord.gameUid, msg: `Copied Game UID: ${ord.gameUid}` });
-          if (ord.guildId) detailFields.push({ label: 'Guild ID', value: ord.guildId, msg: `Copied Guild ID: ${ord.guildId}` });
-          if (ord.adminUid) detailFields.push({ label: 'Admin UID', value: ord.adminUid, msg: `Copied Admin UID: ${ord.adminUid}` });
-          if (ord.botName) detailFields.push({ label: 'Bot Name', value: ord.botName, msg: `Copied Bot Name: ${ord.botName}` });
-
-          const fieldsHtml = detailFields.map((f) => `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200">
-              <div class="min-w-0">
-                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">${escapeHtml(f.label)}</span>
-                <span class="text-[14px] font-extrabold text-slate-900 break-all">${escapeHtml(f.value)}</span>
-              </div>
-              <button
-                type="button"
-                data-copy-text="${escapeHtml(f.value)}"
-                data-copy-msg="${escapeHtml(f.msg)}"
-                class="owner-copy-btn min-h-[34px] px-3 py-1 rounded-lg bg-[#f4f7fb] hover:bg-blue-50 text-slate-800 hover:text-[#0b63f6] border border-slate-200 text-[12px] font-extrabold shrink-0 transition"
-              >
-                Copy
-              </button>
-            </div>
-          `).join('');
-
-          const shotButtonHtml = ord.screenshotDataUrl
-            ? `
-              <button
-                type="button"
-                data-shot-src="${escapeHtml(ord.screenshotDataUrl)}"
-                class="owner-shot-btn min-h-[36px] px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0b63f6] border border-blue-200 text-[12.5px] font-extrabold transition"
-              >
-                View Screenshot
-              </button>
-            `
-            : '';
-
-          return `
-            <article class="rounded-3xl bg-white border border-slate-200/90 p-4 shadow-2xs space-y-3">
-              <div class="flex items-start justify-between gap-2.5">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  ${renderAvatarCircle(name, avatar, 'w-10 h-10 text-[12.5px]')}
-                  <div class="min-w-0">
-                    <p class="text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(name)}</p>
-                    <p class="text-[12px] font-semibold text-slate-500">
-                      ${escapeHtml(ord.id)} • PIN: <span class="font-extrabold text-slate-800">${escapeHtml(ord.customerPin || 'N/A')}</span>
-                    </p>
-                  </div>
-                </div>
-                <span class="px-3 py-1 rounded-full text-[12px] font-extrabold border shrink-0 ${statusCls}">
-                  ${escapeHtml(ord.status)}
+          <div class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+            <button
+              type="button"
+              onclick="toggleFolder('${folder.id}')"
+              class="w-full px-4 sm:px-5 py-4 bg-slate-900/90 hover:bg-slate-900 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-lg">
+                  ${folder.icon}
                 </span>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                <div class="min-w-0">
-                  <p class="text-[12px] font-bold text-[#0b63f6] truncate">${escapeHtml(ord.category)}</p>
-                  <p class="text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(ord.packageName)}</p>
-                </div>
-                <span class="text-[15.5px] font-extrabold text-slate-900 shrink-0">${escapeHtml(formatBDT(ord.price))}</span>
-              </div>
-
-              <div class="rounded-2xl bg-[#f4f7fb] border border-slate-200/90 p-3 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[12px] font-extrabold text-slate-700 uppercase tracking-wide">Order &amp; Reset Details</span>
-                  <button
-                    type="button"
-                    data-copy-all-id="${escapeHtml(ord.id)}"
-                    class="owner-copy-all-btn min-h-[34px] px-3 py-1 rounded-xl bg-[#0b63f6] hover:bg-blue-700 text-white text-[12px] font-extrabold transition"
-                  >
-                    Copy All Details
-                  </button>
-                </div>
-
-                ${fieldsHtml}
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200">
-                    <div class="min-w-0">
-                      <span class="block text-[11px] font-bold text-slate-500 uppercase">TrxID</span>
-                      <span class="text-[13.5px] font-extrabold text-slate-900 break-all">${escapeHtml(ord.trxId || 'N/A')}</span>
-                    </div>
-                    <button
-                      type="button"
-                      data-copy-text="${escapeHtml(ord.trxId || '')}"
-                      data-copy-msg="Copied TrxID: ${escapeHtml(ord.trxId || '')}"
-                      class="owner-copy-btn min-h-[32px] px-2.5 py-1 rounded-lg bg-[#f4f7fb] hover:bg-blue-50 text-slate-800 hover:text-[#0b63f6] border border-slate-200 text-[11.5px] font-extrabold shrink-0 transition"
-                    >
-                      Copy
-                    </button>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-base sm:text-lg font-black text-white">${escapeHtml(folder.title)}</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-cyan-300 border border-slate-700">
+                      ${folder.packages.length}
+                    </span>
                   </div>
-
-                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200">
-                    <div class="min-w-0">
-                      <span class="block text-[11px] font-bold text-slate-500 uppercase">Support PIN</span>
-                      <span class="text-[13.5px] font-extrabold text-slate-900">${escapeHtml(ord.customerPin || 'N/A')}</span>
-                    </div>
-                    <button
-                      type="button"
-                      data-copy-text="${escapeHtml(ord.customerPin || '')}"
-                      data-copy-msg="Copied Support PIN: ${escapeHtml(ord.customerPin || '')}"
-                      class="owner-copy-btn min-h-[32px] px-2.5 py-1 rounded-lg bg-[#f4f7fb] hover:bg-blue-50 text-slate-800 hover:text-[#0b63f6] border border-slate-200 text-[11.5px] font-extrabold shrink-0 transition"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                </div>
-
-                <div class="flex items-center justify-between gap-2 flex-wrap pt-1 text-[12px] text-slate-600">
-                  <span>bKash: <strong class="text-slate-900">${escapeHtml(ord.paymentNumber || BKASH_NUMBER)}</strong> • ${escapeHtml(ord.createdAt || '')}</span>
-                  ${shotButtonHtml}
+                  <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(folder.subtitle)}</p>
                 </div>
               </div>
-
-              <div class="flex items-center justify-between gap-2 pt-0.5">
-                <span class="text-[12px] font-semibold text-slate-500">Status</span>
-                <button
-                  type="button"
-                  data-toggle-order-id="${escapeHtml(ord.id)}"
-                  class="owner-toggle-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-[12.5px] font-extrabold transition ${
-                    isDone
-                      ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  }"
-                >
-                  Mark as ${isDone ? 'Pending' : 'Done'}
-                </button>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        container.querySelectorAll('.owner-copy-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            copyToClipboard(btn.getAttribute('data-copy-text') || '', btn.getAttribute('data-copy-msg') || '');
-          });
-        });
-
-        container.querySelectorAll('.owner-copy-all-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-copy-all-id');
-            const order = state.orders.find((o) => o.id === id);
-            if (order) {
-              copyToClipboard(buildFullOrderText(order), `Copied all details for ${order.id}`);
-            }
-          });
-        });
-
-        container.querySelectorAll('.owner-shot-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const src = btn.getAttribute('data-shot-src') || '';
-            if (src) openScreenshot(src);
-          });
-        });
-
-        container.querySelectorAll('.owner-toggle-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-toggle-order-id');
-            const order = state.orders.find((o) => o.id === id);
-            if (!order) return;
-            order.status = order.status === 'Done' ? 'Pending' : 'Done';
-            saveState(state);
-            showToast(`${order.id} → ${order.status}`);
-            renderApp();
-          });
-        });
-      }
-
-      function renderProfile() {
-        const user = getCurrentUser();
-        if (!user) return;
-
-        const nameHeading = document.getElementById('profile-display-name');
-        const avatarBox = document.getElementById('profile-avatar-box');
-        const ordersStat = document.getElementById('profile-total-orders');
-        const spentStat = document.getElementById('profile-total-spent');
-        const pinDisplay = document.getElementById('profile-support-pin');
-        const nameInput = document.getElementById('profile-name-input');
-
-        const userOrders = state.orders.filter((o) => o.userKey === user.key);
-        const totalSpent = userOrders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
-
-        if (nameHeading) nameHeading.textContent = user.displayName;
-        if (avatarBox) {
-          const init = initialsOf(user.displayName);
-          if (user.avatarDataUrl) {
-            avatarBox.innerHTML = `<img src="${escapeHtml(user.avatarDataUrl)}" alt="${escapeHtml(user.displayName)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHtml(init)}';" />`;
-          } else {
-            avatarBox.textContent = init;
-          }
-        }
-        if (ordersStat) ordersStat.textContent = `${userOrders.length} ${userOrders.length === 1 ? 'Order' : 'Orders'}`;
-        if (spentStat) spentStat.textContent = `Spent: ${formatBDT(totalSpent)}`;
-        if (pinDisplay) pinDisplay.textContent = String(user.supportPin || '000000');
-        if (nameInput && document.activeElement !== nameInput) {
-          nameInput.value = user.displayName;
-        }
-      }
-
-      function setActiveTab(tab) {
-        const user = getCurrentUser();
-        if (!user) return;
-        const nextTab = ['home', 'orders', 'profile'].includes(tab) ? tab : 'home';
-        state.activeTab = nextTab;
-        saveState(state);
-
-        document.getElementById('tab-home')?.classList.toggle('hidden', nextTab !== 'home');
-        document.getElementById('tab-orders')?.classList.toggle('hidden', nextTab !== 'orders');
-        document.getElementById('tab-profile')?.classList.toggle('hidden', nextTab !== 'profile');
-
-        document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-nav-tab') === nextTab;
-          btn.className = active
-            ? 'bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[12.5px] font-bold text-[#0b63f6] bg-blue-50/80 transition'
-            : 'bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[12.5px] font-semibold text-slate-600 hover:bg-[#f4f7fb] transition';
-        });
-
-        if (nextTab === 'home') renderHome();
-        if (nextTab === 'orders') renderOrders();
-        if (nextTab === 'profile') renderProfile();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function renderApp() {
-        const user = getCurrentUser();
-        const authSection = document.getElementById('auth-view');
-        const shellSection = document.getElementById('storefront-shell');
-        const bottomNav = document.getElementById('bottom-nav');
-
-        renderHeader();
-        renderAuthScreen();
-
-        if (!user) {
-          authSection?.classList.remove('hidden');
-          shellSection?.classList.add('hidden');
-          bottomNav?.classList.add('hidden');
-          return;
-        }
-
-        authSection?.classList.add('hidden');
-        shellSection?.classList.remove('hidden');
-        bottomNav?.classList.remove('hidden');
-
-        setActiveTab(state.activeTab || 'home');
-      }
-
-      function openGoogleModal() {
-        document.getElementById('google-chooser-modal')?.classList.remove('hidden');
-      }
-
-      function closeGoogleModal() {
-        document.getElementById('google-chooser-modal')?.classList.add('hidden');
-      }
-
-      function renderCheckoutFields(pkg) {
-        if (pkg.category === 'UID Diamonds' || pkg.category === 'Memberships' || pkg.category === 'Likes') {
-          return `
-            <div class="space-y-1.5">
-              <label for="input-game-uid" class="block text-[14px] font-bold text-slate-800">
-                Game UID <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="input-game-uid"
-                type="text"
-                required
-                placeholder="Enter Free Fire Game UID"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-          `;
-        }
-
-        if (pkg.id === 'b-glory') {
-          return `
-            <div class="space-y-1.5">
-              <label for="input-guild-id" class="block text-[14px] font-bold text-slate-800">
-                Guild ID <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="input-guild-id"
-                type="text"
-                required
-                placeholder="Enter Guild ID"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-          `;
-        }
-
-        // Normal Bot, Voice Bot, Guild Max Plus -> Guild ID, Admin UID, and Bot Name
-        return `
-          <div class="space-y-3">
-            <div class="space-y-1.5">
-              <label for="input-guild-id" class="block text-[14px] font-bold text-slate-800">
-                Guild ID <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="input-guild-id"
-                type="text"
-                required
-                placeholder="Enter Guild ID"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="input-admin-uid" class="block text-[14px] font-bold text-slate-800">
-                Admin UID <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="input-admin-uid"
-                type="text"
-                required
-                placeholder="Enter Admin UID"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="input-bot-name" class="block text-[14px] font-bold text-slate-800">
-                Bot Name <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="input-bot-name"
-                type="text"
-                required
-                placeholder="Enter Bot Name"
-                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl bg-[#f4f7fb] focus:bg-white border border-slate-200 focus:border-[#0b63f6] focus:outline-none text-[15px] text-slate-900"
-              />
+              <i class="fa-solid ${folder.open ? "fa-chevron-up" : "fa-chevron-down"} text-slate-400 text-sm"></i>
+            </button>
+            <div class="${folder.open ? "grid" : "hidden"} grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 p-4 sm:p-5 border-t border-slate-800/80">
+              ${cards}
             </div>
           </div>
         `;
+      }).join("");
+    }
+
+    function renderOrderForm() {
+      const guestLock = document.getElementById("guestOrderLock");
+      const guestStrip = document.getElementById("guestWarningStrip");
+      const form = document.getElementById("orderSubmitForm");
+
+      document.getElementById("selectedPackagePill").textContent =
+        `${selectedPackage.name} — ${selectedPackage.price.toLocaleString()} TK`;
+      document.getElementById("placeOrderBtnLabel").textContent =
+        `Place Order — ${selectedPackage.price.toLocaleString()} TK`;
+
+      const modeDescriptions = {
+        player_uid: `${selectedPackage.folderTitle} • Player UID only`,
+        like_uid: `${selectedPackage.folderTitle} • Like Player ID only`,
+        guild_only: `${selectedPackage.folderTitle} • GUILD ID only`,
+        guild_admin_botname: `${selectedPackage.folderTitle} • GUILD ID + ADMIN UID + BOT NAME`
+      };
+      document.getElementById("selectedFolderHint").textContent =
+        modeDescriptions[selectedPackage.inputMode] || selectedPackage.folderTitle;
+
+      if (!currentUser) {
+        guestLock.classList.remove("hidden");
+        guestStrip.classList.remove("hidden");
+        form.classList.add("hidden");
+        return;
       }
 
-      function resetScreenshotUpload() {
-        uploadedScreenshotDataUrl = '';
-        const fileInput = document.getElementById('checkout-screenshot-input');
-        const previewWrap = document.getElementById('checkout-screenshot-preview-wrap');
-        const previewImg = document.getElementById('checkout-screenshot-preview-img');
-        if (fileInput) fileInput.value = '';
-        if (previewImg) previewImg.src = '';
-        if (previewWrap) previewWrap.classList.add('hidden');
+      guestLock.classList.add("hidden");
+      guestStrip.classList.add("hidden");
+      form.classList.remove("hidden");
+      document.getElementById("activeMemberNameLabel").textContent = currentUser.displayName;
+
+      const fieldsContainer = document.getElementById("dynamicIdFields");
+      if (selectedPackage.inputMode === "like_uid") {
+        fieldsContainer.innerHTML = `
+          <div>
+            <label for="input_likePlayerId" class="block text-xs font-bold text-cyan-300 mb-1">Like Player ID *</label>
+            <input type="text" id="input_likePlayerId" required placeholder="Like Player ID লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        `;
+      } else if (selectedPackage.inputMode === "guild_only") {
+        fieldsContainer.innerHTML = `
+          <div>
+            <label for="input_guildId" class="block text-xs font-bold text-amber-300 mb-1">GUILD ID (Only GUILD ID) *</label>
+            <input type="text" id="input_guildId" required placeholder="শুধু GUILD ID লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        `;
+      } else if (selectedPackage.inputMode === "guild_admin_botname") {
+        fieldsContainer.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="input_guildId" class="block text-xs font-bold text-amber-300 mb-1">GUILD ID *</label>
+              <input type="text" id="input_guildId" required placeholder="GUILD ID লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="input_adminUid" class="block text-xs font-bold text-amber-300 mb-1">ADMIN UID *</label>
+              <input type="text" id="input_adminUid" required placeholder="ADMIN UID লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+          <div>
+            <label for="input_botName" class="block text-xs font-bold text-cyan-300 mb-1">BOT NAME *</label>
+            <input type="text" id="input_botName" required placeholder="BOT NAME লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        `;
+      } else {
+        fieldsContainer.innerHTML = `
+          <div>
+            <label for="input_playerUid" class="block text-xs font-bold text-cyan-300 mb-1">Player UID *</label>
+            <input type="text" id="input_playerUid" required placeholder="আপনার Player UID লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        `;
+      }
+    }
+
+    function renderLiveOrders() {
+      const feed = document.getElementById("liveOrdersFeed");
+      const subtext = document.getElementById("liveOrdersSubtext");
+      const isAdmin = Boolean(currentUser?.isAdmin);
+
+      subtext.textContent = isAdmin
+        ? "Admin View: পূর্ণ তথ্য, কপি বাটন এবং Pending / Complete স্ট্যাটাস কন্ট্রোল সক্রিয়।"
+        : "কাস্টমারদের করা অর্ডার (Pending / Complete) — Member Name, Package ও Price দেখাচ্ছে।";
+
+      const visibleOrders = orders.filter((o) =>
+        statusFilter === "ALL" ? true : o.status === statusFilter
+      );
+
+      if (visibleOrders.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl bg-slate-950/70 border border-dashed border-slate-800 text-xs text-slate-400">
+            এখনো কোনো অর্ডার নেই। কাস্টমার অর্ডার করলে এখানে Pending / Complete আকারে দেখাবে।
+          </div>
+        `;
+        return;
       }
 
-      function openCheckout(pkg) {
-        if (!getCurrentUser()) {
-          showToast('Sign in to place an order');
-          return;
+      feed.innerHTML = visibleOrders.map((ord) => {
+        const isComplete = ord.status === "Complete";
+        const statusBadge = isComplete
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Complete</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">Pending</span>`;
+
+        // Regular members / non-admin viewers see Member Name, Package Name, Price, and Pending/Complete status only
+        if (!isAdmin) {
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs text-slate-400">Member Name</p>
+                <p class="text-sm sm:text-base font-extrabold text-white truncate">${escapeHtml(ord.memberName)}</p>
+                <p class="text-xs text-cyan-300 font-semibold mt-0.5 truncate">
+                  ${escapeHtml(ord.packageName)} • <span class="text-emerald-400 font-bold">${Number(ord.price || 0).toLocaleString()} TK</span>
+                </p>
+              </div>
+              <div class="shrink-0">
+                ${statusBadge}
+              </div>
+            </div>
+          `;
         }
-        currentCheckoutPackage = pkg;
-        resetScreenshotUpload();
 
-        document.getElementById('checkout-category-tag').textContent = pkg.category;
-        document.getElementById('checkout-package-title').textContent = pkg.name;
-        document.getElementById('checkout-package-price').textContent = formatBDT(pkg.price);
-        document.getElementById('checkout-dynamic-fields').innerHTML = renderCheckoutFields(pkg);
-        document.getElementById('checkout-trx-input').value = '';
+        // Admin view: full details, per-field copy buttons, full-order copy button, and Pending/Complete toggle
+        const d = ord.details || {};
+        const detailPairs = [];
+        if (d.playerUid) detailPairs.push({ label: "Player UID", val: d.playerUid });
+        if (d.likePlayerId) detailPairs.push({ label: "Like Player ID", val: d.likePlayerId });
+        if (d.guildId) detailPairs.push({ label: "GUILD ID", val: d.guildId });
+        if (d.adminUid) detailPairs.push({ label: "ADMIN UID", val: d.adminUid });
+        if (d.botName) detailPairs.push({ label: "BOT NAME", val: d.botName });
+        detailPairs.push({ label: "Sender bKash", val: ord.senderBkash });
+        detailPairs.push({ label: "TrxID", val: ord.trxId });
 
-        document.getElementById('checkout-modal')?.classList.remove('hidden');
-      }
+        const rowsHtml = detailPairs.map((pair) => `
+          <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs">
+            <span class="text-slate-400 truncate">
+              ${escapeHtml(pair.label)}: <strong class="text-white font-mono">${escapeHtml(pair.val)}</strong>
+            </span>
+            <button
+              type="button"
+              onclick="copyToClipboard('${escapeJs(pair.val)}', '${escapeJs(pair.label)} কপি হয়েছে!')"
+              class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold shrink-0 cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+        `).join("");
 
-      function closeCheckout() {
-        currentCheckoutPackage = null;
-        resetScreenshotUpload();
-        document.getElementById('checkout-modal')?.classList.add('hidden');
-      }
+        return `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] text-slate-400">${escapeHtml(ord.id)} • ${escapeHtml(ord.createdAt)} • ${escapeHtml(ord.folderTitle)}</p>
+                <p class="text-base font-extrabold text-white mt-0.5">${escapeHtml(ord.memberName)}</p>
+                <p class="text-xs font-bold text-amber-300">${escapeHtml(ord.packageName)} — ${Number(ord.price || 0).toLocaleString()} TK</p>
+              </div>
+              ${statusBadge}
+            </div>
 
-      function openScreenshot(src) {
-        const img = document.getElementById('screenshot-modal-img');
-        if (img) img.src = src;
-        document.getElementById('screenshot-modal')?.classList.remove('hidden');
-      }
+            <div class="space-y-1.5">
+              ${rowsHtml}
+            </div>
 
-      function closeScreenshot() {
-        document.getElementById('screenshot-modal')?.classList.add('hidden');
-      }
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="changeOrderStatus('${escapeJs(ord.id)}', 'Pending')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                    !isComplete ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-amber-300 hover:bg-slate-700"
+                  } cursor-pointer"
+                >
+                  Pending
+                </button>
+                <button
+                  type="button"
+                  onclick="changeOrderStatus('${escapeJs(ord.id)}', 'Complete')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                    isComplete ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-emerald-300 hover:bg-slate-700"
+                  } cursor-pointer"
+                >
+                  Complete
+                </button>
+              </div>
 
-      function bindEvents() {
-        document.getElementById('brand-home-btn')?.addEventListener('click', () => {
-          if (getCurrentUser()) setActiveTab('home');
-        });
+              <button
+                type="button"
+                onclick="copyFullOrderText('${escapeJs(ord.id)}')"
+                class="px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 flex items-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Full</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-        document.getElementById('top-orders-pill')?.addEventListener('click', () => {
-          if (!getCurrentUser()) {
-            showToast('Sign in to view orders');
-            return;
-          }
-          setActiveTab('orders');
-        });
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
-        document.getElementById('top-user-btn')?.addEventListener('click', () => {
-          if (!getCurrentUser()) {
-            openGoogleModal();
-          } else {
-            setActiveTab('profile');
-          }
-        });
+    function escapeJs(value) {
+      return String(value ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, "\\n");
+    }
 
-        // Auth form events
-        document.getElementById('toggle-auth-mode-btn')?.addEventListener('click', () => {
-          signupMode = !signupMode;
-          renderAuthScreen();
-        });
+    function renderAll() {
+      renderHeader();
+      renderFolders();
+      renderOrderForm();
+      renderLiveOrders();
+    }
 
-        document.getElementById('toggle-password-visibility-btn')?.addEventListener('click', () => {
-          const pw = document.getElementById('auth-password-input');
-          if (pw) pw.type = pw.type === 'password' ? 'text' : 'password';
-        });
-
-        document.getElementById('forgot-password-btn')?.addEventListener('click', () => {
-          showToast('Use Continue with Google or sign up with your account.');
-        });
-
-        document.getElementById('auth-email-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const nameVal = document.getElementById('auth-name-input')?.value || '';
-          const emailVal = document.getElementById('auth-email-input')?.value || '';
-          const pwVal = document.getElementById('auth-password-input')?.value || '';
-
-          if (!normalizeEmail(emailVal)) {
-            showToast('Please enter a valid account email');
-            return;
-          }
-          if (String(pwVal).trim().length < 3) {
-            showToast('Please enter your password');
-            return;
-          }
-
-          const acc = signInOrRegister({ displayName: nameVal, email: emailVal, provider: 'email' });
-          if (acc) {
-            showToast(`Signed in as ${acc.displayName}`);
-            renderApp();
-          }
-        });
-
-        // Google modal events
-        document.getElementById('open-google-chooser-btn')?.addEventListener('click', openGoogleModal);
-        document.getElementById('close-google-chooser-btn')?.addEventListener('click', closeGoogleModal);
-        document.getElementById('google-chooser-modal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'google-chooser-modal') closeGoogleModal();
-        });
-
-        document.querySelectorAll('.quick-google-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const type = btn.getAttribute('data-quick-google');
-            const acc = type === 'owner'
-              ? signInOrRegister({ displayName: 'Editz Fahim', email: OWNER_EMAIL, provider: 'google' })
-              : signInOrRegister({ displayName: 'FF Gamer', email: 'ffgamer.member@example.com', provider: 'google' });
-            closeGoogleModal();
-            if (acc) {
-              showToast(`Signed in as ${acc.displayName}`);
-              renderApp();
-            }
-          });
-        });
-
-        document.getElementById('custom-google-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('custom-google-name')?.value || '';
-          const email = document.getElementById('custom-google-email')?.value || '';
-          if (!normalizeEmail(email)) {
-            showToast('Please enter a valid Google email');
-            return;
-          }
-          const acc = signInOrRegister({ displayName: name, email, provider: 'google' });
-          closeGoogleModal();
-          if (acc) {
-            showToast(`Signed in as ${acc.displayName}`);
-            renderApp();
-          }
-        });
-
-        // Copy bKash Personal 01814479348
-        document.getElementById('copy-bkash-btn')?.addEventListener('click', () => {
-          copyToClipboard(BKASH_NUMBER, `Copied bKash Personal: ${BKASH_NUMBER}`);
-        });
-        document.getElementById('checkout-copy-bkash-btn')?.addEventListener('click', () => {
-          copyToClipboard(BKASH_NUMBER, `Copied bKash Personal: ${BKASH_NUMBER}`);
-        });
-
-        document.getElementById('reset-filter-btn')?.addEventListener('click', () => {
-          state.selectedCategory = 'All';
-          saveState(state);
-          renderHome();
-        });
-
-        document.getElementById('view-all-orders-link')?.addEventListener('click', () => setActiveTab('orders'));
-        document.getElementById('orders-back-home-btn')?.addEventListener('click', () => setActiveTab('home'));
-
-        // Checkout modal & order submission
-        document.getElementById('close-checkout-modal-btn')?.addEventListener('click', closeCheckout);
-        document.getElementById('checkout-modal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'checkout-modal') closeCheckout();
-        });
-
-        document.getElementById('checkout-screenshot-input')?.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) {
-            resetScreenshotUpload();
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            uploadedScreenshotDataUrl = typeof reader.result === 'string' ? reader.result : '';
-            const previewWrap = document.getElementById('checkout-screenshot-preview-wrap');
-            const previewImg = document.getElementById('checkout-screenshot-preview-img');
-            if (previewImg && uploadedScreenshotDataUrl) {
-              previewImg.src = uploadedScreenshotDataUrl;
-              previewWrap?.classList.remove('hidden');
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-
-        document.getElementById('clear-screenshot-btn')?.addEventListener('click', resetScreenshotUpload);
-
-        document.getElementById('checkout-order-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const user = getCurrentUser();
-          if (!user || !currentCheckoutPackage) return;
-
-          const trxId = String(document.getElementById('checkout-trx-input')?.value || '').trim().toUpperCase();
-          if (!trxId) {
-            showToast('Please enter bKash Transaction ID (TrxID)');
-            return;
-          }
-
-          const gameUid = String(document.getElementById('input-game-uid')?.value || '').trim();
-          const guildId = String(document.getElementById('input-guild-id')?.value || '').trim();
-          const adminUid = String(document.getElementById('input-admin-uid')?.value || '').trim();
-          const botName = String(document.getElementById('input-bot-name')?.value || '').trim();
-
-          if ((currentCheckoutPackage.category === 'UID Diamonds' || currentCheckoutPackage.category === 'Memberships' || currentCheckoutPackage.category === 'Likes') && !gameUid) {
-            showToast('Game UID is required');
-            return;
-          }
-          if (currentCheckoutPackage.id === 'b-glory' && !guildId) {
-            showToast('Guild ID is required');
-            return;
-          }
-          if (currentCheckoutPackage.category === 'Guild Bots' && currentCheckoutPackage.id !== 'b-glory' && (!guildId || !adminUid || !botName)) {
-            showToast('Guild ID, Admin UID, and Bot Name are required');
-            return;
-          }
-
-          const newOrder = {
-            id: `FGS-${Date.now().toString().slice(-6)}`,
-            userKey: user.key,
-            customerName: user.displayName,
-            customerAvatar: user.avatarDataUrl || '',
-            customerPin: user.supportPin,
-            category: currentCheckoutPackage.category,
-            packageName: currentCheckoutPackage.name,
-            price: Number(currentCheckoutPackage.price),
-            gameUid,
-            guildId,
-            adminUid,
-            botName,
-            paymentNumber: BKASH_NUMBER,
-            trxId,
-            screenshotDataUrl: uploadedScreenshotDataUrl || '',
-            status: 'Pending',
-            createdAt: nowTimeLabel()
-          };
-
-          state.orders.unshift(newOrder);
-          saveState(state);
-          closeCheckout();
-          showToast(`Order ${newOrder.id} placed!`);
-          renderApp();
-        });
-
-        // Screenshot modal
-        document.getElementById('close-screenshot-modal-btn')?.addEventListener('click', closeScreenshot);
-        document.getElementById('screenshot-modal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'screenshot-modal') closeScreenshot();
-        });
-
-        // Profile PIN copy, avatar upload, name update & sign out
-        document.getElementById('copy-support-pin-btn')?.addEventListener('click', () => {
-          const user = getCurrentUser();
-          if (user) copyToClipboard(user.supportPin, `Copied Support PIN: ${user.supportPin}`);
-        });
-
-        document.getElementById('profile-avatar-input')?.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) {
-            uploadedAvatarDataUrl = '';
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            uploadedAvatarDataUrl = typeof reader.result === 'string' ? reader.result : '';
-          };
-          reader.readAsDataURL(file);
-        });
-
-        document.getElementById('customize-profile-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const user = getCurrentUser();
-          if (!user) return;
-          const nextName = String(document.getElementById('profile-name-input')?.value || '').trim();
-          if (!nextName) {
-            showToast('Display Name cannot be blank');
-            return;
-          }
-
-          user.displayName = nextName;
-          if (uploadedAvatarDataUrl) {
-            user.avatarDataUrl = uploadedAvatarDataUrl;
-            uploadedAvatarDataUrl = '';
-            const avInput = document.getElementById('profile-avatar-input');
-            if (avInput) avInput.value = '';
-          }
-
-          state.orders = state.orders.map((o) => {
-            if (o.userKey === user.key) {
-              return {
-                ...o,
-                customerName: nextName,
-                customerAvatar: user.avatarDataUrl || o.customerAvatar || ''
-              };
-            }
-            return o;
-          });
-
-          saveState(state);
-          showToast('Profile saved');
-          renderApp();
-        });
-
-        document.getElementById('profile-sign-out-btn')?.addEventListener('click', () => {
-          state.activeAccountKey = null;
-          state.activeTab = 'home';
-          saveState(state);
-          showToast('Signed out');
-          renderApp();
-        });
-
-        // Bottom navigation tabs
-        document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const tab = btn.getAttribute('data-nav-tab');
-            if (tab) setActiveTab(tab);
-          });
-        });
-
-        // Floating support menu toggle
-        const menu = document.getElementById('support-expanded-menu');
-        const expandBtn = document.getElementById('expand-support-btn');
-        const collapseBtn = document.getElementById('collapse-support-btn');
-
-        expandBtn?.addEventListener('click', () => {
-          menu?.classList.remove('hidden');
-          menu?.classList.add('flex');
-          expandBtn.classList.add('hidden');
-        });
-
-        collapseBtn?.addEventListener('click', () => {
-          menu?.classList.add('hidden');
-          menu?.classList.remove('flex');
-          expandBtn?.classList.remove('hidden');
-        });
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        bindEvents();
-        renderApp();
-      });
-    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      loadOrdersFromStorage();
+      currentUser = loadUserFromStorage();
+      renderAll();
+    });
   </script>
 </body>
 </html>
