@@ -527,7 +527,7 @@
     let firestoreConnected = false;
     let unsubscribeOrders = null;
 
-    let currentUser = null; // { uid, displayName, isAdmin, provider }
+    let currentUser = null;
     let selectedPackage = {
       folderId: "topup_bd",
       folderTitle: "TOP UP (BD)",
@@ -607,7 +607,7 @@
       clearTimeout(window.__toastTimeout);
       window.__toastTimeout = setTimeout(() => {
         el.classList.add("hidden");
-      }, 2800);
+      }, 3200);
     }
 
     function copyToClipboard(text, message) {
@@ -645,7 +645,7 @@
           updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (err) {
-        // Ignore rule/network fallback errors
+        console.warn("User profile sync skipped:", err?.message || err);
       }
     }
 
@@ -672,7 +672,7 @@
 
     async function signInWithGooglePopup() {
       if (!auth) {
-        showToast("ইমেইল ও নাম দিয়ে নিচের ফর্ম থেকে লগইন করুন।", "info");
+        showToast("Firebase Auth পাওয়া যায়নি—ইমেইল ও নাম দিয়ে লগইন করুন।", "info");
         return;
       }
       try {
@@ -683,6 +683,7 @@
         const adminFlag = isAdminEmail(fbUser.email);
         const userObj = {
           uid: fbUser.uid,
+          email: fbUser.email || "",
           displayName: fbUser.displayName || (fbUser.email ? fbUser.email.split("@")[0] : "Member"),
           isAdmin: adminFlag,
           provider: "google"
@@ -694,7 +695,8 @@
         renderAll();
         showToast(adminFlag ? "Admin হিসেবে Google লগইন সফল!" : "Member হিসেবে Google লগইন সফল!", "success");
       } catch (err) {
-        showToast("Google Popup ব্লক বা ক্যানসেল হয়েছে—ইমেইল ও নাম দিয়ে লগইন করুন।", "info");
+        console.error("Google sign-in error:", err);
+        showToast("Google Popup দিয়ে লগইন সম্পন্ন হয়নি—Instant Google Sign-In বা ইমেইল দিয়ে চেষ্টা করুন।", "info");
       }
     }
 
@@ -709,9 +711,35 @@
       }
 
       const adminFlag = isAdminEmail(emailRaw);
+      if (adminFlag && auth && (!auth.currentUser || auth.currentUser.email?.toLowerCase() !== emailRaw)) {
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ login_hint: emailRaw, prompt: "select_account" });
+          const result = await signInWithPopup(auth, provider);
+          if (result?.user?.email?.toLowerCase() === emailRaw) {
+            currentUser = {
+              uid: result.user.uid,
+              email: result.user.email,
+              displayName: nameRaw,
+              isAdmin: true,
+              provider: "google"
+            };
+            saveLocalUser(currentUser);
+            await syncUserProfileDoc(currentUser);
+            closeGoogleLoginModal();
+            renderAll();
+            showToast("Admin হিসেবে Google লগইন সফল হয়েছে!", "success");
+            return;
+          }
+        } catch (err) {
+          showToast("Admin অ্যাকাউন্টের জন্য Google Sign-In সম্পন্ন করুন, নাহলে Firestore Rules-এ update/delete আটকাতে পারে।", "info");
+        }
+      }
+
       const safeUid = (auth?.currentUser?.uid) || ("member_" + btoa(emailRaw).replace(/[^a-zA-Z0-9]/g, "").slice(0, 18));
       const userObj = {
         uid: safeUid,
+        email: emailRaw,
         displayName: nameRaw,
         isAdmin: adminFlag,
         provider: "email_profile"
@@ -722,7 +750,7 @@
       await syncUserProfileDoc(userObj);
       closeGoogleLoginModal();
       renderAll();
-      showToast(adminFlag ? "Admin হিসেবে লগইন সফল হয়েছে!" : "Member হিসেবে লগইন সফল হয়েছে!", "success");
+      showToast(adminFlag ? "Admin হিসেবে সাইন-ইন হয়েছে (Google Auth যাচাই করে নিন)!" : "Member হিসেবে লগইন সফল হয়েছে!", "success");
     }
 
     async function logoutUser() {
@@ -815,6 +843,12 @@
         return;
       }
 
+      if (db && (!auth || !auth.currentUser)) {
+        openGoogleLoginModal();
+        showToast("Firestore-এ অর্ডার সেভ করতে Instant Google Sign-In দিয়ে লগইন করুন।", "error");
+        return;
+      }
+
       const senderBkash = document.getElementById("senderBkashInput").value.trim();
       const trxId = document.getElementById("trxIdField").value.trim().toUpperCase();
 
@@ -867,7 +901,7 @@
 
       const newOrder = {
         id: orderId,
-        userId: currentUser.uid,
+        userId: auth?.currentUser?.uid || currentUser.uid,
         memberName: currentUser.displayName,
         folderTitle: selectedPackage.folderTitle,
         packageName: selectedPackage.name,
@@ -881,33 +915,29 @@
         createdAtMs: Date.now()
       };
 
-      let savedToCloud = false;
       if (db) {
         try {
           await setDoc(doc(db, "orders", orderId), {
             ...newOrder,
             serverCreatedAt: serverTimestamp()
           });
-          savedToCloud = true;
+          document.getElementById("orderSubmitForm").reset();
+          renderOrderForm();
+          showToast("অর্ডার লাইভ ডাটাবেসে যুক্ত হয়েছে (Pending) — সব ডিভাইসে দেখাবে!", "success");
+          return;
         } catch (err) {
-          savedToCloud = false;
+          console.error("Order submit error:", err);
+          showToast("Firestore-এ অর্ডার পাঠানো যায়নি: " + (err?.message || "Permission error"), "error");
+          return;
         }
       }
 
-      if (!savedToCloud || !firestoreConnected) {
-        orders.unshift(newOrder);
-        saveLocalOrders();
-        renderLiveOrders();
-      }
-
+      orders.unshift(newOrder);
+      saveLocalOrders();
+      renderLiveOrders();
       document.getElementById("orderSubmitForm").reset();
       renderOrderForm();
-      showToast(
-        savedToCloud
-          ? "অর্ডার লাইভ ডাটাবেসে যুক্ত হয়েছে (Pending) — সব ডিভাইসে দেখাবে!"
-          : "অর্ডার Live Orders তালিকায় যুক্ত হয়েছে (Pending)!",
-        "success"
-      );
+      showToast("অর্ডার Live Orders তালিকায় যুক্ত হয়েছে (Pending)!", "success");
     }
 
     function setStatusFilter(filter) {
@@ -930,28 +960,27 @@
         return;
       }
 
-      let updatedCloud = false;
       if (db) {
         try {
           await updateDoc(doc(db, "orders", orderId), {
             status: targetStatus,
             updatedAt: serverTimestamp()
           });
-          updatedCloud = true;
+          showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে (Live আপডেট হচ্ছে)!`, "success");
+          return;
         } catch (err) {
-          updatedCloud = false;
+          console.error("Status update error:", err);
+          showToast("স্ট্যাটাস আপডেট হয়নি: " + (err?.message || "Admin Google Login দিয়ে সাইন-ইন করুন"), "error");
+          return;
         }
       }
 
-      if (!updatedCloud || !firestoreConnected) {
-        const idx = orders.findIndex((o) => o.id === orderId);
-        if (idx !== -1) {
-          orders[idx].status = targetStatus;
-          saveLocalOrders();
-          renderLiveOrders();
-        }
+      const idx = orders.findIndex((o) => o.id === orderId);
+      if (idx !== -1) {
+        orders[idx].status = targetStatus;
+        saveLocalOrders();
+        renderLiveOrders();
       }
-
       showToast(`অর্ডার স্ট্যাটাস "${targetStatus}" করা হয়েছে।`, "success");
     }
 
@@ -961,22 +990,21 @@
         return;
       }
 
-      let deletedCloud = false;
       if (db) {
         try {
           await deleteDoc(doc(db, "orders", orderId));
-          deletedCloud = true;
+          showToast("অর্ডারটি Firestore ও Live Orders থেকে মুছে ফেলা হয়েছে।", "info");
+          return;
         } catch (err) {
-          deletedCloud = false;
+          console.error("Delete order error:", err);
+          showToast("অর্ডার ডিলিট হয়নি: " + (err?.message || "Admin Google Login দিয়ে সাইন-ইন করুন"), "error");
+          return;
         }
       }
 
-      if (!deletedCloud || !firestoreConnected) {
-        orders = orders.filter((o) => o.id !== orderId);
-        saveLocalOrders();
-        renderLiveOrders();
-      }
-
+      orders = orders.filter((o) => o.id !== orderId);
+      saveLocalOrders();
+      renderLiveOrders();
       showToast("অর্ডারটি মুছে ফেলা হয়েছে।", "info");
     }
 
@@ -1167,7 +1195,7 @@
       const isAdmin = Boolean(currentUser?.isAdmin);
 
       subtext.textContent = isAdmin
-        ? "Admin View: পূর্ণ তথ্য, কপি বাটন এবং Pending / Complete স্ট্যাটাস কন্ট্রোল সক্রিয়।"
+        ? "Admin View: পূর্ণ তথ্য, কপি বাটন এবং Pending / Complete / Delete কন্ট্রোল সক্রিয়।"
         : "সব ডিভাইসের অর্ডার (Pending / Complete) — Member Name, Package ও Price দেখাচ্ছে।";
 
       const visibleOrders = orders.filter((o) =>
@@ -1270,7 +1298,7 @@
                   type="button"
                   onclick="removeOrderByAdmin('${escapeJs(ord.id)}')"
                   title="Delete Order"
-                  class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer"
                 >
                   <i class="fa-solid fa-trash"></i>
                 </button>
@@ -1314,7 +1342,7 @@
             snapshot.forEach((docSnap) => {
               const data = docSnap.data() || {};
               cloudList.push({
-                id: data.id || docSnap.id,
+                id: docSnap.id,
                 userId: data.userId || "",
                 memberName: data.memberName || "Member",
                 folderTitle: data.folderTitle || "",
@@ -1335,7 +1363,8 @@
             saveLocalOrders();
             renderLiveOrders();
           },
-          () => {
+          (err) => {
+            console.warn("Firestore snapshot fallback:", err?.message || err);
             firestoreConnected = false;
             updateSyncBadge(false);
             orders = loadLocalOrders();
@@ -1373,15 +1402,19 @@
             const adminFlag = isAdminEmail(fbUser.email);
             currentUser = {
               uid: fbUser.uid,
+              email: fbUser.email,
               displayName: (localSaved && localSaved.displayName) || fbUser.displayName || fbUser.email.split("@")[0],
               isAdmin: adminFlag,
               provider: "google"
             };
             saveLocalUser(currentUser);
-            renderHeader();
-            renderOrderForm();
-            renderLiveOrders();
+          } else if (currentUser?.provider === "google") {
+            currentUser = null;
+            saveLocalUser(null);
           }
+          renderHeader();
+          renderOrderForm();
+          renderLiveOrders();
         });
       }
     }
@@ -1409,7 +1442,6 @@
       renderLiveOrders();
     }
 
-    // Expose required handlers to global scope for inline event attributes
     Object.assign(window, {
       copyToClipboard,
       openGoogleLoginModal,
